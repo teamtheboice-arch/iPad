@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>mydays Box: Laden-Route Alexanderplatz</title>
-<meta name="claude:search" content="Eine Einkaufsroute zum Abhaken rund um den Berliner Alexanderplatz, mit zwei Ausweich-Ecken im Westen (Schloßstraße, Kurfürstendamm), um eine Erlebnis-Geschenkbox in mehreren Läden zu suchen. Schematische Karte mit nummerierten Stopps, Checkliste mit Status pro Laden und Links zu Google Maps. Ähnlich einem Shopping-Laufzettel oder Stadtplan-Spickzettel.">
+<title>mydays Box: Laden-Route Ku'damm</title>
+<meta name="claude:search" content="Eine Einkaufsroute zum Abhaken am Berliner Kurfürstendamm und an der Tauentzienstraße, um eine Erlebnis-Geschenkbox in mehreren Läden zu suchen, mit Ausweich-Ecken an der Schloßstraße und am Alexanderplatz. Schematische Straßenkarte mit nummerierten Stopps, Checkliste mit Status pro Laden und Links zu Google Maps. Ähnlich einem Shopping-Laufzettel oder Stadtplan-Spickzettel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -16,16 +16,14 @@ h1,h2{font-family:"Sofia Sans Condensed",system-ui,sans-serif;font-weight:800;li
 h1{font-size:clamp(32px,7vw,52px)}
 h2{font-size:28px;margin:32px 0 12px}
 .wrap{max-width:1100px;margin:auto;padding:20px 16px 48px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
-@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
-.lead{color:var(--mute);margin:10px 0 0;max-width:60ch}
-.key{background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;margin-top:16px;font-weight:600}
+.lead{color:var(--mute);margin:10px 0 0;max-width:65ch}
+.key{background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;margin:16px 0;font-weight:600}
 svg{width:100%;height:auto;display:block}
-.map{background:var(--card);border-radius:16px;padding:8px}
+.map{background:var(--card);border-radius:16px;padding:8px;margin-top:16px}
 ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
 .n{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 22px "Sofia Sans Condensed",sans-serif}
-.alt .n{background:var(--mute)}
+.alt .n{background:#8a807b}
 .name{font-weight:600;font-size:17px}
 .addr,.why{color:var(--mute);font-size:14px}
 .why b{color:var(--ink)}
@@ -44,50 +42,50 @@ ul.tips li{display:list-item;background:none;border:0;padding:2px 0}
 </head>
 <body>
 <div class="wrap">
-<section class="top">
-<div>
-<h1>5 Läden in 5 Gehminuten am Alexanderplatz</h1>
-<p class="lead">Route für die <b>mydays Geschenkbox „Wellness &amp; Beauty“</b> (79,90 €). Laut mydays verkaufen <b>Galeria, Thalia und Butlers</b> die Boxen im Laden. Alle drei sind hier, dazu MediaMarkt und Saturn.</p>
-<div class="key">Tipp: Erst kurz anrufen und nach der Box fragen. Falls keiner sie hat, gibt es unten den PDF-Plan B.</div>
-</div>
-<div class="map" aria-label="Schematische Karte Alexanderplatz">
-<svg viewBox="0 0 520 360" role="img">
-<rect x="0" y="0" width="520" height="360" rx="12" fill="none"/>
-<path d="M20 250 L500 250" stroke="currentColor" stroke-opacity=".18" stroke-width="18"/>
-<text x="30" y="243" font-size="12" fill="currentColor" opacity=".6">Grunerstraße</text>
-<path d="M40 110 C150 90 260 95 360 60 L500 30" stroke="currentColor" stroke-opacity=".18" stroke-width="12" fill="none"/>
-<text x="40" y="96" font-size="12" fill="currentColor" opacity=".6">S/U Alexanderplatz (Bahnhof)</text>
-<rect x="150" y="130" width="230" height="90" rx="10" fill="currentColor" opacity=".06"/>
-<text x="265" y="180" font-size="13" text-anchor="middle" fill="currentColor" opacity=".55">Alexanderplatz</text>
-<rect x="270" y="275" width="230" height="70" rx="10" fill="#ff4a1c" opacity=".15"/>
-<text x="385" y="338" font-size="13" text-anchor="middle" fill="currentColor" font-weight="600">ALEXA (Grunerstr. 20)</text>
+<h1>Ku'damm zuerst: 4 Läden auf 1 km</h1>
+<p class="lead">Route für die <b>mydays Geschenkbox „Wellness &amp; Beauty“</b> (79,90 €). Laut mydays verkaufen <b>Galeria, Thalia und Butlers</b> die Boxen im Laden. Alle drei liegen hier an einer Linie, dazu MediaMarkt. Start an der U Kurfürstendamm, Ende an der U Wittenbergplatz.</p>
+<div class="key">Tipp: Kurz anrufen oder direkt an der Kasse nach der Box fragen. Wenn hier keiner sie hat, kommen unten die Schloßstraße und der Alexanderplatz.</div>
+
+<div class="map" aria-label="Schematische Karte Kurfürstendamm und Tauentzienstraße">
+<svg viewBox="0 0 640 300" role="img">
+<path d="M10 170 L250 170 Q300 170 330 160 L630 120" stroke="currentColor" stroke-opacity=".18" stroke-width="22" fill="none" stroke-linecap="round"/>
+<text x="20" y="200" font-size="13" fill="currentColor" opacity=".6">Kurfürstendamm</text>
+<text x="420" y="168" font-size="13" fill="currentColor" opacity=".6" transform="rotate(-7 420 168)">Tauentzienstraße</text>
+<path d="M190 40 L190 280" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/>
+<text x="198" y="275" font-size="12" fill="currentColor" opacity=".55">Joachimsthaler Str.</text>
+<circle cx="190" cy="170" r="9" fill="#1d5fb8"/><text x="190" y="174" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">U</text>
+<text x="150" y="146" font-size="12" fill="currentColor" font-weight="600">U Kurfürstendamm</text>
+<circle cx="610" cy="123" r="9" fill="#1d5fb8"/><text x="610" y="127" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">U</text>
+<text x="630" y="100" font-size="12" fill="currentColor" font-weight="600" text-anchor="end">U Wittenbergplatz</text>
+<rect x="268" y="188" width="80" height="44" rx="8" fill="currentColor" opacity=".07"/>
+<text x="308" y="248" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">Europa-Center</text>
+<path d="M262 120 l8 -22 l8 22 z" fill="currentColor" opacity=".35"/>
+<text x="270" y="90" font-size="12" fill="currentColor" opacity=".6" text-anchor="middle">Gedächtniskirche</text>
 <g font-family="Sofia Sans Condensed,sans-serif" font-weight="800" font-size="20" text-anchor="middle">
-<circle cx="400" cy="160" r="20" fill="#ff4a1c"/><text x="400" y="167" fill="#fff">1</text>
-<circle cx="330" cy="120" r="20" fill="#ff4a1c"/><text x="330" y="127" fill="#fff">2</text>
-<circle cx="310" cy="305" r="20" fill="#ff4a1c"/><text x="310" y="312" fill="#fff">3</text>
-<circle cx="385" cy="300" r="20" fill="#ff4a1c"/><text x="385" y="307" fill="#fff">4</text>
-<circle cx="460" cy="305" r="20" fill="#ff4a1c"/><text x="460" y="312" fill="#fff">5</text>
-<circle cx="60" cy="40" r="20" fill="#8a807b"/><text x="60" y="47" fill="#fff">6</text>
+<circle cx="225" cy="205" r="20" fill="#ff4a1c"/><text x="225" y="212" fill="#fff">1</text>
+<circle cx="308" cy="210" r="20" fill="#ff4a1c"/><text x="308" y="217" fill="#fff">2</text>
+<circle cx="345" cy="125" r="20" fill="#ff4a1c"/><text x="345" y="132" fill="#fff">3</text>
+<circle cx="470" cy="105" r="20" fill="#ff4a1c"/><text x="470" y="112" fill="#fff">4</text>
+<circle cx="70" cy="135" r="20" fill="#8a807b"/><text x="70" y="142" fill="#fff">5</text>
 </g>
-<g font-size="13" fill="currentColor">
-<text x="426" y="165">Galeria</text>
-<text x="356" y="112">Saturn</text>
-<text x="88" y="45">Butlers Hackescher Markt (1 S-Bahn-Station)</text>
+<g font-size="13" fill="currentColor" font-weight="600">
+<text x="225" y="245" text-anchor="middle">Galeria</text>
+<text x="345" y="94" text-anchor="middle">Butlers</text>
+<text x="470" y="74" text-anchor="middle">Thalia</text>
+<text x="370" y="224">MediaMarkt</text>
+<text x="70" y="104" text-anchor="middle">Butlers (Ersatz)</text>
 </g>
-<path d="M400 182 L400 230 M330 142 L340 230" stroke="#ff4a1c" stroke-width="2" stroke-dasharray="5 5"/>
 </svg>
 <p class="small" style="margin:4px 8px">Schematisch, nicht maßstabsgetreu. Für den genauen Weg die Karten-Links unten nehmen.</p>
 </div>
-</section>
 
 <h2>Route zum Abhaken</h2>
 <ol id="list"></ol>
 
-<h2>Im Westen: zwei weitere Ecken</h2>
-<p class="small">Auch dort gibt es jeweils alle drei offiziellen Händler (Galeria, Thalia, Butlers) plus MediaMarkt. Adressen aus Verzeichnissen, nicht alle offiziell bestätigt.</p>
-<ol class="west">
-<li><div class="n">A</div><div><div class="name">Schloßstraße Steglitz</div><div class="addr">U9 Rathaus Steglitz / Schloßstraße, alles an einer Straße, ca. 10 Min zu Fuß</div><div class="why"><b>Galeria</b> Schloßstraße 7–10 · <b>Thalia</b> im „Das Schloss“, Schloßstraße 34 · <b>Butlers</b> Schloßstraße 1 · MediaMarkt im „Das Schloss“ und im Boulevard Berlin</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Galeria%20Schlo%C3%9Fstra%C3%9Fe%207%20Berlin">Karte Galeria</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Das%20Schloss%20Schlo%C3%9Fstra%C3%9Fe%2034%20Berlin">Karte Das Schloss</a></div></div></li>
-<li><div class="n">B</div><div><div class="name">Kurfürstendamm / Tauentzienstraße</div><div class="addr">U Wittenbergplatz / Kurfürstendamm, ca. 10–15 Min zu Fuß</div><div class="why"><b>Butlers</b> Tauentzienstraße 2–3 · <b>Thalia</b> Tauentzienstraße 13 (neuer Laden, Eröffnung nicht bestätigt) · MediaMarkt im Europa-Center, Tauentzienstraße 9 (früher Saturn) · <b>Galeria</b> Kurfürstendamm 231 (schließt erst 2027)</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Butlers%20Tauentzienstra%C3%9Fe%202%20Berlin">Karte Butlers</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Galeria%20Kurf%C3%BCrstendamm%20231%20Berlin">Karte Galeria</a></div></div></li>
+<h2>Wenn's am Ku'damm nicht klappt</h2>
+<ol>
+<li class="alt"><div class="n">A</div><div><div class="name">Schloßstraße Steglitz</div><div class="addr">U9 Rathaus Steglitz, ca. 20 Min mit der U9 ab Kurfürstendamm. Alles an einer Straße.</div><div class="why"><b>Galeria</b> Schloßstraße 7–10 · <b>Thalia</b> im „Das Schloss“, Schloßstraße 34 · <b>Butlers</b> Schloßstraße 1 · MediaMarkt im „Das Schloss“ und im Boulevard Berlin</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Galeria%20Schlo%C3%9Fstra%C3%9Fe%207%20Berlin">Karte Galeria</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Das%20Schloss%20Schlo%C3%9Fstra%C3%9Fe%2034%20Berlin">Karte Das Schloss</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Butlers%20Schlo%C3%9Fstra%C3%9Fe%201%20Berlin">Karte Butlers</a></div></div></li>
+<li class="alt"><div class="n">B</div><div><div class="name">Alexanderplatz</div><div class="addr">S/U Alexanderplatz, 5 Läden in 5 Gehminuten</div><div class="why"><b>Galeria</b> Alexanderplatz 9 · Saturn Alexanderplatz 3 · im Alexa (Grunerstraße 20): <b>Thalia</b>, <b>Butlers</b>, MediaMarkt · Ersatz: Butlers Hackescher Markt 4</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Galeria%20Alexanderplatz%209%20Berlin">Karte Galeria</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Alexa%20Grunerstra%C3%9Fe%2020%20Berlin">Karte Alexa</a></div></div></li>
 </ol>
 
 <h2>Was du im Laden fragst</h2>
@@ -98,22 +96,20 @@ ul.tips li{display:list-item;background:none;border:0;padding:2px 0}
 <ul class="tips">
 <li><b>PDF-Gutschein bei mydays.de</b> kaufen. Er kommt sofort per E-Mail, gilt für dieselben ca. 200 Erlebnisse und kostet gleich viel. Ausdrucken, in eine schöne Karte stecken, fertig.</li>
 <li>Eine <b>andere mydays-Wellness-Box</b> aus dem Laden nehmen, die ähnliche Erlebnisse enthält.</li>
-<li>Butlers am Hackeschen Markt (Stopp 6) ist nur eine S-Bahn-Station entfernt.</li>
 </ul>
-<p class="small" style="margin-top:24px">Stand der Recherche: 12.12.2026. Händler laut mydays-Kundenservice: Thalia, Butlers, Galeria. MediaMarkt und Saturn führen mydays-Boxen online; ob sie sie auch im Laden haben, ist unsicher. Galeria Alexanderplatz ist bis mindestens März 2027 geöffnet. Öffnungszeiten samstags meist 10 bis 20 Uhr (Alexa bis 21 Uhr).</p>
+<p class="small" style="margin-top:24px">Stand der Recherche: 12.12.2026. Händler laut mydays-Kundenservice: Thalia, Butlers, Galeria. MediaMarkt und Saturn führen mydays-Boxen online; ob sie sie auch im Laden haben, ist unsicher. Adressen aus Online-Verzeichnissen, nicht alle offiziell bestätigt. Galeria Kurfürstendamm schließt laut Ankündigung erst im Frühjahr 2027. Öffnungszeiten samstags meist 10 bis 20 Uhr.</p>
 </div>
 
 <script>
 {
 const S=[
-{n:1,name:"Galeria Alexanderplatz",addr:"Alexanderplatz 9",why:"<b>Offizieller mydays-Händler.</b> Größte Chance, hier zuerst schauen.",q:"Galeria Alexanderplatz 9 Berlin"},
-{n:2,name:"Saturn Alexanderplatz",addr:"Alexanderplatz 3, direkt nebenan",why:"Führt mydays-Boxen online; im Laden unsicher.",q:"Saturn Alexanderplatz 3 Berlin"},
-{n:3,name:"Thalia im Alexa",addr:"Grunerstraße 20, Erdgeschoss",why:"<b>Offizieller mydays-Händler.</b> Gutscheinregal ansehen.",q:"Thalia Alexa Grunerstraße 20 Berlin"},
-{n:4,name:"Butlers im Alexa",addr:"Grunerstraße 20",why:"<b>Offizieller mydays-Händler.</b> Geschenkboxen oft an der Kasse.",q:"Butlers Alexa Grunerstraße 20 Berlin"},
-{n:5,name:"MediaMarkt im Alexa",addr:"Grunerstraße 20",why:"Führt mydays-Boxen online; im Laden unsicher.",q:"MediaMarkt Alexa Berlin"},
-{n:6,name:"Butlers Hackescher Markt",addr:"Hackescher Markt 4 (Ersatz)",why:"Offizieller Händler, 1 S-Bahn-Station weiter.",q:"Butlers Hackescher Markt 4 Berlin",alt:1}
+{n:1,name:"Galeria Kurfürstendamm",addr:"Kurfürstendamm 231, direkt an der U Kurfürstendamm",why:"<b>Offizieller mydays-Händler.</b> Größte Chance, hier zuerst schauen.",q:"Galeria Kurfürstendamm 231 Berlin"},
+{n:2,name:"MediaMarkt im Europa-Center",addr:"Tauentzienstraße 9 (früher Saturn)",why:"Führt mydays-Boxen online; im Laden unsicher.",q:"MediaMarkt Europa-Center Tauentzienstraße 9 Berlin"},
+{n:3,name:"Butlers Tauentzienstraße",addr:"Tauentzienstraße 2–3",why:"<b>Offizieller mydays-Händler.</b> Geschenkboxen oft an der Kasse.",q:"Butlers Tauentzienstraße 2 Berlin"},
+{n:4,name:"Thalia Tauentzienstraße",addr:"Tauentzienstraße 13, Richtung Wittenbergplatz",why:"<b>Offizieller mydays-Händler.</b> Neuer Laden, ob er schon offen ist, ist nicht bestätigt.",q:"Thalia Tauentzienstraße 13 Berlin"},
+{n:5,name:"Butlers Kurfürstendamm",addr:"Kurfürstendamm 203–205 (Ersatz, ca. 10 Min nach Westen)",why:"Offizieller Händler, Adresse aus Verzeichnis.",q:"Butlers Kurfürstendamm 203 Berlin",alt:1}
 ];
-const K="mydays-route-v1";
+const K="mydays-route-kudamm";
 let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const list=document.getElementById("list");
