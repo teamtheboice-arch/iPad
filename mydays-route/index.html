@@ -39,6 +39,19 @@ li.done-x{opacity:.6}
 .small{font-size:13px;color:var(--mute)}
 ul.tips{padding-left:20px;margin:0}
 ul.tips li{display:list-item;background:none;border:0;padding:2px 0}
+details.pl{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;padding:0 14px}
+details.pl[open]{padding-bottom:12px}
+details.pl summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:64px}
+details.pl summary::-webkit-details-marker{display:none}
+details.pl summary::after{content:"+";margin-left:auto;font:800 26px "Sofia Sans Condensed",sans-serif;color:#7b3fe4}
+details.pl[open] summary::after{content:"–"}
+.n.sm{background:#7b3fe4;flex:none}
+.grp{margin-top:12px}
+.gt{font-weight:600;margin-bottom:6px}
+.pr{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.pr.first{font-weight:600}
+.tag{flex:none;width:6.5em;font-size:12px;color:var(--mute)}
+.pr.first .tag{color:#7b3fe4;font-weight:600}
 </style>
 </head>
 <body>
@@ -96,6 +109,66 @@ ul.tips li{display:list-item;background:none;border:0;padding:2px 0}
 <li class="hair"><div class="n">K</div><div><div class="name">KaDeWe</div><div class="addr">Tauentzienstraße 21–24, am Ende der Route an der U Wittenbergplatz</div><div class="why">Große Beauty-Etage. Laut einer Markenliste gibt es dort <b>Color Wow</b>, K18 vor Ort erfragen. Gut für ausgefallene Skincare.</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=KaDeWe%20Berlin">Karte</a></div></div></li>
 </ol>
 <p class="small">Im Laden fragen: „K18 Leave-In Maske, gern die kleine 15-ml-Größe“ oder „Color Wow Xtra Large Bombshell Volumizer“ (für feines Haar).</p>
+
+<h2>Produktliste pro Laden</h2>
+<p class="small">Antippen zum Aufklappen. Exakte Produktnamen, damit du sie im Laden zeigen kannst. Wenn die erste Wahl fehlt, einfach die Ausweich-Produkte der Reihe nach nehmen.</p>
+<details class="pl"><summary><span class="n sm">D</span><span><b>Douglas</b><br><span class="small">Tauentzienstraße 16</span></span></summary><p class="small">K18 und Color Wow führt Douglas laut Onlineshop. Stock vor Ort nicht geprüft.</p>
+<div class="grp"><div class="gt">Haar reparieren (blondiert, bricht)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>K18 Leave-In Molecular Repair Hair Mask, 15 ml</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>K18 Leave-In Molecular Repair Hair Mask, 50 ml</span></div>
+<div class="pr"><span class="tag">Ausweich 2</span><span>Olaplex No.3 Hair Perfector, 100 ml</span></div>
+</div>
+<div class="grp"><div class="gt">Mehr Fülle (feines Haar)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Color Wow Xtra Large Bombshell Volumizer</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Color Wow Raise the Root Thicken &amp; Lift Spray</span></div>
+<div class="pr"><span class="tag">Ausweich 2</span><span>Olaplex No.9 Bond Protector Nourishing Hair Serum</span></div>
+</div>
+<div class="grp"><div class="gt">Kopfhaut (dünner werdendes Haar)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>The Ordinary Multi-Peptide Serum for Hair Density, 60 ml</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Kérastase Genesis Sérum Fortifiant Anti-Chute</span></div>
+</div>
+<div class="grp"><div class="gt">Skincare, wirkt nachweislich</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Medik8 Crystal Retinal 6</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Paula&#x27;s Choice Clinical 1% Retinol Treatment</span></div>
+<div class="pr"><span class="tag">Ausweich 2</span><span>The Ordinary Retinal 0.2% Emulsion</span></div>
+</div>
+<div class="grp"><div class="gt">Sonnenschutz LSF 50</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Shiseido Ultimate Sun Protector Lotion SPF 50+</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>La Roche-Posay Anthelios UVMune 400 Unsichtbares Fluid LSF 50+</span></div>
+</div>
+</details>
+<details class="pl"><summary><span class="n sm">S</span><span><b>Sephora</b><br><span class="small">Tauentzienstraße 17</span></span></summary><p class="small">Olaplex führt Sephora laut sephora.de. K18, Color Wow und K-Beauty vor Ort erfragen.</p>
+<div class="grp"><div class="gt">Haar reparieren (blondiert, bricht)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Olaplex No.3 Hair Perfector, 100 ml</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>K18 Leave-In Molecular Repair Hair Mask, 15 ml</span></div>
+<div class="pr"><span class="tag">Ausweich 2</span><span>Olaplex No.0 Intensive Bond Building Hair Treatment</span></div>
+</div>
+<div class="grp"><div class="gt">Mehr Fülle (feines Haar)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Olaplex No.9 Bond Protector Nourishing Hair Serum</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Color Wow Xtra Large Bombshell Volumizer</span></div>
+</div>
+<div class="grp"><div class="gt">Funky Skincare: Lachs-DNA (PDRN)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Medicube PDRN Pink Peptide Serum</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Anua PDRN Hyaluronic Acid Capsule 100 Serum</span></div>
+<div class="pr"><span class="tag">Ausweich 2</span><span>The Ordinary Multi-Peptide + Copper Peptides 1% Serum</span></div>
+</div>
+</details>
+<details class="pl"><summary><span class="n sm">K</span><span><b>KaDeWe</b><br><span class="small">Tauentzienstraße 21–24, Beauty-Etage</span></span></summary><p class="small">Color Wow laut Markenliste. Luxus-Marken, Stock vor Ort nicht geprüft.</p>
+<div class="grp"><div class="gt">Mehr Fülle (feines Haar)</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Color Wow Xtra Large Bombshell Volumizer</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Color Wow Raise the Root Thicken &amp; Lift Spray</span></div>
+</div>
+<div class="grp"><div class="gt">Haar reparieren, Luxus</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>Augustinus Bader The Leave-In Hair Treatment</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>K18 Leave-In Molecular Repair Hair Mask</span></div>
+<div class="pr"><span class="tag">Ausweich 2</span><span>Olaplex No.3 Hair Perfector</span></div>
+</div>
+<div class="grp"><div class="gt">Funky Gadget, großes Extra</div>
+<div class="pr first"><span class="tag">Erste Wahl</span><span>CurrentBody Skin LED Light Therapy Face Mask</span></div>
+<div class="pr"><span class="tag">Ausweich 1</span><span>Medik8 Crystal Retinal 6 (falls das Budget kleiner ist)</span></div>
+</div>
+</details>
+<div class="say" style="margin-top:12px"><b>Wenn nichts davon da ist,</b> frag: „Ich suche eine leichte Bond-Repair-Pflege ohne Öl für feines, blondiertes Haar, das bricht.“<br><b>Nicht nehmen:</b> schwere Haaröle und Color Wow Dream Coat (das ist gegen Frizz, nicht für Fülle).</div>
 
 <h2>Wenn's am Ku'damm nicht klappt</h2>
 <ol>
