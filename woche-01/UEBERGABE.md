@@ -57,13 +57,21 @@ Stand 13.12.2026. Nichts gepostet, gesendet oder eingeplant. Jedes Stück brauch
 3. **„Instagram is cracking down“ ist gedeckt.** TechCrunch, 2.12.2026, Aisha Malik, Titel wörtlich „Instagram cracks down on undisclosed realistic AI-generated content“. Inhalt: Reichweite unmarkierter realistischer KI-Inhalte wird eingeschränkt (keine Empfehlungen an neue Zielgruppen). Ein regionaler Rollout wird im Artikel nicht genannt. Flag in `weeks.json` kann auf grün.
 4. **Pinterest Predicts 2027:** im Newsroom bestätigt, 8.12.2026.
 5. **The Tab, 18.11.2026** konnte ich nicht abrufen (Seite blockt automatische Zugriffe). Link vor Freigabe selbst prüfen.
-6. **Serien-Bänder fehlen überall.** Kein Foto mit klarer Lizenz, also weggelassen (auch in den Nacht-Covern C). Laut Regel 14 ist das ein Flag, bis deine eigenen Fotos da sind.
+6. **Serien-Bänder:** nur als markierte Lückenfüller aus Pinterest-Screenshots auf je einem Visual. Auf allen anderen Visuals fehlt das Band. Laut Regel 14 bleibt das ein Flag, bis deine eigenen Fotos da sind.
 7. **Save-Regel Image Mechanics:** verspricht fünf Fragen, Seite 6 zeigt drei. Bleibt offen, wie beauftragt.
 8. **Substack-Titel:** Header nutzt „A board is not a confession.“ (Übergabe), `weeks.json` nennt „The board is not the confession“. Einen wählen.
 9. **Story-Umfrage** Dienstag und Mittwoch ist identisch („Reference room private?“). Beide gebaut, eine ersetzen.
 10. **Handschriftliche Randnotizen** stammen alle aus deinen Texten („leave the costume“, „not after, when everyone gets nervous“, „petty. also true.“, „pin like a strategist“). Trotzdem einmal gegenlesen.
 11. **Bildunterschriften:** Jedes Fremdbild trägt seinen Credit im Visual. In Caption und `refs` muss die Quelle zusätzlich stehen (siehe `quellen.csv`).
 12. **Très Riches Heures, Dezember:** Commons schreibt das Blatt den Brüdern Limbourg und Barthélemy d'Eyck zu. Der Credit nennt beide.
+
+## Update Pinterest-Briefing und Kontext (13.12.)
+- **Kontext-Zeilen:** Alle Reel-Cover (Signal Report A, B, C; FILE 001 A, B, C), die Carousel-Cover (Image Mechanics, December First, Aura) und die LinkedIn-Cover tragen jetzt eine Zeile, die ohne Vorwissen sagt, worum es geht. Texte stammen aus Skript und Caption in `weeks.json`, bei FILE 001 gekürzt. Noch ohne Kontext-Zeile: Overlays, Storys und Folgeseiten. Dort trägt das Cover oder die Caption den Kontext.
+- **Serien-Bänder** (alle fünf als Lückenfüller markiert, „Ribbon · Pinterest ref, source open“, Quelle und Lizenz offen): Signal Report Cover C, Image File Cover C, Image Mechanics Slide 1, December First Slide 1, Aura Cover. Aufgenommen aus deinen Board-Screenshots, nicht als Hauptbild und nicht in bezahlten Posts. Sobald du die Originale fotografiert hast, tauschen.
+- Pinterest war nur ausgeloggt erreichbar. Pins ohne Ursprungsquelle gelten als Referenz oder Lückenfüller (Briefing 2.3 und 2.5). Die Tauben-Treffer von Pinterest sind verworfen (KI und Memes). Skip-Motiv bleibt Whistler (Met, CC0). Alternative, noch nicht eingebaut: James Knight, „Pigeons at Singleton“, 1853 bis 56, Met, CC0.
+- Warburg-Tafeln von Pinterest: nur Referenz in `quellen/referenz/`, Lizenz offen. Commons war im Rate-Limit.
+- Log: `quellen.csv` hat jetzt Pin-URL und Status (verwendet, nur Referenz, Lückenfüller).
+- Offen: Kontext auf Overlays, Storys und Folgeseiten, Drive-Upload der restlichen 33 Dateien, Warburg-Prüfung auf Commons.
 
 ## Vor dem Posten
 - Eigene Fotos: Aura (sechs Fragmente), December First Seite 7, die fünf Serien-Bänder.
