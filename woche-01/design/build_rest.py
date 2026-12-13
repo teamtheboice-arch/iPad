@@ -32,6 +32,11 @@ b.append(paper(90, 900, 900, 330,
 b.append(thread(W, H, "M1080 600 C 1000 640, 980 760, 940 860", (940, 860)))
 b.append(n(1, C["rosel"]))
 b.append(label(CR_DEC, 80, 1290, 13, C["rosel"], "letter-spacing:.1em"))
+b.append(ctx("December First is my method. We set the year-end image first, then build the content strategy backwards.", 70, 1240, 940, C["rosel"], 19))
+bd,_=band("pinterest-screenshot_IMG_0614_band_december-first.png",938,420,125,rot=4,mark=False)
+b.append(bd)
+b.append(label("Ribbon · Pinterest ref",938,665,11,C["rosel"],"letter-spacing:.1em"))
+b.append(label("source open",938,680,11,C["rosel"],"letter-spacing:.1em"))
 emit(S, "slide_01_cover", W, H, page(W, H, C["burg"], "".join(b), grain=False))
 
 b = [block(0, 0, W, H, C["rosel"])]
@@ -124,6 +129,7 @@ b.append(T(f"Ich fange hier nicht mit einem {u('Tipp')} an.", 64, 130, 600, 84, 
 b.append(block(70, 520, 300, 2, C["silver"]))
 b.append(label("Bild: Très Riches Heures, Dezember · gemeinfrei", 70, 548, 15, C["silver"], "letter-spacing:.12em"))
 b.append(thread(W, H, "M600 627 C 640 560, 700 600, 720 540", (720, 540)))
+b.append(ctx("Hi, ich bin Jolina. Ich arbeite in Berlin als Content Strategy Manager an der Schnittstelle von Popkultur, Creatorn, Artists und Brands.", 64, 345, 600, C["rosel"], 24))
 emit(S, "news_1200x627", W, H, page(W, H, C["plum"], "".join(b), grain=False))
 
 W, H = 1080, 1350
@@ -136,6 +142,7 @@ b.append(block(80, 1100, 920, 2, C["silver"]))
 b.append(T("Erst die Headline im Dezember, dann der Weg dahin.", 80, 1130, 900, 36, "newsi", C["ink"]))
 b.append(thread(W, H, "M1080 520 C 1000 580, 1020 640, 960 700", (960, 700)))
 b.append(label(CR_DEC_DE, 80, 1290, 13, C["mauve"], "letter-spacing:.1em"))
+b.append(ctx("Hi, ich bin Jolina. Ich arbeite in Berlin als Content Strategy Manager an der Schnittstelle von Popkultur, Creatorn, Artists und Brands.", 80, 930, 920, C["mauve"], 26))
 emit(S, "dokument-cover_1080x1350", W, H, page(W, H, C["bone"], "".join(b)))
 
 # ================= LinkedIn DO 17.12. (DE) =================
@@ -151,6 +158,7 @@ b.append(paper(440, 150, 720, 300,
 b.append(block(800, 488, 340, 3, C["silver"]))
 b.append(label("Bild: Harper's Weekly, 5.12.1885 · The Met, CC0", 24, 594, 15, C["mauve"], "letter-spacing:.12em"))
 b.append(thread(W, H, "M1200 80 C 1140 120, 1160 160, 1100 180", (1100, 180)))
+b.append(ctx("Slots entstehen schneller als Entscheidungen. Das nenne ich Headline Debt.", 800, 506, 360, C["mauve"], 22))
 emit(S, "news_1200x627", W, H, page(W, H, C["bone"], "".join(b)))
 
 W, H = 1080, 1350
@@ -164,6 +172,7 @@ b.append(block(120, 1090, 860, 3, C["silver"]))
 b.append(T("Reichweite heute, falsche Headline morgen.", 120, 1120, 860, 40, "newsi", C["rosel"]))
 b.append(label("Bild: Harper's Weekly, 5. Dezember 1885 · The Met, CC0", 120, 1280, 15, C["silver"], "letter-spacing:.12em"))
 b.append(thread(W, H, "M0 1200 C 120 1160, 200 1230, 300 1190", (300, 1190)))
+b.append(ctx("Slots entstehen schneller als Entscheidungen. Das nenne ich Headline Debt.", 120, 1190, 860, C["rosel"], 28))
 emit(S, "dokument-cover_1080x1350", W, H, page(W, H, C["plum"], "".join(b), grain=False))
 
 # ================= SO 20.12. · Substack-Header =================
@@ -194,8 +203,12 @@ for i, (x, y, w, h) in enumerate(spots):
 b.append(block(380, 710, 320, 420, C["ice"], "opacity:.55"))
 b.append(T(f"Weird girl. {u('Dream')} job.", 76, 110, 940, 124))
 b.append(block(0, 1190, W, 160, C["rose"]))
-b.append(label("Aura · six fragments · own photos", 80, 1255, 20, C["ink"]))
+b.append(label("Aura · six fragments · own photos", 80, 1310, 20, C["ink"]))
 b.append(thread(W, H, "M1080 320 C 1000 360, 960 300, 900 340", (900, 340)))
+b.append(ctx("things that inspired me recently as a weird girl working her dream job in the creative industry", 80, 1205, 920, C["ink"], 25))
+bd,_=band("pinterest-screenshot_IMG_0582_band_aura.png",880,240,120,rot=4,mark=False)
+b.append(bd)
+b.append(label("Ribbon · Pinterest ref, source open",560,330,12,C["mauve"],"letter-spacing:.1em"))
 emit(S, "slide_01_cover", W, H, page(W, H, C["bone"], "".join(b)))
 
 frags = [

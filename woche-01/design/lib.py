@@ -195,3 +195,8 @@ def band(name, x, y, w, rot=0, seed=5, mark=True):
     if mark:
         out += label("Ribbon · Pinterest ref, source open", x, y + h + 10, 13, C["mauve"], "letter-spacing:.12em")
     return out, h
+
+
+def ctx(text, x, y, w, color=None, size=28):
+    """Kontext-Zeile: sagt Neuen auf Explore in einem Satz, worum es geht."""
+    return T(text, x, y, w, size, "newsi", color or C["ink"])

@@ -37,6 +37,7 @@ b.append(T(f"A board is not a {u('confession')}.", 108, 380, 880, 132, color=C["
 b.append(thread(W, H, "M0 1080 C 120 1060, 200 1000, 300 1000 S 520 1240, 690 1290 S 900 1320, 1080 1250", (690, 1290)))
 b.append(T("pin like a strategist", 620, 1560, 440, 50, "hand", C["rosel"]))
 b.append(label("Own graphic · no borrowed pins", 116, 1700, 17, C["rose"], "letter-spacing:.14em"))
+b.append(ctx("In November, a report said people found a celebrity’s secret Pinterest. Unconfirmed. This is not about gossip.", 116, 1560, 470, C["rosel"], 26))
 emit(S, "cover_A_tafel", W, H, page(W, H, C["plum"], "".join(b), grain=False))
 
 # Cover B · Collage aus zwei Tafel-Details
@@ -53,6 +54,7 @@ b.append(paper(130, 860, 820, 300,
                seed=63, rot=-.6, color=C["paper"]))
 b.append(thread(W, H, "M700 560 C 820 640, 900 760, 880 860", (880, 860)))
 b.append(ink("star_small", 180, 1300, 90, color=C["rosel"]))
+b.append(ctx("In November, a report said people found a celebrity’s secret Pinterest. Unconfirmed. This is not about gossip.", 110, 1730, 860, C["rosel"], 28))
 emit(S, "cover_B_collage", W, H, page(W, H, C["plum"], "".join(b), grain=False))
 
 # Cover C · Nacht, Blitz auf einen einzigen Rahmen
@@ -69,6 +71,7 @@ bd,_=band("pinterest-screenshot_IMG_0613_band_image-file.png",660,1545,200,rot=0
 b.append(paper(640,1530,240,330,'<div style="position:absolute;inset:0;background:#fff"></div>',seed=64,rot=4,color="#fff",under=False))
 b.append(f'<div style="position:absolute;left:0;top:0">{bd.replace("rotate(0deg)","rotate(4deg)")}</div>')
 b.append(label("Ribbon · Pinterest ref, source open",560,1880,13,C["silver"],"letter-spacing:.12em"))
+b.append(ctx("In November, a report said people found a celebrity’s secret Pinterest. Unconfirmed. This is not about gossip.", 150, 1560, 440, C["silver"], 24))
 emit(S, "cover_C_nacht", W, H, page(W, H, C["ink"], "".join(b), grain=False))
 
 # Overlays (transparent, ab y 1500 frei)

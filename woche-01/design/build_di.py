@@ -31,6 +31,12 @@ b.append(tape(820, 620, 150, 46, rot=18, color="rgba(183,121,95,.70)"))
 b.append(thread(W, H, "M1080 1010 C 1010 1080, 1000 1180, 930 1240 S 760 1300, 690 1350", (930, 1240)))
 b.append(num(1, 70, 1200, C["burg"]))
 b.append(credit(CR_IMP, 70, 1270))
+b.append(ctx("I mean every reference room people can see, share or screenshot, not only a public profile.", 70, 1122, 940, C["burg"], 24))
+b.append(paper(880,40,160,300,"",seed=55,rot=5,color=C["paper"]))
+bd,_=band("pinterest-screenshot_IMG_0614_band_image-mechanics.png",892,52,136,rot=5,mark=False)
+b.append(bd)
+b.append(label("Ribbon · Pinterest ref",893,270,11,C["mauve"],"letter-spacing:.1em"))
+b.append(label("source open",893,285,11,C["mauve"],"letter-spacing:.1em"))
 emit(S, "slide_01_cover", W, H, page(W, H, C["rosel"], "".join(b)))
 
 # 02 · Taste goes public: Bilderwand als Band, Text oben

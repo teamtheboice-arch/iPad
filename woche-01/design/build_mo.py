@@ -24,6 +24,7 @@ b.append(ink("arrow", 640, 1490, 110, rot=200))
 b.append(T("leave the costume", 760, 1530, 300, 54, "hand", C["ink"]))
 b.append(label("The Skip List", 92, 1560, 22, C["ink"]))
 b.append(label(CREDIT, 92, 1700, 17, C["mauve"], "letter-spacing:.16em"))
+b.append(ctx("Pinterest published Predicts 2027 on 8 December. Instagram is cracking down on undisclosed realistic AI content.", 92, 1745, 880, C["ink"], 26))
 emit(S, "cover_A_silhouette", W, H, page(W, H, C["bone"], "".join(b)))
 
 # ---------- Cover B · Belege-Collage auf dem Redaktionstisch ----------
@@ -55,6 +56,7 @@ b.append(tape(700, 1640, 150, 44, rot=-10))
 b.append(thread(W, H, "M0 1080 C 180 1180, 420 1290, 600 1380 S 900 1530, 1080 1600", (600, 1380)))
 b.append(ink("star_small", 940, 520, 80, color=C["ink"]))
 b.append(label(CREDIT, 80, 1760, 17, C["bone"], "letter-spacing:.16em"))
+b.append(ctx("Pinterest published Predicts 2027 on 8 December. Instagram is cracking down on undisclosed realistic AI content.", 80, 1805, 920, C["bone"], 24))
 emit(S, "cover_B_belege", W, H, page(W, H, C["bone"], "".join(b)))
 
 # ---------- Cover C · Nacht, Blitz ----------
@@ -73,6 +75,7 @@ b.append(label(CREDIT, 90, 1680, 17, C["silver"], "letter-spacing:.16em"))
 bd,_=band("pinterest-screenshot_IMG_0614_band_signal-report.png",640,1090,300,rot=-8,mark=False)
 b.append(bd)
 b.append(label("Ribbon · Pinterest ref, source open",640,1730,13,C["silver"],"letter-spacing:.12em"))
+b.append(ctx("Pinterest published Predicts 2027 on 8 December. Instagram is cracking down on undisclosed realistic AI content.", 90, 1735, 520, C["silver"], 24))
 emit(S, "cover_C_nacht", W, H, page(W, H, C["ink"], "".join(b), grain=False))
 
 # ---------- Overlays (transparent, unteres Drittel ab y 1500 frei) ----------
