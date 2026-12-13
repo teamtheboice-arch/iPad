@@ -1,0 +1,373 @@
+[
+ {
+  "slot": "mo-signal",
+  "name": "cover_A_silhouette",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mo-signal",
+  "name": "cover_B_belege",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mo-signal",
+  "name": "cover_C_nacht",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mo-signal",
+  "name": "overlay_0-00_two-signals",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mo-signal",
+  "name": "overlay_0-04_send-pinterest",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mo-signal",
+  "name": "overlay_0-19_send-ai-label",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mo-signal",
+  "name": "overlay_0-36_skip-the-copy",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mo-signal",
+  "name": "overlay_0-50_curation",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mo-signal",
+  "name": "story_1_cover",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mo-signal",
+  "name": "story_2_poll",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mo-signal",
+  "name": "story_3_answer",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_01_cover",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_02_taste-public",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_03_boards",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_04_talent",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_05_creative-director",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_06_the-check",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "slide_07_save",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "story_1_tomorrow",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "di-mechanics",
+  "name": "story_2_poll",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mi-file001",
+  "name": "cover_A_tafel",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mi-file001",
+  "name": "cover_B_collage",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mi-file001",
+  "name": "cover_C_nacht",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mi-file001",
+  "name": "overlay_0-00_file-001",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mi-file001",
+  "name": "overlay_0-03_unconfirmed",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mi-file001",
+  "name": "overlay_0-10_reference-rooms",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mi-file001",
+  "name": "overlay_0-24_talent",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mi-file001",
+  "name": "overlay_0-38_creative-director",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mi-file001",
+  "name": "overlay_0-52_pin-like-a-strategist",
+  "W": 1080,
+  "H": 1920,
+  "transparent": true
+ },
+ {
+  "slot": "mi-file001",
+  "name": "story_1_not-the-pins",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mi-file001",
+  "name": "story_2_poll",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "mi-file001",
+  "name": "story_3_rules",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_01_cover",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_02_headline",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_03_backwards",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_04_order",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_05_talent",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_06_creative-director",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "slide_07_your-headline",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "story_1_start",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "do-december",
+  "name": "story_2_question",
+  "W": 1080,
+  "H": 1920,
+  "transparent": false
+ },
+ {
+  "slot": "di-linkedin",
+  "name": "news_1200x627",
+  "W": 1200,
+  "H": 627,
+  "transparent": false
+ },
+ {
+  "slot": "di-linkedin",
+  "name": "dokument-cover_1080x1350",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "do-linkedin",
+  "name": "news_1200x627",
+  "W": 1200,
+  "H": 627,
+  "transparent": false
+ },
+ {
+  "slot": "do-linkedin",
+  "name": "dokument-cover_1080x1350",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "so-substack",
+  "name": "header_1456x816",
+  "W": 1456,
+  "H": 816,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_01_cover",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_02_fragment",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_03_fragment",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_04_fragment",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_05_fragment",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_06_fragment",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ },
+ {
+  "slot": "sa-aura",
+  "name": "slide_07_sentence",
+  "W": 1080,
+  "H": 1350,
+  "transparent": false
+ }
+]
