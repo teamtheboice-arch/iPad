@@ -183,3 +183,15 @@ def frame(x, y, w, h, color, sw=3, extra="", inner=""):
     """Markierter Rahmen (für eigene Fotos oder leere Pins), ohne Schatten."""
     return (f'<div class="blk" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;border:{sw}px solid {color};{extra}">'
             f'{inner}</div>')
+
+
+def band(name, x, y, w, rot=0, seed=5, mark=True):
+    """Serien-Band als markierter Lückenfüller (Pinterest-Screenshot, Quelle offen)."""
+    from PIL import Image as _I
+    bw, bh = _I.open(os.path.join(Q, name)).size
+    h = round(w * bh / bw)
+    out = (f'<div class="img" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url(../../quellen/{name});'
+           f'background-size:100% 100%;transform:rotate({rot}deg)"></div>')
+    if mark:
+        out += label("Ribbon · Pinterest ref, source open", x, y + h + 10, 13, C["mauve"], "letter-spacing:.12em")
+    return out, h

@@ -70,6 +70,9 @@ b.append(ink("star", 820, 640, 150, color=C["paper"], sw=2.6))
 b.append(ink("star_small", 930, 800, 70, color=C["paper"]))
 b.append(thread(W, H, "M0 1210 C 160 1180, 300 1240, 420 1300 S 640 1330, 700 1250", (700, 1250)))
 b.append(label(CREDIT, 90, 1680, 17, C["silver"], "letter-spacing:.16em"))
+bd,_=band("pinterest-screenshot_IMG_0614_band_signal-report.png",640,1090,300,rot=-8,mark=False)
+b.append(bd)
+b.append(label("Ribbon · Pinterest ref, source open",640,1730,13,C["silver"],"letter-spacing:.12em"))
 emit(S, "cover_C_nacht", W, H, page(W, H, C["ink"], "".join(b), grain=False))
 
 # ---------- Overlays (transparent, unteres Drittel ab y 1500 frei) ----------
