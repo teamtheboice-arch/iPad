@@ -23,3 +23,8 @@ Gilt für Emma, Nila, Romina. Ergänzt das Briefing "WRAPPED_2026_Uebergabe_Clau
 ## Technik
 - build.js (pptxgenjs, Geist/Geist Mono) und card.html (Share-Card via Playwright) in diesem Ordner sind die Vorlage.
 - Nach dem Build: PDF rendern, jede Folie ansehen, Overlaps fixen. Upload nach Drive als Google Slides, Titel "BIANCO_<Name> Content Wrapped 2026 (YYMMDD)".
+
+## Sprechernotizen (Feedback Jolina, 15.12.2026)
+- Im SAGEN-Teil nur 1 bis 2 Zahlen pro Folie, und nur als Highlight. Den Rest kann das Talent auf der Folie lesen.
+- Der Schwerpunkt liegt auf Schlussfolgerungen, Mustern, Wie und Warum: Was steckt dahinter? Was heißt das für dich? Was machen wir daraus?
+- Zahlen im Detail gehören in HINTERGRUND und KURZ ERKLÄRT, nicht in den Sprechtext.
