@@ -66,9 +66,10 @@ cfg.ttFacts.forEach((f,i)=>tile(s,8.4,2.1+i*2.45,4.35,2.3,f[0],f[1],f[2],i==1,f[
 // 07 works
 s=slide(false,'Was funktioniert',`Vorlesen: „Das hier liebt deine Community besonders.“\n${SRC_M} Kein Keyword-Clustering möglich (keine Post-Daten aus infludata). Aussagen aus Monats-Notes.${cfg.worksNote?' '+cfg.worksNote:''}`);
 head(s,cfg.worksHead||'Deine Community reagiert auf drei Dinge',cfg.worksSub||'Aus deinen Monatsauswertungen 2026.');
-cfg.works.forEach((t,i)=>{const x=0.6+i*4.1;s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:4.7,fill:{color:i==0?C.bk:C.lc},line:{type:'none'}});
- T(s,t[0],{x:x+0.3,y:2.5,w:3.4,h:1.4,fontSize:54,bold:true,color:i==0?C.rose:C.bk});L(s,t[1],{x:x+0.3,y:4.2,w:3.4,h:0.4,color:i==0?C.rose:C.red,fontSize:9});
- T(s,t[2],{x:x+0.3,y:4.8,w:3.4,h:1.6,fontSize:16,color:i==0?C.ow:C.bk});});
+const WH=cfg.topics?2.75:4.7;cfg.works.forEach((t,i)=>{const x=0.6+i*4.1;s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:WH,fill:{color:i==0?C.bk:C.lc},line:{type:'none'}});
+ const k=cfg.topics?0.55:1;T(s,t[0],{x:x+0.3,y:2.3,w:3.4,h:0.9,fontSize:cfg.topics?40:54,bold:true,color:i==0?C.rose:C.bk});L(s,t[1],{x:x+0.3,y:cfg.topics?3.25:4.2,w:3.4,h:0.3,color:i==0?C.rose:C.red,fontSize:9});
+ T(s,t[2],{x:x+0.3,y:cfg.topics?3.6:4.8,w:3.4,h:1.1,fontSize:cfg.topics?13:16,color:i==0?C.ow:C.bk});});
+if(cfg.topics){L(s,'DIESE THEMEN LIEFEN BESONDERS  /  TIKTOK, GEGEN DEIN Ø-VIDEO',{x:0.6,y:5.05,w:12,h:0.25,color:C.gr,fontSize:9});cfg.topics.forEach((t,i)=>{const x=0.6+i*3.07;s.addShape(p.shapes.RECTANGLE,{x,y:5.35,w:2.92,h:1.45,fill:{color:C.lc},line:{type:'none'}});T(s,t[0],{x:x+0.2,y:5.45,w:2.6,h:0.6,fontSize:28,bold:true,color:C.red});T(s,t[1],{x:x+0.2,y:6.05,w:2.6,h:0.3,fontSize:13,bold:true,color:C.bk});L(s,t[2],{x:x+0.2,y:6.38,w:2.6,h:0.3,color:C.gr,fontSize:8});});}
 // 08 BIANCO ideas
 s=slide(true,'Zusammen',`Vorlesen: „${cfg.ideas} Ideen haben wir dir dieses Jahr geschickt. Danke, dass du so viele davon zu deinem Content gemacht hast.“\n${SRC_M} Spalte „Input (estimated quantity)“, Summe aller Monate 2026. Geschätzte Werte.`);
 L(s,'ZUSAMMEN MIT BIANCO',{x:0.6,y:1.3,w:6,h:0.3,color:C.rose});T(s,String(cfg.ideas),{x:0.6,y:1.7,w:12,h:2.2,fontSize:150,bold:true,color:C.rose});
