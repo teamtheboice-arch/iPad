@@ -56,11 +56,11 @@ cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])CI(s,__dirname+'/'+m[4],x,
 // 04b features
 (cfg.features||[]).forEach(F=>{s=slide(F.dark!==false,F.key,F.notes||'');
  const dk=F.dark!==false;T(s,F.head,{x:0.6,y:0.75,w:12.1,h:0.7,fontSize:32,bold:true,color:dk?C.ow:C.bk});T(s,F.sub,{x:0.6,y:1.42,w:12,h:0.4,fontSize:16,color:dk?C.rose:C.red});
- CI(s,__dirname+'/'+F.img,0.6,2.05,4.3,4.8,F.imgTop);if(F.imgLabel){s.addShape(p.shapes.RECTANGLE,{x:0.6,y:2.05,w:4.3,h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,F.imgLabel,{x:0.72,y:2.14,w:4,h:0.2,color:C.ow,fontSize:8.5});}
- F.tiles.forEach((t,i)=>{const x=5.1,y=2.05+i*1.65,w=7.63,h=1.5;s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dk?'1E1E1E':C.lc},line:{type:'none'}});
+ const IMS=F.imgs||[[F.img,F.imgTop,F.imgLabel,4.3]];let ix=0.6;IMS.forEach(m=>{CI(s,__dirname+'/'+m[0],ix,2.05,m[3],4.8,m[1]);if(m[2]){s.addShape(p.shapes.RECTANGLE,{x:ix,y:2.05,w:m[3],h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,m[2],{x:ix+0.12,y:2.14,w:m[3]-0.2,h:0.2,color:C.ow,fontSize:8.5});}ix+=m[3]+0.1;});
+ F.tiles.forEach((t,i)=>{const x=ix+0.1,y=2.05+i*1.65,w=12.73-x,h=1.5;s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dk?'1E1E1E':C.lc},line:{type:'none'}});
   let tx=w-0.4;if(t[3]){CI(s,__dirname+'/'+t[3],x+w-1.15,y+0.12,1.0,h-0.24);tx=w-1.5;}
-  L(s,t[1],{x:x+0.2,y:y+0.15,w:tx,h:0.25,color:dk?C.rose:C.red,fontSize:8.5});T(s,t[0],{x:x+0.2,y:y+0.45,w:2.6,h:0.8,fontSize:34,bold:true,color:dk?C.ow:C.bk,valign:'middle'});
-  T(s,t[2],{x:x+2.9,y:y+0.45,w:tx-2.7,h:0.85,fontSize:13,color:dk?'B0B0AA':C.gr,valign:'middle'});});});
+  L(s,t[1],{x:x+0.2,y:y+0.15,w:tx,h:0.25,color:dk?C.rose:C.red,fontSize:8.5});const bw=F.imgs?2.0:2.6;T(s,t[0],{x:x+0.2,y:y+0.45,w:bw,h:0.8,fontSize:F.imgs?28:34,bold:true,color:dk?C.ow:C.bk,valign:'middle'});
+  T(s,t[2],{x:x+bw+0.3,y:y+0.4,w:tx-bw-0.1,h:0.95,fontSize:F.imgs?11.5:13,color:dk?'B0B0AA':C.gr,valign:'middle'});});});
 // 05 IG
 s=slide(false,'Instagram',`Vorlesen: „Auf Instagram lag deine Engagement Rate im Schnitt bei ${fmt(erIGm)} Prozent.“\n${SRC_M} ER IG je Monat: ${cfg.erIG.map(v=>v==null?'–':fmt(v)).join(' / ')}. Ø ${fmt(erIGm)} %, Median ${fmt(med(cfg.erIG))} % (${nMon} Monate). Follower: ${SRC_I}`);
 head(s,cfg.igHead,`Instagram: ${cfg.igLabel.toLowerCase().replace('mio.','Mio.').replace('tsd.','Tsd.')} Follower, Ø ${fmt(erIGm)} % Engagement Rate.`);
