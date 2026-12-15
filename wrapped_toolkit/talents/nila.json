@@ -216,7 +216,8 @@
   "TikTok": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). Video 7668398428640087329 30.07. 3.587.463 Reach, 522.113 Likes, 25.930 Saves. TT-Reach gesamt 73,4 Mio. (696 Videos), Median 39,7K. Follower-Wachstum TT nur +18,6K: nicht als Headline.",
   "Was funktioniert": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). Keyword-Clustering der Captions, Median je Cluster gegen Gesamt-Median. Bestie & Sister nur 5 TikToks (klein!). Kurze Haare TT n=28, IG n=54. Outfits TT n=129. Beauty liegt unter Median (0,7x), nicht zeigen. Liker IG: Top-Städte Los Angeles 1,3 %, Mexico City 1,2 %, Berlin 0,9 %, NYC 0,9 %; Sprachen en 53,5 %, de 11,2 %.",
   "Danke": "Share-Card ohne harte Zahlen. „Von Berlin bis Los Angeles“: Liker-Städte laut infludata (LA 1,3 %, Berlin 0,9 %).",
-  "Persona": "Belege: Kurzhaar-Reel (10,3 Mio.), Prada Beauty (3 Mio.), Fashion-Fokus laut monday. Ohne Angriffsfläche: beschreibt, was sie tut, keine Wertung."
+  "Persona": "Belege: Kurzhaar-Reel (10,3 Mio.), Prada Beauty (3 Mio.), Fashion-Fokus laut monday. Ohne Angriffsfläche: beschreibt, was sie tut, keine Wertung.",
+  "Zusammen": "Quelle: monday Input-Spalte, Summe Januar bis November = 547. Auf der Folie bewusst gerundet."
  },
  "commBig": "3,2 Mio.",
  "cover": [
@@ -257,10 +258,13 @@
   "Instagram": "Auf Instagram sieht man, wofür die Leute dich nutzen: als Inspiration. Deine Outfits werden weitergeschickt, an die beste Freundin, mit dem Gedanken: Das brauchst du auch. Und wenn du einfach du bist und lachst, wird das gespeichert.",
   "TikTok": "TikTok ist deine größte Bühne. Dein stärkstes Video hatte über eine halbe Million Likes. Und im November lag deine Engagement Rate auf dem Jahreshoch. Das zeigt: Je persönlicher du wirst, desto enger wird die Bindung.",
   "Was funktioniert": "Wir haben uns gefragt, warum dein Content funktioniert. Erstens sprichst du auf Deutsch, und deine Community feiert das. Zweitens geht es um Girls-Themen, die deine Community näher an dich bringen. Drittens redest du freier als je zuvor. Unten sieht man das Muster: Was mit Freundschaft und Schwester zu tun hat, wird am meisten geteilt. Und deine kurzen Haare speichern sich die Leute als Inspiration.",
-  "Zusammen": "Dieses Jahr haben wir viele Ideen zusammen besprochen. Danke, dass du so offen dafür bist und daraus deinen eigenen Stil machst.",
+  "Zusammen": "Dieses Jahr haben wir über 500 Ideen zusammen besprochen. Und dafür wollen wir uns bei dir bedanken: für dein Vertrauen. Dass du uns deine Ideen, deinen Alltag und deine Plattformen anvertraust, ist nicht selbstverständlich. Und du machst aus jeder Idee etwas, das nach dir klingt.",
   "Serien 2027": "Für 2027 bauen wir auf dem auf, was schon funktioniert. Deutsch auf TikTok, ein fester Beauty-Tag, Get Ready With Me im Gespräch mit deiner Community und mehr Long Form auf YouTube. Die Idee: Mehr von dir als Person, nicht nur von deinen Looks.",
   "Marken": "100 Marken haben dieses Jahr mit dir gearbeitet. Dazu gehören große Fashion-Häuser wie MCM und Sandro Paris. Das zeigt: Fashion-Marken sehen dich als eine von ihnen, nicht nur als Werbefläche.",
   "Persona": "Wenn wir dein Jahr zusammenfassen: Du bist The Style Diarist. Du nimmst deine Community mit in deine Fashion-Welt, mit deinem Bob, deinen Outfits und deinem Alltag.",
   "Danke": "Danke für 2026, Nila. Wir freuen uns riesig auf 2027 mit dir. Rechts siehst du deine Share-Card. Da stehen keine Zahlen drauf, nur deine Highlights. Die kannst du teilen, wenn du magst."
- }
+ },
+ "ideasBig": "Über 500",
+ "ideasSub": "Ideen haben wir dieses Jahr zusammen besprochen. Danke für dein Vertrauen. Das ist nicht selbstverständlich.",
+ "ideasMono": "IDEEN, FORMATE UND INSPIRATIONEN  /  JANUAR BIS NOVEMBER 2026"
 }

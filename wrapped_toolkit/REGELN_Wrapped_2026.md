@@ -28,3 +28,7 @@ Gilt für Emma, Nila, Romina. Ergänzt das Briefing "WRAPPED_2026_Uebergabe_Clau
 - Im SAGEN-Teil nur 1 bis 2 Zahlen pro Folie, und nur als Highlight. Den Rest kann das Talent auf der Folie lesen.
 - Der Schwerpunkt liegt auf Schlussfolgerungen, Mustern, Wie und Warum: Was steckt dahinter? Was heißt das für dich? Was machen wir daraus?
 - Zahlen im Detail gehören in HINTERGRUND und KURZ ERKLÄRT, nicht in den Sprechtext.
+
+## Folie „Zusammen“ / Ideen von BIANCO (Regel, 15.12.2026)
+- Zeig eine gerundete, ungefähre Zahl („Fast 300“, „Über 500“), nie die exakte Summe. Die exakte Zahl steht in den Notizen.
+- Der Text bedankt sich für das Vertrauen, denn das ist nicht selbstverständlich. Kein Stolz auf die eigene Menge.
