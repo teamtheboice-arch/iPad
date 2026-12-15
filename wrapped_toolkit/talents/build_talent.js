@@ -48,7 +48,7 @@ cfg.timeline.forEach((t,i)=>{const w=(12.15-5*0.15)/6,x=0.6+i*(w+0.15);s.addShap
 // 04 moments
 s=slide(false,'Momente',`Vorlesen: „Drei Momente haben dein Jahr geprägt.“\n${SRC_M} Werte aus den Monats-Notes. Bilder: Platzhalter je Post, bitte das Thumbnail genau dieses Posts einsetzen.`);
 head(s,'Drei Momente haben dein Jahr geprägt',cfg.momentsSub);
-cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;ph(s,x,2.1,3.9,2.9,m[3]);s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:0.34,fill:{color:C.bk},line:{type:'none'}});
+cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])s.addImage({path:__dirname+'/'+m[4],x,y:2.1,w:3.9,h:2.9,sizing:{type:'cover',w:3.9,h:2.9}});else ph(s,x,2.1,3.9,2.9,m[3]);s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:0.34,fill:{color:C.bk},line:{type:'none'}});
  L(s,m[0],{x:x+0.12,y:2.19,w:3.6,h:0.2,color:C.ow,fontSize:8.5});T(s,m[1],{x,y:5.15,w:3.9,h:0.7,fontSize:32,bold:true,color:C.bk});T(s,m[2],{x,y:5.85,w:3.9,h:0.8,fontSize:13,color:C.gr});});
 // 05 IG
 s=slide(false,'Instagram',`Vorlesen: „Auf Instagram lag deine Engagement Rate im Schnitt bei ${fmt(erIGm)} Prozent.“\n${SRC_M} ER IG je Monat: ${cfg.erIG.map(v=>v==null?'–':fmt(v)).join(' / ')}. Ø ${fmt(erIGm)} %, Median ${fmt(med(cfg.erIG))} % (${nMon} Monate). Follower: ${SRC_I}`);
@@ -61,8 +61,8 @@ head(s,cfg.ttHead,`TikTok: ${cfg.ttLabel.toLowerCase().replace('mio.','Mio.').re
 chart(s,0.6,2.1,7.6,4.75,cfg.erTT,'ENGAGEMENT RATE TIKTOK 2026 IN %');
 cfg.ttFacts.forEach((f,i)=>tile(s,8.4,2.1+i*2.45,4.35,2.3,f[0],f[1],f[2],i==1));
 // 07 works
-s=slide(false,'Was funktioniert',`Vorlesen: „Das hier liebt deine Community besonders.“\n${SRC_M} Kein Keyword-Clustering möglich (keine Post-Daten aus infludata). Aussagen aus Monats-Notes.`);
-head(s,'Deine Community reagiert auf drei Dinge','Aus deinen Monatsauswertungen 2026.');
+s=slide(false,'Was funktioniert',`Vorlesen: „Das hier liebt deine Community besonders.“\n${SRC_M} Kein Keyword-Clustering möglich (keine Post-Daten aus infludata). Aussagen aus Monats-Notes.${cfg.worksNote?' '+cfg.worksNote:''}`);
+head(s,cfg.worksHead||'Deine Community reagiert auf drei Dinge',cfg.worksSub||'Aus deinen Monatsauswertungen 2026.');
 cfg.works.forEach((t,i)=>{const x=0.6+i*4.1;s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:4.7,fill:{color:i==0?C.bk:C.lc},line:{type:'none'}});
  T(s,t[0],{x:x+0.3,y:2.5,w:3.4,h:1.4,fontSize:54,bold:true,color:i==0?C.rose:C.bk});L(s,t[1],{x:x+0.3,y:4.2,w:3.4,h:0.4,color:i==0?C.rose:C.red,fontSize:9});
  T(s,t[2],{x:x+0.3,y:4.8,w:3.4,h:1.6,fontSize:16,color:i==0?C.ow:C.bk});});
