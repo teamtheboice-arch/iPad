@@ -4,10 +4,11 @@ const p=new P(); p.layout='LAYOUT_WIDE';
 const C={ow:'F5F5F0',bk:'111111',red:'9C0D0D',rose:'E8B5B5',gr:'6B6B66',card:'1E1E1E',lc:'E9E9E2'};
 const F='Geist',M='Geist Mono';let n=0;
 const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
+const NX=k=>(cfg.notes&&cfg.notes[k])?'\n'+cfg.notes[k]:'';
 function slide(dark,title,notes){n++;const s=p.addSlide();s.background={color:dark?C.bk:C.ow};
  s.addText('BIANCO BERLIN  /  CONTENT WRAPPED 2026',{x:0.5,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr});
  s.addText(`${cfg.name}  /  ${title.toUpperCase()}  /  ${String(n).padStart(2,'0')}`,{x:6.83,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr,align:'right'});
- s.addNotes(notes);return s;}
+ s.addNotes(notes+((cfg.notes&&cfg.notes[title])?"\n"+cfg.notes[title]:""));return s;}
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:F,margin:0,valign:'top'},o));
 const L=(s,t,o)=>s.addText(t,Object.assign({fontFace:M,fontSize:10,margin:0,charSpacing:1,valign:'top'},o));
 function ph(s,x,y,w,h,label,dark){s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dark?'2A2A2A':'D9D9D2'},line:{type:'none'}});
@@ -22,7 +23,7 @@ function chart(s,x,y,w,h,vals,title){s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill
   if(v==null)return;const bh=v/mx*(h-1.0);const last=i==10;
   s.addShape(p.shapes.RECTANGLE,{x:bx,y:yb-bh,w:bw*0.7,h:bh,fill:{color:last?C.red:'B5B5AE'},line:{type:'none'}});
   L(s,fmt(v),{x:bx-0.15,y:yb-bh-0.22,w:bw*0.7+0.3,h:0.2,fontSize:7.5,align:'center',color:last?C.red:C.gr,charSpacing:0});});}
-function tile(s,x,y,w,h,big,lab,sub,dark){s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dark?C.bk:C.lc},line:{type:'none'}});
+function tile(s,x,y,w,h,big,lab,sub,dark,th){s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dark?C.bk:C.lc},line:{type:'none'}});if(th){const tw=1.25,thh=h-0.3;s.addImage({path:__dirname+'/'+th,x:x+w-tw-0.15,y:y+0.15,w:tw,h:thh,sizing:{type:'cover',w:tw,h:thh}});w=w-tw-0.15;}
  L(s,lab,{x:x+0.2,y:y+0.18,w:w-0.4,h:0.4,color:dark?C.rose:C.gr,fontSize:8.5});T(s,big,{x:x+0.2,y:y+0.6,w:w-0.4,h:0.7,fontSize:30,bold:true,color:dark?C.ow:C.bk});
  T(s,sub,{x:x+0.2,y:y+h-0.75,w:w-0.4,h:0.6,fontSize:11,color:dark?'B0B0AA':C.gr,valign:'bottom'});}
 const SRC_M='Quelle: monday „Influencer Stategies“ (Board 18410608588), Monats-Item '+cfg.file+'.';
@@ -34,7 +35,7 @@ const erIGm=mean(cfg.erIG),erTTm=mean(cfg.erTT);const nMon=ok(cfg.erIG).length;
 let s=slide(true,'Cover',`Vorlesen: „Das ist dein Wrapped 2026. Dein Jahr in Zahlen, Momenten und Applaus.“\nZeitraum 01.01. bis 14.12.2026. Bilder: Platzhalter, echte Post-Bilder per Rechtsklick → Bild ersetzen einsetzen.`);
 T(s,cfg.name,{x:0.6,y:1.7,w:6.5,h:1.3,fontSize:80,bold:true,color:C.ow});T(s,'2026',{x:0.6,y:2.95,w:6.5,h:1.2,fontSize:72,bold:true,color:C.rose});
 T(s,'Dein Jahr in Zahlen, Momenten und Applaus.',{x:0.6,y:4.4,w:6,h:0.5,fontSize:18,color:C.ow});L(s,'TALENT EDITION  /  1. JAN BIS 14. DEZ 2026',{x:0.6,y:6.7,w:6,h:0.3,color:C.gr});
-ph(s,7.3,0.9,3.2,5.9,'BILD: PORTRAIT',true);ph(s,10.7,0.9,2.1,2.85,'BILD: POST',true);ph(s,10.7,3.95,2.1,2.85,'BILD: POST',true);
+const IM=(f,x,y,w,h,l)=>f?s.addImage({path:__dirname+'/'+f,x,y,w,h,sizing:{type:'cover',w,h}}):ph(s,x,y,w,h,l,true);const cv=cfg.cover||[];IM(cv[0],7.3,0.9,3.2,5.9,'BILD: PORTRAIT');IM(cv[1],10.7,0.9,2.1,2.85,'BILD: POST');IM(cv[2],10.7,3.95,2.1,2.85,'BILD: POST');
 // 02 community
 s=slide(true,'Community',`Vorlesen: „${commL} Menschen folgen dir auf Instagram und TikTok.“\n${SRC_I} Instagram ${cfg.ig.toLocaleString('de-DE')}, TikTok ${cfg.tt.toLocaleString('de-DE')} (gerundet aus infludata-Anzeige). Follower-Entwicklung je Monat steht in monday, bewusst nicht als Headline.`);
 T(s,commL,{x:0.6,y:1.6,w:12,h:2.2,fontSize:150,bold:true,color:C.rose});T(s,cfg.commSub,{x:0.6,y:4.1,w:12,h:0.6,fontSize:26,color:C.ow});
@@ -54,12 +55,12 @@ cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])s.addImage({path:__dirname
 s=slide(false,'Instagram',`Vorlesen: „Auf Instagram lag deine Engagement Rate im Schnitt bei ${fmt(erIGm)} Prozent.“\n${SRC_M} ER IG je Monat: ${cfg.erIG.map(v=>v==null?'–':fmt(v)).join(' / ')}. Ø ${fmt(erIGm)} %, Median ${fmt(med(cfg.erIG))} % (${nMon} Monate). Follower: ${SRC_I}`);
 head(s,cfg.igHead,`Instagram: ${cfg.igLabel.toLowerCase().replace('mio.','Mio.').replace('tsd.','Tsd.')} Follower, Ø ${fmt(erIGm)} % Engagement Rate.`);
 chart(s,0.6,2.1,7.6,4.75,cfg.erIG,'ENGAGEMENT RATE INSTAGRAM 2026 IN %');
-cfg.igFacts.forEach((f,i)=>tile(s,8.4,2.1+i*2.45,4.35,2.3,f[0],f[1],f[2],i==1));
+cfg.igFacts.forEach((f,i)=>tile(s,8.4,2.1+i*2.45,4.35,2.3,f[0],f[1],f[2],i==1,f[3]));
 // 06 TT
 s=slide(false,'TikTok',`Vorlesen: „Auf TikTok lag deine Engagement Rate im Schnitt bei ${fmt(erTTm)} Prozent.“\n${SRC_M} ER TT je Monat: ${cfg.erTT.map(v=>v==null?'–':fmt(v)).join(' / ')}. Ø ${fmt(erTTm)} %, Median ${fmt(med(cfg.erTT))} %. Follower: ${SRC_I}`);
 head(s,cfg.ttHead,`TikTok: ${cfg.ttLabel.toLowerCase().replace('mio.','Mio.').replace('tsd.','Tsd.')} Follower, Ø ${fmt(erTTm)} % Engagement Rate.`);
 chart(s,0.6,2.1,7.6,4.75,cfg.erTT,'ENGAGEMENT RATE TIKTOK 2026 IN %');
-cfg.ttFacts.forEach((f,i)=>tile(s,8.4,2.1+i*2.45,4.35,2.3,f[0],f[1],f[2],i==1));
+cfg.ttFacts.forEach((f,i)=>tile(s,8.4,2.1+i*2.45,4.35,2.3,f[0],f[1],f[2],i==1,f[3]));
 // 07 works
 s=slide(false,'Was funktioniert',`Vorlesen: „Das hier liebt deine Community besonders.“\n${SRC_M} Kein Keyword-Clustering möglich (keine Post-Daten aus infludata). Aussagen aus Monats-Notes.${cfg.worksNote?' '+cfg.worksNote:''}`);
 head(s,cfg.worksHead||'Deine Community reagiert auf drei Dinge',cfg.worksSub||'Aus deinen Monatsauswertungen 2026.');
