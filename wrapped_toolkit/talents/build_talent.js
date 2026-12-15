@@ -8,7 +8,7 @@ const NX=k=>(cfg.notes&&cfg.notes[k])?'\n'+cfg.notes[k]:'';
 function slide(dark,title,notes){n++;const s=p.addSlide();s.background={color:dark?C.bk:C.ow};
  s.addText('BIANCO BERLIN  /  CONTENT WRAPPED 2026',{x:0.5,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr});
  s.addText(`${cfg.name}  /  ${title.toUpperCase()}  /  ${String(n).padStart(2,'0')}`,{x:6.83,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr,align:'right'});
- s.addNotes(notes+((cfg.notes&&cfg.notes[title])?"\n"+cfg.notes[title]:""));return s;}
+ {const ex=(cfg.notes&&cfg.notes[title])?"\n"+cfg.notes[title]:"";const sc=cfg.script&&cfg.script[title];s.addNotes(sc?"SAGEN:\n"+sc+"\n\n—————\nHINTERGRUND (nicht vorlesen):\n"+notes.replace(/^Vorlesen:.*\n?/,"")+ex:notes+ex);}return s;}
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:F,margin:0,valign:'top'},o));
 const L=(s,t,o)=>s.addText(t,Object.assign({fontFace:M,fontSize:10,margin:0,charSpacing:1,valign:'top'},o));
 function ph(s,x,y,w,h,label,dark){s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dark?'2A2A2A':'D9D9D2'},line:{type:'none'}});
