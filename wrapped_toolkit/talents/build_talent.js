@@ -10,7 +10,7 @@ function CI(s,pth,x,y,w,h){const d=_isz.imageSize?_isz.imageSize(_fs.readFileSyn
 function slide(dark,title,notes){n++;const s=p.addSlide();s.background={color:dark?C.bk:C.ow};
  s.addText('BIANCO BERLIN  /  CONTENT WRAPPED 2026',{x:0.5,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr});
  s.addText(`${cfg.name}  /  ${title.toUpperCase()}  /  ${String(n).padStart(2,'0')}`,{x:6.83,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr,align:'right'});
- {const ex=(cfg.notes&&cfg.notes[title])?"\n"+cfg.notes[title]:"";const sc=cfg.script&&cfg.script[title];s.addNotes(sc?"SAGEN:\n"+sc+"\n\n—————\nHINTERGRUND (nicht vorlesen):\n"+notes.replace(/^Vorlesen:.*\n?/,"")+ex:notes+ex);}return s;}
+ {const ex=(cfg.notes&&cfg.notes[title])?"\n"+cfg.notes[title]:"";const sc=cfg.script&&cfg.script[title];const xp=cfg.explain&&cfg.explain[title];s.addNotes(sc?"SAGEN:\n"+sc+(xp?"\n\nKURZ ERKLÄRT (falls Fragen kommen):\n"+xp:"")+"\n\n—————\nHINTERGRUND (nicht vorlesen):\n"+notes.replace(/^Vorlesen:.*\n?/,"")+ex:notes+ex);}return s;}
 const T=(s,t,o)=>s.addText(t,Object.assign({fontFace:F,margin:0,valign:'top'},o));
 const L=(s,t,o)=>s.addText(t,Object.assign({fontFace:M,fontSize:10,margin:0,charSpacing:1,valign:'top'},o));
 function ph(s,x,y,w,h,label,dark){s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dark?'2A2A2A':'D9D9D2'},line:{type:'none'}});
@@ -30,7 +30,7 @@ function tile(s,x,y,w,h,big,lab,sub,dark,th){s.addShape(p.shapes.RECTANGLE,{x,y,
  T(s,sub,{x:x+0.2,y:y+h-0.75,w:w-0.4,h:0.6,fontSize:11,color:dark?'B0B0AA':C.gr,valign:'bottom'});}
 const SRC_M='Quelle: monday „Influencer Stategies“ (Board 18410608588), Monats-Item '+cfg.file+'.';
 const SRC_I='Quelle: infludata Profil-Screenshot vom 14.12.2026 (Drive: Wrapped 2026 Rohdaten/'+cfg.file+').';
-const comm=cfg.ig+cfg.tt;const commL=(comm/1e6).toFixed(2).replace('.',',')+' Mio.';
+const comm=cfg.ig+cfg.tt;const commL=cfg.commBig||((comm/1e6).toFixed(2).replace('.',',')+' Mio.');
 const erIGm=mean(cfg.erIG),erTTm=mean(cfg.erTT);const nMon=ok(cfg.erIG).length;
 
 // 01 cover
