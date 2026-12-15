@@ -6,7 +6,7 @@ const F='Geist',M='Geist Mono';let n=0;
 const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
 const NX=k=>(cfg.notes&&cfg.notes[k])?'\n'+cfg.notes[k]:'';
 const _isz=require('/tmp/claude-0/s/105399662354/scratchpad/node_modules/image-size');const _fs=require('fs');
-function CI(s,pth,x,y,w,h){const d=_isz.imageSize?_isz.imageSize(_fs.readFileSync(pth)):_isz(pth);const sc=Math.max(w/d.width,h/d.height);s.addImage({path:pth,x,y,w:d.width*sc,h:d.height*sc,sizing:{type:'cover',w,h}});}
+function CI(s,pth,x,y,w,h,top){const d=_isz.imageSize?_isz.imageSize(_fs.readFileSync(pth)):_isz(pth);const sc=Math.max(w/d.width,h/d.height);const W=d.width*sc,H=d.height*sc;if(top!=null)s.addImage({path:pth,x,y,w:W,h:H,sizing:{type:'crop',x:(W-w)/2,y:Math.min(H-h,Math.max(0,H*top)),w,h}});else s.addImage({path:pth,x,y,w:W,h:H,sizing:{type:'cover',w,h}});}
 function slide(dark,title,notes){n++;const s=p.addSlide();s.background={color:dark?C.bk:C.ow};
  s.addText('BIANCO BERLIN  /  CONTENT WRAPPED 2026',{x:0.5,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr});
  s.addText(`${cfg.name}  /  ${title.toUpperCase()}  /  ${String(n).padStart(2,'0')}`,{x:6.83,y:0.25,w:6,h:0.3,fontFace:M,fontSize:9,color:C.gr,align:'right'});
@@ -51,7 +51,7 @@ cfg.timeline.forEach((t,i)=>{const w=(12.15-5*0.15)/6,x=0.6+i*(w+0.15);s.addShap
 // 04 moments
 s=slide(false,'Momente',`Vorlesen: „Drei Momente haben dein Jahr geprägt.“\n${SRC_M} Werte aus den Monats-Notes. Bilder: Platzhalter je Post, bitte das Thumbnail genau dieses Posts einsetzen.`);
 head(s,'Drei Momente haben dein Jahr geprägt',cfg.momentsSub);
-cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])CI(s,__dirname+'/'+m[4],x,2.1,3.9,2.9);else ph(s,x,2.1,3.9,2.9,m[3]);s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:0.34,fill:{color:C.bk},line:{type:'none'}});
+cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])CI(s,__dirname+'/'+m[4],x,2.1,3.9,2.9,m[5]);else ph(s,x,2.1,3.9,2.9,m[3]);s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:3.9,h:0.34,fill:{color:C.bk},line:{type:'none'}});
  L(s,m[0],{x:x+0.12,y:2.19,w:3.6,h:0.2,color:C.ow,fontSize:8.5});T(s,m[1],{x,y:5.15,w:3.9,h:0.7,fontSize:32,bold:true,color:C.bk});T(s,m[2],{x,y:5.85,w:3.9,h:0.8,fontSize:13,color:C.gr});});
 // 05 IG
 s=slide(false,'Instagram',`Vorlesen: „Auf Instagram lag deine Engagement Rate im Schnitt bei ${fmt(erIGm)} Prozent.“\n${SRC_M} ER IG je Monat: ${cfg.erIG.map(v=>v==null?'–':fmt(v)).join(' / ')}. Ø ${fmt(erIGm)} %, Median ${fmt(med(cfg.erIG))} % (${nMon} Monate). Follower: ${SRC_I}`);
