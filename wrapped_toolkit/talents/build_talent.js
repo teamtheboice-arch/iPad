@@ -72,8 +72,8 @@ const WH=cfg.topics?2.75:4.7;cfg.works.forEach((t,i)=>{const x=0.6+i*4.1;s.addSh
 if(cfg.topics){L(s,'DIESE THEMEN LIEFEN BESONDERS  /  TIKTOK, GEGEN DEIN Ø-VIDEO',{x:0.6,y:5.05,w:12,h:0.25,color:C.gr,fontSize:9});cfg.topics.forEach((t,i)=>{const x=0.6+i*3.07;s.addShape(p.shapes.RECTANGLE,{x,y:5.35,w:2.92,h:1.45,fill:{color:C.lc},line:{type:'none'}});T(s,t[0],{x:x+0.2,y:5.45,w:2.6,h:0.6,fontSize:28,bold:true,color:C.red});T(s,t[1],{x:x+0.2,y:6.05,w:2.6,h:0.3,fontSize:13,bold:true,color:C.bk});L(s,t[2],{x:x+0.2,y:6.38,w:2.6,h:0.3,color:C.gr,fontSize:8});});}
 // 08 BIANCO ideas
 s=slide(true,'Zusammen',`Vorlesen: „${cfg.ideas} Ideen haben wir dir dieses Jahr geschickt. Danke, dass du so viele davon zu deinem Content gemacht hast.“\n${SRC_M} Spalte „Input (estimated quantity)“, Summe aller Monate 2026. Geschätzte Werte.`);
-L(s,'ZUSAMMEN MIT BIANCO',{x:0.6,y:1.3,w:6,h:0.3,color:C.rose});T(s,String(cfg.ideas),{x:0.6,y:1.7,w:12,h:2.2,fontSize:150,bold:true,color:C.rose});
-T(s,'Ideen, Formate und Inspirationen von uns für dich.',{x:0.6,y:4.2,w:12,h:0.6,fontSize:26,color:C.ow});L(s,'GESCHÄTZT  /  JANUAR BIS NOVEMBER 2026',{x:0.6,y:6.5,w:12,h:0.3,color:C.gr,fontSize:11});
+L(s,'ZUSAMMEN MIT BIANCO',{x:0.6,y:1.3,w:6,h:0.3,color:C.rose});T(s,cfg.ideasBig||String(cfg.ideas),{x:0.6,y:1.7,w:12,h:2.2,fontSize:150,bold:true,color:C.rose});
+T(s,cfg.ideasSub||'Ideen, Formate und Inspirationen von uns für dich.',{x:0.6,y:4.2,w:12,h:1.2,fontSize:26,color:C.ow});L(s,cfg.ideasMono||'GESCHÄTZT  /  JANUAR BIS NOVEMBER 2026',{x:0.6,y:6.5,w:12,h:0.3,color:C.gr,fontSize:11});
 // 09 series
 s=slide(false,'Serien 2027',`Vorlesen: „Für 2027 sehen wir vier Serien mit Potenzial.“\nEmpfehlungen, keine Messwerte. Abgeleitet aus offenen Punkten und Wins in monday.`);
 head(s,'Vier Serien mit Potenzial für 2027','Jede Serie baut auf etwas auf, das 2026 funktioniert hat.');
