@@ -1,14 +1,267 @@
-{"name":"ROMINA","file":"Romina","persona":"The Honest Friend","personaSub":"Du testest ehrlich, lachst über dich selbst und nimmst deine Community mit in deinen Alltag als Mama.","personaProof":"EHRLICHE PRODUKTTESTS   /   HAAR-REEL   /   MAMA-MOMENTE",
-"ig":1500000,"tt":793900,"igLabel":"1,5 MIO.","ttLabel":"794 TSD.","commSub":"Menschen folgen dir. Auf Instagram und TikTok.",
-"erIG":[2.7,5.8,2.5,7.4,2.9,2.7,2.9,3.2,1.2,3.3,3.1],"erTT":[5.9,5.8,5.1,5.6,5.5,5.6,5.6,5.2,5.6,5.7,6.3],
-"igHead":"Dein Instagram wächst, wenn du ehrlich bist","ttHead":"TikTok läuft wieder, organisch und nah",
-"igFacts":[["+3,4 %","FOLLOWER-WACHSTUM IG IM NOVEMBER","Stärkstes Wachstum aller BIANCO-Talents im Monat."],["Neu","DEIN PRIVATERER ACCOUNT","Im April gestartet und sehr positiv aufgenommen."]],
-"ttFacts":[["+12,3 %","FOLLOWER-WACHSTUM TT IM APRIL","Danach +12,2 % im Mai und +7,6 % im Juni."],["6,3 %","TIKTOK-ER IM NOVEMBER","Dein Höchstwert im Jahr."]],
-"timeline":[["FEB","Neuer Look","Bio, Cover und Schriften auf Instagram neu aufgestellt."],["APRIL","Zwei Accounts","Dein privaterer Account kommt sehr gut an. TikTok wird wieder aktiv."],["APR–JUN","Wachstum","TikTok wächst um 12,3 % im April, 12,2 % im Mai und 7,6 % im Juni."],["MAI","Gillette Venus","Kooperation, zu der du dich mit uns beraten hast."],["JULI","Deine Formate","Hacks testen, Body Positivity mit Humor und Alltags-POV."],["NOVEMBER","Bestes Wachstum","+3,4 % auf Instagram, +3,8 % auf TikTok. Ehrliche Produkttests als Folge."]],
-"moments":[["NOVEMBER / REEL","3,3 Mio.","Views für dein Haar-Reel.","BILD: HAAR-REEL"],["NOVEMBER / REEL","1,6 Mio.","Views für „Das letzte Bild“.","BILD: DAS LETZTE BILD"],["NOVEMBER / REEL","4,3K Saves","Lidschatten Stick. So viele Saves hatte noch kein Video in unseren Reports.","BILD: LIDSCHATTEN STICK"]],
-"momentsSub":"Haare, ein Foto mit Geschichte und ein Rekord an Saves.",
-"works":[["Ehrlich","PRODUKTTESTS","Deine ehrliche Meinung ist ein eigenes Format geworden."],["Haare","DEIN TOP-THEMA","3,3 Mio. Views für ein einziges Haar-Reel."],["Humor","BODY POSITIVITY X HUMOR","Eines deiner Formate, das konstant funktioniert."]],
-"series":[["SERIE","Ehrlich getestet","Baut auf deinen Produkttests auf. Feste Folge, fester Tag."],["MODELING","Model Diaries","Folge 3 steht noch aus. Zeigt Kund:innen, was du kannst."],["COMMUNITY","Du fragst, ich antworte","Video-Antworten auf Kommentare, zum Beispiel zur Friseur-Frage."],["STRATEGIE '26","Move with Romina","Fitness gehört zu deiner Strategie. Ideen liegen bereit."]],
-"brands":98,"brandPieces":610,"emv":"2,9 Mio. €","brandHead":"98 Marken in 12 Monaten. Vier stechen heraus","brandList":[["Doonails","58 Inhalte","9,6 Mio. Reichweite"],["Oner Active","17 Inhalte","2 Mio. Reichweite"],["Gillette Venus","5 Inhalte","2,1 Mio. Reichweite"],["rhode skin","6 Inhalte","767K Reichweite"]],
-"ideas":278,"cardRows":[["PERSONA","The Honest Friend"],["DEIN TOP-THEMA","Haare"],["DEIN FORMAT DES JAHRES","Ehrlich getestet"],["DEIN REKORD","Lidschatten Stick"],["DEIN JAHR","Zwei Accounts, eine Community"]],
-"resilience":null}
+{
+ "name": "ROMINA",
+ "file": "Romina",
+ "persona": "The Honest Friend",
+ "personaSub": "Du sprichst ehrlich über deinen Körper, dein Leben als Mama und alles dazwischen. Deine Community fühlt sich verstanden.",
+ "personaProof": "„WIE WEIT WIR SCHON GEKOMMEN SIND“   /   STÄRKER ALS ZUVOR   /   ROMI X EMMA",
+ "ig": 1499667,
+ "tt": 792009,
+ "igLabel": "1,5 MIO.",
+ "ttLabel": "792 TSD.",
+ "commSub": "Menschen folgen dir. Über 400.000 davon sind 2026 dazugekommen.",
+ "erIG": [
+  2.7,
+  5.8,
+  2.5,
+  7.4,
+  2.9,
+  2.7,
+  2.9,
+  3.2,
+  1.2,
+  3.3,
+  3.1
+ ],
+ "erTT": [
+  5.9,
+  5.8,
+  5.1,
+  5.6,
+  5.5,
+  5.6,
+  5.6,
+  5.2,
+  5.6,
+  5.7,
+  6.3
+ ],
+ "igHead": "Ehrlichkeit über deinen Körper bewegt Millionen",
+ "ttHead": "Dein TikTok ist um über die Hälfte gewachsen",
+ "igFacts": [
+  [
+   "7,4 Mio.",
+   "REICHWEITE FÜR DEINE EHRLICHEN EMOTIONEN",
+   "Juli. Ein Thema, das du zum ersten Mal angesprochen hast.",
+   "img/rom_Dac5GVZpkyx.jpg"
+  ],
+  [
+   "3,3 Mio.",
+   "„STÄRKER ALS JEMALS ZUVOR“",
+   "Oktober. Ein Kind und ein Kreuzbandriss später.",
+   "img/rom_DeBui3GNsHu.jpg"
+  ]
+ ],
+ "ttFacts": [
+  [
+   "+280K",
+   "NEUE FOLLOWER AUF TIKTOK",
+   "Von 512K im Januar auf 792K."
+  ],
+  [
+   "86K",
+   "SAVES FÜR DEINEN BIKINI HACK",
+   "Juni. Dein mit Abstand meistgespeichertes Video.",
+   "img/rom_7646371289774574880.jpg"
+  ]
+ ],
+ "timeline": [
+  [
+   "FEB",
+   "Neuer Look",
+   "Bio, Cover und Schriften auf Instagram neu aufgestellt."
+  ],
+  [
+   "APRIL",
+   "Zwei Accounts",
+   "Dein privaterer Account kommt sehr gut an. TikTok wird wieder aktiv."
+  ],
+  [
+   "MAI",
+   "8 Mio.",
+   "Dein Reel über den eigenen Weg wird dein stärkster des Jahres."
+  ],
+  [
+   "JULI",
+   "Romi x Emma",
+   "Dein eigenes Produkt mit Emma bei More Nutrition."
+  ],
+  [
+   "OKTOBER",
+   "Stärker als zuvor",
+   "Nach Kreuzbandriss und Schwangerschaft zeigst du, was dein Körper kann."
+  ],
+  [
+   "NOVEMBER",
+   "New York",
+   "Deine Reise, und zwei aus deiner Community kommen mit."
+  ]
+ ],
+ "moments": [
+  [
+   "MAI / INSTAGRAM",
+   "8 Mio.",
+   "Reichweite für „Wie weit wir schon gekommen sind“. Dein stärkster Reel.",
+   "BILD",
+   "img/rom_DYP3YSlJ7p8.jpg"
+  ],
+  [
+   "JULI / INSTAGRAM",
+   "5,6K",
+   "Kommentare auf deinen Launch von Romi x Emma bei More Nutrition.",
+   "BILD",
+   "img/rom_DbDpFhKJ4YH.jpg"
+  ],
+  [
+   "NOVEMBER / INSTAGRAM",
+   "NYC",
+   "Deine Reise nach New York. Und zwei aus deiner Community durften mit.",
+   "BILD",
+   "img/rom_DgDbzh0tKBM.jpg"
+  ]
+ ],
+ "momentsSub": "Dein Körper, dein eigenes Produkt und New York.",
+ "works": [
+  [
+   "Ehrlich",
+   "PRODUKTTESTS",
+   "Deine ehrliche Meinung ist ein eigenes Format geworden."
+  ],
+  [
+   "Körper",
+   "DEIN TOP-THEMA",
+   "Du sprichst ehrlich darüber, wie sich dein Körper verändert."
+  ],
+  [
+   "Humor",
+   "BODY POSITIVITY X HUMOR",
+   "Eines deiner Formate, das konstant funktioniert."
+  ]
+ ],
+ "series": [
+  [
+   "SERIE",
+   "Ehrlich getestet",
+   "Baut auf deinen Produkttests auf. Feste Folge, fester Tag."
+  ],
+  [
+   "MODELING",
+   "Model Diaries",
+   "Folge 3 steht noch aus. Zeigt Kund:innen, was du kannst."
+  ],
+  [
+   "COMMUNITY",
+   "Du fragst, ich antworte",
+   "Video-Antworten auf Kommentare, zum Beispiel zur Friseur-Frage."
+  ],
+  [
+   "STRATEGIE '26",
+   "Move with Romina",
+   "Fitness gehört zu deiner Strategie. Ideen liegen bereit."
+  ]
+ ],
+ "brands": 98,
+ "brandPieces": 610,
+ "emv": "2,9 Mio. €",
+ "brandHead": "98 Marken in 12 Monaten. Vier stechen heraus",
+ "brandList": [
+  [
+   "Doonails",
+   "58 Inhalte",
+   "9,6 Mio. Reichweite"
+  ],
+  [
+   "Oner Active",
+   "17 Inhalte",
+   "2 Mio. Reichweite"
+  ],
+  [
+   "Gillette Venus",
+   "5 Inhalte",
+   "2,1 Mio. Reichweite"
+  ],
+  [
+   "rhode skin",
+   "6 Inhalte",
+   "767K Reichweite"
+  ]
+ ],
+ "ideas": 278,
+ "cardRows": [
+  [
+   "PERSONA",
+   "The Honest Friend"
+  ],
+  [
+   "DEIN COMEBACK",
+   "Stärker als je zuvor"
+  ],
+  [
+   "DEIN EIGENES PRODUKT",
+   "Romi x Emma"
+  ],
+  [
+   "DEIN LAUTESTER MOMENT",
+   "New York mit deiner Community"
+  ],
+  [
+   "DEINE COMMUNITY-HAUPTSTADT",
+   "Berlin"
+  ]
+ ],
+ "resilience": null,
+ "commBig": "2,3 Mio.",
+ "cover": [
+  "img/rom_DYP3YSlJ7p8.jpg",
+  "img/rom_DgDbzh0tKBM.jpg",
+  "img/rom_DbDpFhKJ4YH.jpg"
+ ],
+ "topicsLabel": "DIESE THEMEN LIEFEN BESONDERS  /  GEGEN DEIN Ø-POST",
+ "topics": [
+  [
+   "1,9x",
+   "Dein Körper",
+   "MEHR REICHWEITE / INSTAGRAM"
+  ],
+  [
+   "1,3x",
+   "Mama-Momente",
+   "MEHR REICHWEITE / INSTAGRAM"
+  ],
+  [
+   "1,5x",
+   "Mama-Momente",
+   "MEHR SAVES / TIKTOK"
+  ],
+  [
+   "3,8x",
+   "Freundinnen",
+   "MEHR KOMMENTARE / INSTAGRAM"
+  ]
+ ],
+ "cardImg": "img/rom_DgDbzh0tKBM.jpg",
+ "cardPos": "center 40%",
+ "notes": {
+  "Community": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). IG 1.365.094 (07.01.) → 1.499.667 (14.12.) = +134.573. TT 512.015 (15.01.) → 792.009 (13.12.) = +279.994 (+55 %). Summe 2.291.676, Zuwachs 414.567.",
+  "Momente": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). Reel DYP3YSlJ7p8 12.05. 8.003.156 Reach. Reel DbDpFhKJ4YH 21.07. „Emma x Romi“ (Anzeige) 1.338.662 Reach, 5.577 Kommentare. New York: Verlosungs-Post DfuWQiGDWfh 14.11. (214K Kommentare, Gewinnspiel: Kommentare nicht als KPI werten), Reel DgDbzh0tKBM 22.11. „Danke New York“ 1,53 Mio. Reach. Gewinnspiele (iPhone, Chanel, Beauty-Paket, NY) treiben Kommentarzahlen stark: in den Notizen lassen, nicht als Community-Kennzahl.",
+  "Instagram": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). Dac5GVZpkyx 06.07. 7.388.417 Reach, 3.130 Kommentare. DeBui3GNsHu 03.10. 3.334.247 Reach („Ein Kind, 16 Monate & ein Kreuzbandriss später“). IG-Reach gesamt 444,2 Mio. (287 Posts/Reels), Median 1,41 Mio.",
+  "TikTok": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). TT-Follower siehe Community. Video 7646371289774574880 01.06. 86.210 Saves, 9.687 Shares (Bikini Hack). TT-Reach gesamt 296,9 Mio. (669 Videos), Median 269K.",
+  "Was funktioniert": "Quelle: infludata Watchlist-API, 01.01.–14.12.2026 (Reichweite geschätzt). Keyword-Clustering, Median je Cluster gegen Gesamt-Median. Körper n=13 IG, Mama IG n=23, TT n=12, Freundinnen IG n=10. Gewinnspiele (54x Kommentare) bewusst nicht gezeigt. Liker IG: 95 % weiblich, 75,5 % Deutschland, Top-Städte Berlin 3,9 %, Hamburg 2,5 %, Köln 2,1 %, München 2,1 %, Wien 1,5 %.",
+  "Danke": "Share-Card ohne harte Zahlen. Community-Hauptstadt Berlin laut infludata Liker (3,9 %).",
+  "Persona": "Belege: Reel 12.05. (8 Mio.), Umkleide-Reel 06.07. (7,4 Mio.), Kreuzband-Reel 03.10. Ohne Angriffsfläche: positiv, keine Wertung anderer Körper.",
+  "Marken": "Doonails x Romina Palm: Special Limited Edition „Wild at Heart“ bei dm, 5 Designs (dm.de/marken/doonails/marken-highlights-wild-at-heart-3629784). infludata: 58 Doonails-Inhalte, 9,6 Mio. Reichweite."
+ },
+ "script": {
+  "Cover": "Romina, das ist dein Content Wrapped 2026. Wir schauen zusammen auf dein Jahr, auf das, was du aufgebaut hast, und vor allem wollen wir dir heute applaudieren.",
+  "Community": "Über zwei Millionen Menschen folgen dir. Und dieses Jahr sind besonders viele dazugekommen, vor allem auf TikTok. Das passiert nicht zufällig: Die Leute bleiben, weil sie sich bei dir verstanden fühlen.",
+  "Dein Jahr": "Dein Jahr hat einen klaren roten Faden: Du bist ehrlicher geworden. Mit dem zweiten Account hast du mehr von dir gezeigt, dann hast du offen über deinen Körper gesprochen, ein eigenes Produkt mit Emma rausgebracht und am Ende sogar deine Community mit nach New York genommen.",
+  "Momente": "Schau dir deine drei Momente an. Der stärkste ist kein Werbe-Video, sondern ein Satz: Wir schauen oft auf das, was fehlt, statt zu sehen, wie weit wir gekommen sind. Damit hast du acht Millionen Menschen erreicht. Dann Romi x Emma, dein eigenes Produkt. Und New York, wo zwei aus deiner Community mitdurften. Das zeigt, wie nah du deinen Leuten bist.",
+  "Instagram": "Auf Instagram sieht man ein klares Muster: Wenn du ehrlich über deinen Körper sprichst, hören dir Millionen zu. Deine ehrlichen Emotionen im Juli und dein „stärker als jemals zuvor“ nach dem Kreuzbandriss gehören zu deinen stärksten Reels. Du machst anderen Frauen Mut.",
+  "TikTok": "Auf TikTok hast du dieses Jahr einen riesigen Sprung gemacht, um über die Hälfte gewachsen. Und dein Bikini Hack wurde so oft gespeichert wie kein anderes Video. Das heißt: Die Leute vertrauen deinen Tipps und wollen sie wiederfinden.",
+  "Was funktioniert": "Warum funktioniert dein Content? Weil du ehrlich testest, über dich selbst lachst und Themen ansprichst, über die andere schweigen. Unten sieht man das Muster: Posts über deinen Körper erreichen fast doppelt so viele Menschen wie dein normaler Post. Und Mama-Momente werden auf TikTok öfter gespeichert. Die Leute suchen bei dir das echte Leben.",
+  "Zusammen": "Dieses Jahr haben wir viele Ideen zusammen besprochen. Danke, dass du so offen dafür bist und jedes Mal deine eigene Geschichte daraus machst.",
+  "Serien 2027": "Für 2027 bauen wir auf dem auf, was deine Community schon liebt: ehrliche Tests als feste Serie, deine Model Diaries, Antworten auf eure Fragen und Bewegung mit Romina. Der rote Faden bleibt: echt, nah und ehrlich.",
+  "Marken": "Fast 100 Marken haben dieses Jahr mit dir gearbeitet, allen voran Doonails, sogar mit deiner eigenen Limited Edition bei dm. Das zeigt: Marken wollen deine Ehrlichkeit, weil deine Community dir glaubt.",
+  "Persona": "Wenn wir dein Jahr zusammenfassen: Du bist The Honest Friend. Du sprichst ehrlich über deinen Körper, dein Leben als Mama und alles dazwischen. Und deine Community fühlt sich dadurch verstanden.",
+  "Danke": "Danke für 2026, Romina. Wir freuen uns riesig auf 2027 mit dir. Rechts siehst du deine Share-Card. Da stehen keine Zahlen drauf, nur deine Highlights. Die kannst du teilen, wenn du magst."
+ }
+}
