@@ -4,53 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trend-Kompass</title>
-<meta name="claude:search" content="Persönliches Arbeitstool für den Weg in Trendforschung und Strategie: ein Signal-Radar zum Sammeln und Clustern von Weak Signals, ein Lernpfad mit Büchern und Medien, Köpfe der Branche, Methodenkarten, drei Karrierepfade mit 90-Tage-Plan und ein Faktencheck. Kobaltblaue Kopfzeile mit Radar-Grafik, Tabs darunter. Ähnlich einem Trendbook oder Foresight-Notizbuch.">
+<meta name="claude:search" content="Persönliches Lern- und Arbeitstool für den Weg in Trendforschung und Strategie, gebaut für visuelles und auditives Lernen: tägliche Mission mit Fokus-Timer, Signal-Radar mit Fotos und Moodboard, Lernkarten, Bücher mit Covern, Köpfe mit Porträts, Methoden mit Diagrammen und Hörstunden zum Vorlesen. Kobaltblau mit Pink, große Bilder, kurze Texte. Ähnlich einem Trendbook, Foresight-Notizbuch oder Lern-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfbf8,#0c1030);--ink:light-dark(#11131c,#eef0fb);--mut:light-dark(#585d70,#a6acc9);
 --blue:light-dark(#2340d8,#1b2fa8);--blue2:light-dark(#e8ecff,#161c4a);--pink:#ff4f9a;--card:light-dark(#fff,#121845);--line:light-dark(#dfe1ea,#2a3170)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(36px,6vw,56px);font-weight:800}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:800}
 h2{font-size:clamp(26px,3.6vw,38px);font-weight:700}
 h3{font-size:19px;font-weight:700;line-height:1.2}
 p{margin:0 0 .8em;max-width:68ch}
 a{color:inherit;text-decoration-color:var(--pink);text-underline-offset:3px}
+img{max-width:100%;display:block}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--blue);color:#fff}
-header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+header.band{padding-block:clamp(20px,3vw,40px)}
 header p{color:#dfe4ff;font-size:17px}
-header .who{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.pill{display:inline-block;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600;background:rgba(255,255,255,.14);color:#fff}
-.pill.hot{background:var(--pink);color:#fff}
-#radar{width:100%;aspect-ratio:1;max-height:520px;display:block}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;min-width:110px}
+.stat b{display:block;font-family:Syne,sans-serif;font-size:30px;line-height:1}
+.stat span{font-size:13px;color:#dfe4ff}
+.lvl{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:12px;max-width:420px}.lvl i{display:block;height:100%;background:var(--pink)}
+#radar{width:100%;aspect-ratio:1;max-height:360px;display:block;margin-inline:auto}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
 nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:99px;font-weight:600;font-size:15px;color:var(--mut);min-height:44px;display:flex;align-items:center}
 nav a[aria-current]{background:var(--ink);color:var(--bg)}
 section[data-v]{display:none}section[data-v].on{display:block}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;overflow:hidden}
 .card p{font-size:15px}
 .meta{font-size:13px;color:var(--mut)}
 .tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--blue2);margin:0 4px 4px 0}
 .tag.ok{background:light-dark(#e3f4ea,#173a28)}.tag.warn{background:light-dark(#ffe6f1,#4a1730)}
 .lead{font-size:18px;color:var(--mut)}
-.intent{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:20px}
-.intent a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.intent a:hover,.intent a:focus-visible{border-color:var(--pink)}
-.intent b{display:block;font-family:Syne,sans-serif;font-size:20px;margin-bottom:6px}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
 button.pri{background:var(--ink);color:var(--bg)}
 button.hot{background:var(--pink);border-color:var(--pink);color:#fff}
+button.sm{min-height:36px;padding:4px 12px;font-size:14px}
 button:disabled{opacity:.5;cursor:default}
+.say{display:inline-flex;align-items:center;gap:6px;border-color:var(--line);font-size:14px;min-height:36px;padding:4px 12px}
+.say svg{width:16px;height:16px}
+.say[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 textarea{min-height:84px;resize:vertical}
@@ -59,15 +64,15 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}
 .form .full{grid-column:1/-1}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .split{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-.sig{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.dot{width:14px;height:14px;border-radius:50%;margin-top:5px}
+.sig{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--blue2);display:grid;place-items:center}
 .sig small{color:var(--mut)}
 .x{border:0;min-height:36px;padding:4px 10px;color:var(--mut);font-weight:500}
 .status{display:flex;gap:4px;flex-wrap:wrap}
 .status button{min-height:36px;padding:4px 12px;font-size:14px;border-color:var(--line);font-weight:500}
 .status button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .bar{height:10px;border-radius:99px;background:var(--blue2);overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}
-.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:400;font-size:16px}
 .check input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--pink)}
 .check.done span{text-decoration:line-through;color:var(--mut)}
 .wk{font-family:Syne,sans-serif;font-weight:700;margin:18px 0 2px}
@@ -85,12 +90,53 @@ th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);verti
 th{font-size:13px;color:var(--mut);font-weight:600}
 .scroll{overflow-x:auto}
 .note{font-size:13px;color:var(--mut)}
-.trend{border-left:4px solid var(--pink)}
 .empty{text-align:center;padding:32px 16px;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
 textarea.n{min-height:60px;font-size:15px;margin-top:8px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center;color:var(--blue)}
+:root[data-theme=dark] summary{color:#9fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) summary{color:#9fb0ff}}
+/* today */
+.today{display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.mission{background:var(--pink) radial-gradient(circle at 92% 110%,rgba(255,255,255,.22) 0 22%,transparent 22.5%),var(--pink);color:#fff;border:0}
+.mission h3{font-size:clamp(24px,3vw,32px)}
+.mission .meta{color:#ffe3ef}
+.mission button{border-color:#fff;color:#fff}.mission button.pri{background:#fff;color:#c2185b}
+.timer{display:grid;place-items:center;text-align:center}
+#ring{width:min(240px,70vw);height:auto}
+#tt{font-family:Syne,sans-serif;font-size:44px;font-weight:800}
+.intent{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:20px}
+.intent a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden}
+.intent a:hover,.intent a:focus-visible{border-color:var(--pink)}
+.intent svg{display:block;width:100%;height:110px}
+.intent div{padding:14px 16px}
+.intent b{display:block;font-family:Syne,sans-serif;font-size:20px;margin-bottom:4px}
+/* people/books */
+.pic{margin:-18px -18px 14px;aspect-ratio:4/3;background:var(--blue2);position:relative}
+.pic img,.pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.pic .cr{position:absolute;bottom:0;left:0;right:0;font-size:11px;padding:4px 8px;background:rgba(0,0,0,.55);color:#fff}
+.book{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
+.cov{width:110px;aspect-ratio:2/3;border-radius:4px 8px 8px 4px;overflow:hidden;box-shadow:4px 6px 0 rgba(0,0,0,.18);background:var(--blue2);position:relative}
+.cov img,.cov svg{width:100%;height:100%;object-fit:cover;display:block}
+.covbtn{margin-top:8px;font-size:12px;min-height:32px;padding:2px 8px;width:110px;border-color:var(--line);font-weight:500}
+.diag{margin:-18px -18px 14px;background:var(--blue2)}
+.diag svg{display:block;width:100%;height:auto}
+/* moodboard & cards */
+.mood{columns:4 180px;column-gap:12px}
+.mood figure{break-inside:avoid;margin:0 0 12px;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.mood figcaption{padding:8px 10px;font-size:13px}
+.flash{perspective:900px;max-width:560px;margin:0 auto}
+.fc{position:relative;min-height:260px;border-radius:20px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
+.fc.flip{transform:rotateY(180deg)}
+.fc>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:28px;display:grid;place-items:center;text-align:center}
+.fc .f{background:var(--blue);color:#fff;font-family:Syne,sans-serif;font-size:clamp(26px,4vw,36px);font-weight:800}
+.fc .b{background:var(--card);border:2px solid var(--pink);transform:rotateY(180deg);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.chip{width:14px;height:14px;border-radius:50%;background:var(--line)}.chip.k{background:var(--pink)}
+.watch a{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin:4px 8px 0 0}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
-@media(max-width:820px){header .wrap,.split{grid-template-columns:minmax(0,1fr)}#radar{max-height:360px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.diff div{grid-template-columns:7em minmax(0,1fr) 2.5em}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-weight:600;z-index:9;display:none}
+@media(max-width:820px){header .wrap,.split,.today{grid-template-columns:minmax(0,1fr)}#radar{max-height:300px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.diff div{grid-template-columns:7em minmax(0,1fr) 2.5em}.book{grid-template-columns:84px minmax(0,1fr)}.cov,.covbtn{width:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -100,9 +146,14 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
  <div class="wrap">
   <div>
    <h1>Vom Content zur Kulturstrategie</h1>
-   <p>Dein Arbeitsplatz für den Schritt in Trendforschung und Strategie: Signale sammeln, zu Trends verdichten, daraus Strategie und sichtbare Arbeitsproben machen.</p>
-   <p id="radarCap" style="font-size:15px"></p>
-   <div class="who"><span class="pill">Festanstellung auf Top-Level</span><span class="pill">Freelance</span><span class="pill">Agentur</span><span class="pill hot">Content als Beweis deiner Arbeit</span></div>
+   <p>Dein Arbeitsplatz für Trendforschung und Strategie: jeden Tag eine kleine Mission, Signale mit Bildern sammeln, zu Trends verdichten, hören statt nur lesen.</p>
+   <div class="stats">
+    <div class="stat"><b id="stLvl">Scout</b><span id="stXp">0 XP</span></div>
+    <div class="stat"><b id="stStreak">0</b><span>Tage in Folge</span></div>
+    <div class="stat"><b id="stSig">0</b><span>Signale</span></div>
+   </div>
+   <div class="lvl" aria-hidden="true"><i id="lvlBar" style="width:0"></i></div>
+   <p class="note" id="lvlTxt" style="color:#dfe4ff;margin-top:6px"></p>
   </div>
   <svg id="radar" role="img" aria-label="Signal-Radar mit deinen gesammelten Signalen nach Bereich und Reife"></svg>
  </div>
@@ -111,19 +162,41 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 <nav><div class="wrap" id="tabs"></div></nav>
 
 <main>
-<section data-v="kompass" class="band"><div class="wrap">
- <h2>Was du mit diesen Infos eigentlich vorhast</h2>
- <p class="lead">Deine Liste ist eine Leseliste. Was du brauchst, ist eine Praxis: Wer in Trendforschung und Strategie eingestellt oder gebucht wird, zeigt eigene Analysen, nicht gelesene Bücher. Deshalb steht hier jedes Buch und jede Quelle im Dienst von vier Absichten.</p>
- <div class="intent">
-  <a href="#radar-tool"><b>Eigene Signale sehen</b>Täglich 15 Minuten scannen, Weak Signals festhalten, wöchentlich zu Trends clustern. Das ist der Kern des Berufs.</a>
-  <a href="#bibliothek"><b>Methodik lernen</b>In sinnvoller Reihenfolge lesen: erst Praxis (Dragt), dann System (Raymond), dann Strategie (Holt).</a>
-  <a href="#methoden"><b>Werkzeuge beherrschen</b>Cultural Brailing, STEEP, Diffusionskurve, Szenarien: jede Methode mit einer Übung für diese Woche.</a>
-  <a href="#karriere"><b>Sichtbar werden</b>Trendberichte als Content veröffentlichen. So wird dein Creator-Plan zur Bewerbungsmappe.</a>
+<section data-v="heute" class="band"><div class="wrap">
+ <div class="today">
+  <div class="card mission">
+   <div class="meta" id="mMeta">Mission des Tages</div>
+   <h3 id="mTitle"></h3>
+   <p id="mText" style="font-size:17px"></p>
+   <div class="row" style="margin-top:12px">
+    <button class="pri" id="mDone">Erledigt, +20 XP</button>
+    <button id="mNext">Andere Mission</button>
+    <button class="say" data-say="mission" aria-pressed="false"></button>
+   </div>
+  </div>
+  <div class="card timer">
+   <svg id="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--blue2)" stroke-width="16"/><circle id="ringP" cx="100" cy="100" r="86" fill="none" stroke="var(--pink)" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="0" transform="rotate(-90 100 100)"/></svg>
+   <div id="tt" aria-live="polite">15:00</div>
+   <div class="row" style="justify-content:center">
+    <button class="pri" id="tGo">Fokus starten</button><button id="tReset">Zurück</button>
+    <select id="tLen" aria-label="Dauer" style="width:auto"><option value="5">5 Min</option><option value="15" selected>15 Min</option><option value="25">25 Min</option></select>
+   </div>
+   <p class="note" style="margin-top:8px">Ein Timer gegen das Abschweifen. Am Ende klingt ein kurzer Ton.</p>
+  </div>
  </div>
- <div class="split" style="margin-top:36px">
+
+ <h2 style="margin-top:40px">Vier Wege, je nach Tagesform</h2>
+ <div class="intent">
+  <a href="#radar-tool"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#2340d8"/><circle cx="150" cy="55" r="44" fill="none" stroke="#fff" stroke-opacity=".4"/><circle cx="150" cy="55" r="24" fill="none" stroke="#fff" stroke-opacity=".6"/><circle cx="132" cy="44" r="6" fill="#ff4f9a"/><circle cx="170" cy="70" r="6" fill="#ffd23f"/><circle cx="185" cy="34" r="6" fill="#00c2c2"/></svg><div><b>Sammeln</b>Energie da? Raus, Signale fotografieren, ins Radar.</div></a>
+  <a href="#lernen"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#ff4f9a"/><rect x="95" y="22" width="90" height="62" rx="10" fill="#fff" transform="rotate(-8 140 53)"/><rect x="120" y="26" width="90" height="62" rx="10" fill="#2340d8"/><text x="165" y="63" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" font-family="Syne,sans-serif">?</text></svg><div><b>Wiederholen</b>Müde? Fünf Lernkarten, umdrehen, fertig.</div></a>
+  <a href="#methoden"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#11131c"/><path d="M60 80 Q150 -10 240 80" fill="none" stroke="#ff4f9a" stroke-width="5"/><path d="M60 30 Q150 120 240 30" fill="none" stroke="#9fb0ff" stroke-width="5"/></svg><div><b>Hören</b>Unterwegs? Hörstunde zu einer Methode starten.</div></a>
+  <a href="#karriere"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="#e8ecff"/><rect x="70" y="70" width="36" height="30" fill="#2340d8"/><rect x="132" y="48" width="36" height="52" fill="#2340d8"/><rect x="194" y="22" width="36" height="78" fill="#ff4f9a"/></svg><div><b>Zeigen</b>Kreativ-Modus? Einen Trend-Post bauen, das ist dein Portfolio.</div></a>
+ </div>
+
+ <div class="split" style="margin-top:40px">
   <div>
    <h2>90 Tage bis zum ersten eigenen Trendbericht</h2>
-   <p>Am Ende stehen: 60+ Signale, drei Trends, ein veröffentlichter Mini-Report, ein Strategie-Case für eine echte Marke und fünf Gespräche mit Leuten aus der Branche. Danach entscheidest du, welcher Pfad passt.</p>
+   <p>Am Ende stehen 60+ Signale, drei Trends, ein veröffentlichter Mini-Report, ein Strategie-Case für eine echte Marke und fünf Gespräche mit Leuten aus der Branche. Danach entscheidest du, welcher Pfad passt.</p>
    <div class="bar" aria-hidden="true"><i id="planBar" style="width:0"></i></div>
    <p class="meta" id="planTxt" style="margin-top:6px"></p>
   </div>
@@ -133,7 +206,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 
 <section data-v="radar-tool" class="band"><div class="wrap">
  <h2>Signal-Radar</h2>
- <p class="lead">Ein Signal ist eine konkrete Beobachtung (ein Produkt, ein Post, ein Raum, ein Satz), noch keine Behauptung. Erst mehrere Signale aus verschiedenen Bereichen ergeben einen Trend.</p>
+ <p class="lead">Ein Signal ist eine konkrete Beobachtung: ein Produkt, ein Post, ein Raum, ein Satz. Mach ein Foto oder einen Screenshot dazu, dann wächst daraus automatisch dein Moodboard.</p>
  <div class="split">
   <form id="sf" class="card">
    <h3>Neues Signal</h3>
@@ -144,46 +217,55 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
     <div><label for="s_r">Reife</label><select id="s_r"><option value="0">Schwach (Nische)</option><option value="1">Aufkommend</option><option value="2">Etabliert</option></select></div>
     <div><label for="s_f">Feld</label><select id="s_f"><option>Social &amp; Netzkultur</option><option>Mode &amp; Beauty</option><option>Interior &amp; Wohnen</option><option>Food &amp; Hospitality</option><option>Konsum &amp; Retail</option><option>Arbeit &amp; Lifestyle</option><option>Sonstiges</option></select></div>
     <div><label for="s_q">Quelle</label><input id="s_q" placeholder="Link oder Ort"></div>
+    <div class="full" id="imgRow" hidden><label for="s_i">Foto oder Screenshot</label><input id="s_i" type="file" accept="image/*"><span class="note" id="s_iN"></span></div>
    </div>
-   <div class="row" style="margin-top:14px"><button class="pri" type="submit">Signal speichern</button><span class="note" id="saveState"></span></div>
+   <div class="row" style="margin-top:14px"><button class="pri" type="submit" id="s_go">Signal speichern, +10 XP</button><span class="note" id="saveState"></span></div>
   </form>
   <div>
    <div class="row" style="justify-content:space-between">
     <h3 style="margin:0">Deine Signale <span class="meta" id="sigN"></span></h3>
-    <div class="row"><select id="flt" aria-label="Nach Bereich filtern" style="width:auto"></select></div>
+    <div class="row"><select id="flt" aria-label="Nach Bereich filtern" style="width:auto"></select><select id="vw" aria-label="Ansicht" style="width:auto"><option value="list">Liste</option><option value="mood">Moodboard</option></select></div>
    </div>
    <input id="q" type="search" placeholder="Signale durchsuchen" aria-label="Signale durchsuchen" style="margin-top:10px">
    <div id="sigs"></div>
    <div class="row" style="margin-top:12px"><button id="undo" hidden>Löschen rückgängig</button><button id="copy">Als Text kopieren</button></div>
   </div>
  </div>
- <div class="card trend" style="margin-top:28px">
+ <div class="card" style="margin-top:28px;border-left:4px solid var(--pink)">
   <h3>Wöchentlich: Signale zu Trends verdichten</h3>
-  <p>Ab etwa acht Signalen lohnt sich ein Clustering. Claude gruppiert deine Signale, benennt mögliche Trends, schätzt die Reife ein und schlägt eine strategische Konsequenz und einen Content-Winkel vor. Das ersetzt nicht dein Urteil, es ist ein Sparringspartner.</p>
-  <div class="row"><button class="hot" id="clu">Mit Claude clustern</button><span class="note" id="cluN"></span></div>
+  <p>Ab etwa acht Signalen lohnt sich das. Claude gruppiert deine Signale, benennt mögliche Trends, schätzt die Reife ein und schlägt eine strategische Konsequenz und einen Content-Winkel vor. Ein Sparringspartner, kein Urteil.</p>
+  <div class="row"><button class="hot" id="clu">Mit Claude clustern</button><button class="say" data-say="clusters" aria-pressed="false" hidden></button><span class="note" id="cluN"></span></div>
   <div id="clusters" class="grid" style="margin-top:16px"></div>
  </div>
 </div></section>
 
-<section data-v="koepfe" class="band"><div class="wrap">
- <h2>Köpfe, von denen du lernst</h2>
- <p class="lead">Nicht als Idole, sondern als Methoden-Lieferanten: Bei jeder Person steht, was du konkret übernehmen kannst. Ergänzt habe ich Leute, die für den Schritt von Trends zu Strategie wichtiger sind als für Mode.</p>
- <div class="grid" id="people"></div>
+<section data-v="lernen" class="band"><div class="wrap">
+ <h2 style="text-align:center">Lernkarten</h2>
+ <p class="lead" style="text-align:center;margin-inline:auto">Tippen zum Umdrehen. „Kann ich“ schiebt die Karte nach hinten, „Nochmal“ holt sie bald zurück. Fünf Karten am Tag reichen.</p>
+ <div class="flash">
+  <div class="fc" id="fc" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="f" id="fcF"></div><div class="b" id="fcB"></div></div>
+  <div class="row" style="justify-content:center;margin-top:16px">
+   <button id="fcAgain">Nochmal</button><button class="pri" id="fcKnow">Kann ich</button><button class="say" data-say="card" aria-pressed="false"></button>
+  </div>
+  <div class="chips" id="chips" aria-label="Fortschritt der Lernkarten"></div>
+  <p class="note" id="fcTxt" style="text-align:center;margin:8px auto 0"></p>
+ </div>
 </div></section>
 
 <section data-v="bibliothek" class="band"><div class="wrap">
  <h2>Lesen in der richtigen Reihenfolge</h2>
- <p class="lead">Status und Notizen speichern sich. Die Nummer ist die empfohlene Reihenfolge; „Pflicht“ heißt: vor dem ersten Bewerbungsgespräch gelesen.</p>
+ <p class="lead">Nummer = Reihenfolge. „Pflicht“ = vor dem ersten Bewerbungsgespräch gelesen. Jedes Buch hat einen Hör-Teaser, damit du entscheiden kannst, ob es jetzt dran ist.</p>
  <div class="row" style="margin:12px 0 8px"><div style="flex:1;min-width:200px"><div class="bar"><i id="readBar" style="width:0"></i></div></div><span class="meta" id="readTxt"></span></div>
  <div class="grid" id="books"></div>
+ <p class="note" style="margin-top:10px">Echte Cover dort, wo ich sie frei laden konnte; bei den anderen eine gestaltete Platzhalter-Grafik. Mit „Eigenes Cover“ kannst du ein Foto deines Exemplars oder einen Screenshot hochladen.</p>
  <h2 style="margin-top:44px">Medien: wo Profis ihre Signale finden</h2>
  <p class="lead">Kostenlose Quellen zuerst, damit die tägliche Routine nichts kostet. Die teuren B2B-Trendbücher bekommst du später über Arbeitgeber oder Bibliotheken von Modeschulen.</p>
  <div id="media"></div>
 </div></section>
 
 <section data-v="methoden" class="band"><div class="wrap">
- <h2>Methoden mit Übung für diese Woche</h2>
- <p class="lead">Jede Karte: was die Methode leistet, wie sie abläuft, und eine Übung, die direkt Material für dein Radar oder deinen Content liefert.</p>
+ <h2>Methoden zum Sehen, Hören und Üben</h2>
+ <p class="lead">Jede Karte: ein Diagramm, eine Hörstunde (zwei Stimmen, etwa zwei Minuten), die Schritte und eine Übung. Mit „Erklär’s an meinem Beispiel“ wendet Claude die Methode auf ein Thema deiner Wahl an.</p>
  <div class="grid" id="methods"></div>
  <div class="card" style="margin-top:24px">
   <h3>Diffusionskurve: wo ein Trend gerade steht</h3>
@@ -192,19 +274,28 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
  </div>
 </div></section>
 
+<section data-v="koepfe" class="band"><div class="wrap">
+ <h2>Köpfe, von denen du lernst</h2>
+ <p class="lead">Nicht als Idole, sondern als Methoden-Lieferanten. Unter jeder Person: was du übernehmen kannst, und Links, um sie in Vorträgen zu sehen und zu hören.</p>
+ <div class="grid" id="people"></div>
+ <p class="note" style="margin-top:10px">Fotos nur, wo eine frei lizenzierte Aufnahme auf Wikimedia Commons existiert, mit Urheberangabe. Sonst ein gezeichnetes Monogramm.</p>
+</div></section>
+
 <section data-v="karriere" class="band"><div class="wrap">
  <h2>Drei Pfade, ein Fundament</h2>
  <p class="lead">Alle drei verlangen dasselbe: nachweisbare Analysen, aus denen eine Marke etwas tun kann. Der Unterschied liegt darin, wer bezahlt und wie du das verpackst.</p>
  <div class="grid" id="paths"></div>
  <div class="card" style="margin-top:24px;border-color:var(--pink)">
   <h3>Wo dein Content-Plan einzahlt</h3>
-  <p>Trendforschung ist schwer zu beweisen, weil Kundenarbeit meist vertraulich ist. Öffentliche Analysen lösen das: Ein monatlicher Trend-Post oder Newsletter mit Signalen, Einordnung und „Was Marken jetzt tun sollten“ ist gleichzeitig Content, Portfolio und Lead-Quelle. Casey Lewis (After School) und Ana Andjelic (The Sociology of Business) sind genau so bekannt geworden.</p>
+  <p>Trendforschung ist schwer zu beweisen, weil Kundenarbeit meist vertraulich ist. Öffentliche Analysen lösen das: Ein regelmäßiger Trend-Post oder Newsletter mit Signalen, Einordnung und „Was Marken jetzt tun sollten“ ist gleichzeitig Content, Portfolio und Lead-Quelle. Casey Lewis (After School) und Ana Andjelic (The Sociology of Business) sind genau so bekannt geworden.</p>
   <table class="stack"><thead><tr><th>Format</th><th>Rhythmus</th><th>Beweist</th></tr></thead><tbody>
    <tr><td>Signal der Woche (Story, Kurzpost)</td><td>Wöchentlich</td><td>Dass du früh hinsiehst</td></tr>
    <tr><td>Trend-Carousel: 5 Signale, 1 Trend, 3 Konsequenzen</td><td>Alle 2 Wochen</td><td>Dass du verdichten kannst</td></tr>
    <tr><td>Mini-Report als PDF oder Newsletter</td><td>Quartal</td><td>Dass du Strategie ableitest</td></tr>
    <tr><td>Case: Trend auf echte Marke angewendet</td><td>Halbjährlich</td><td>Dass Kunden davon profitieren</td></tr>
   </tbody></table>
+  <h3 style="margin-top:20px">Bauplan für ein Trend-Carousel</h3>
+  <div class="grid" id="carousel" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))"></div>
  </div>
 </div></section>
 
@@ -216,15 +307,39 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 </main>
 
 <footer class="band"><div class="wrap" id="foot">Gespeichert wird nur für dich.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="covIn" accept="image/*" hidden>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 
-const VIEWS=[['kompass','Kompass'],['radar-tool','Signal-Radar'],['bibliothek','Bibliothek'],['methoden','Methoden'],['koepfe','Köpfe'],['karriere','Karriere'],['faktencheck','Faktencheck']];
+const VIEWS=[['heute','Heute'],['radar-tool','Signal-Radar'],['lernen','Lernkarten'],['methoden','Methoden'],['bibliothek','Bibliothek'],['koepfe','Köpfe'],['karriere','Karriere'],['faktencheck','Faktencheck']];
 const CATS=[['ges','Gesellschaft & Werte','#2340d8'],['kul','Ästhetik & Kultur','#ff4f9a'],['tec','Technologie & Plattformen','#00a3a3'],['oek','Ökonomie & Konsum','#e0a100'],['umw','Ökologie & Material','#3c9a4e'],['pol','Politik & Regulierung','#8a5cf6']];
 const RING=['Schwach','Aufkommend','Etabliert'];
+const LEVELS=[[0,'Scout'],[100,'Spotter'],[300,'Analystin'],[600,'Strategin'],[1000,'Cultural Strategist'],[1600,'Foresight Lead']];
+
+const MISSIONS=[
+['Plattform-Tourismus','10 Minuten auf einer Plattform scrollen, die du nie nutzt (Reddit, Pinterest, Threads, YouTube Shorts). Drei Dinge notieren, die dich irritieren.','10 Min'],
+['Supermarkt-Safari','Im Supermarkt das Kühlregal und die Getränke anschauen. Welche Produkte, Wörter oder Verpackungen sind neu? Zwei Fotos ins Radar.','15 Min'],
+['Schaufenster-Brailing','Fünf Schaufenster in deiner Nähe fotografieren. Was haben drei davon gemeinsam: Farbe, Material, Sprache?','20 Min'],
+['Kommentarspalte lesen','Unter einem viralen Post die Top-Kommentare lesen. Welches Wort oder welcher Witz taucht immer wieder auf? Das ist ein Signal.','10 Min'],
+['Google Trends Duell','Zwei Begriffe in Google Trends vergleichen, z. B. „Matcha“ gegen „Chai“. Screenshot ins Radar und eine Zeile, was dich überrascht.','10 Min'],
+['Pinterest Predicts','Den aktuellen Pinterest-Predicts-Report ansehen. Welche Vorhersage passt zu deinen eigenen Signalen, welche nicht?','15 Min'],
+['Newsletter-Signal','Eine Ausgabe von After School oder Garbage Day lesen und genau ein Signal herausziehen, das du ins Radar überträgst.','15 Min'],
+['Sprachmemo-Trend','Einen deiner Trends in 60 Sekunden als Sprachmemo erklären: Was passiert, warum, was heißt das für Marken?','5 Min'],
+['Futures Wheel auf Papier','Ein Signal in die Mitte, vier Folgen im ersten Ring, vier Folgen der Folgen. Foto davon ins Radar.','15 Min'],
+['Generationen-Gespräch','Jemanden unter 20 fragen: Was ist gerade cringe, was ist neu cool? Antworten als Signale notieren.','15 Min'],
+['Gegentrend suchen','Für einen Trend, der überall ist, das Gegenteil suchen. Wer macht bewusst das Andere? Das ist oft der nächste Trend.','10 Min'],
+['Eine Lernkarte erklären','Drei Lernkarten durchgehen und eine davon laut erklären, als wärst du im Bewerbungsgespräch.','5 Min'],
+['Moodboard sortieren','Im Moodboard nach Farben oder Stimmungen sortieren. Siehst du ein Muster, das du noch nicht benannt hast?','10 Min'],
+['Hörstunde','Eine Hörstunde im Methoden-Tab anhören, beim Spazierengehen oder Aufräumen.','5 Min'],
+['Marken-Check','Eine Marke, die du magst: Welcher deiner Trends könnte ihr in einem Jahr helfen oder schaden? Drei Sätze.','15 Min'],
+['Begriff prägen','Gib einem Cluster deiner Signale einen griffigen Namen (wie „Normcore“). Drei Varianten, die beste behalten.','10 Min']
+];
 
 const PLAN=[
 ['Woche 1–2',['Signal-Radar täglich nutzen: 15 Minuten, morgens oder in der Bahn','After School, Garbage Day und The Sociology of Business abonnieren','Els Dragt: How to Research Trends anfangen','Einen Ordner (Screenshots, Fotos) nur für Signale anlegen']],
@@ -236,30 +351,34 @@ const PLAN=[
 ];
 
 const PEOPLE=[
-{n:'Li Edelkoort',r:'Trend Union, Paris',t:['Ästhetik','Material','Intuition'],ok:1,w:'Sie liest Gesellschaft über Farbe, Stoff und Form. Ihr „Anti_Fashion“-Manifest (2015) ist ein Lehrstück dafür, wie man eine Branchenkritik als Prognose formuliert.',d:'Lies das Manifest und notiere, welche ihrer Signale konkret beobachtbar waren.'},
-{n:'Martin Raymond',r:'The Future Laboratory, London',t:['Methodik','Trend-Reports'],ok:1,w:'Hat Trendscouting als Handwerk mit klaren Schritten beschrieben, inklusive Cultural Brailing und Netzwerken von Scouts.',d:'Sein Handbuch als Gerüst für deinen ersten Report nutzen.'},
-{n:'Geraldine Wharry',r:'Trend Atelier',t:['Fashion Futures','Regeneration'],ok:1,w:'Verbindet Trends mit Nachhaltigkeit und Subkulturen und bietet ihre Methodik auch als Kurse an.',d:'Achten, wie sie Szenarien statt Einzeltrends erzählt.'},
-{n:'Casey Lewis',r:'Newsletter After School',t:['Gen Z','Netzkultur','Konsum'],ok:2,w:'Bestes Beispiel dafür, wie ein Newsletter eine Trend-Karriere trägt: konkrete Produkte, Daten, trockener Ton.',d:'Ihr Format für dein „Signal der Woche“ als Vorbild nehmen.'},
-{n:'Carla Buzasi',r:'WGSN (Rolle prüfen)',t:['Daten','KI-Prognose'],ok:2,w:'Steht für den Wandel von Scout-Intuition zu datengestützten Prognosen wie WGSNs TrendCurve.',d:'Verstehen, wie Agenturen Social-Daten in Prognosen übersetzen.'},
-{n:'Matthias Horx & Oona Horx-Strathern',r:'Zukunftsinstitut',t:['Megatrends','Wohnen','DACH'],ok:1,w:'Die Megatrend-Map ist im deutschsprachigen Raum die gemeinsame Sprache von Marketing- und Strategieabteilungen.',d:'Megatrends kennen, um deine Signale darauf zu beziehen.'},
-{n:'Ana Andjelic',r:'Autorin, Strategin (ergänzt)',t:['Brand Strategy','Kultur'],ok:1,w:'Übersetzt Kulturwandel direkt in Markenstrategie. Genau die Brücke, die du schlagen willst.',d:'Buch „The Business of Aspiration“ und ihr Newsletter.'},
-{n:'Douglas Holt',r:'Cultural Strategy Group (ergänzt)',t:['Strategie','Mythen'],ok:1,w:'Theorie dahinter, warum Marken durch kulturelle Spannungen groß werden, nicht durch Produktvorteile.',d:'„Cultural Strategy“ als Fundament für jeden Strategie-Case.'},
-{n:'Sean Monahan / K-HOLE',r:'Trendkollektiv, Autor (ergänzt)',t:['Netzkultur','Begriffe prägen'],ok:1,w:'K-HOLE prägte 2013 „Normcore“. Zeigt, wie ein guter Begriff einen Trend sichtbar macht.',d:'Die frei verfügbaren K-HOLE-Reports als Stilvorlage lesen.'},
-{n:'Henry Mason & TrendWatching',r:'Trend-Driven Innovation (ergänzt)',t:['Trend zu Innovation'],ok:1,w:'Klares Raster von Trend über Bedürfnis zu Geschäftsidee. Sehr bewerbungstauglich.',d:'Ihr Canvas für deinen Spec-Case verwenden.'}
+{n:'Li Edelkoort',r:'Trend Union, Paris',t:['Ästhetik','Material','Intuition'],ok:1,c:'#c2185b',w:'Sie liest Gesellschaft über Farbe, Stoff und Form. Ihr „Anti_Fashion“-Manifest (2015) ist ein Lehrstück dafür, wie man eine Branchenkritik als Prognose formuliert.',d:'Lies das Manifest und notiere, welche ihrer Signale konkret beobachtbar waren.',yt:'Li Edelkoort talk'},
+{n:'Martin Raymond',r:'The Future Laboratory, London',t:['Methodik','Trend-Reports'],ok:1,c:'#2340d8',w:'Hat Trendscouting als Handwerk mit klaren Schritten beschrieben, inklusive Cultural Brailing und Netzwerken von Scouts.',d:'Sein Handbuch als Gerüst für deinen ersten Report nutzen.',yt:'Martin Raymond Future Laboratory'},
+{n:'Geraldine Wharry',r:'Trend Atelier',t:['Fashion Futures','Regeneration'],ok:1,c:'#3c9a4e',w:'Verbindet Trends mit Nachhaltigkeit und Subkulturen und bietet ihre Methodik auch als Kurse an.',d:'Achten, wie sie Szenarien statt Einzeltrends erzählt.',yt:'Geraldine Wharry trend forecasting'},
+{n:'Casey Lewis',r:'Newsletter After School',t:['Gen Z','Netzkultur','Konsum'],ok:2,c:'#e0a100',w:'Bestes Beispiel dafür, wie ein Newsletter eine Trend-Karriere trägt: konkrete Produkte, Daten, trockener Ton.',d:'Ihr Format für dein „Signal der Woche“ als Vorbild nehmen.',yt:'Casey Lewis After School Gen Z'},
+{n:'Carla Buzasi',r:'WGSN (Rolle prüfen)',t:['Daten','KI-Prognose'],ok:2,c:'#00a3a3',w:'Steht für den Wandel von Scout-Intuition zu datengestützten Prognosen wie WGSNs TrendCurve.',d:'Verstehen, wie Agenturen Social-Daten in Prognosen übersetzen.',yt:'Carla Buzasi WGSN'},
+{n:'Matthias Horx',r:'Zukunftsinstitut, mit Oona Horx-Strathern',t:['Megatrends','Wohnen','DACH'],ok:1,c:'#8a5cf6',w:'Die Megatrend-Map ist im deutschsprachigen Raum die gemeinsame Sprache von Marketing- und Strategieabteilungen. Oona Horx-Strathern prägt mit dem Home Report das Thema Wohnen.',d:'Megatrends kennen, um deine Signale darauf zu beziehen.',yt:'Matthias Horx Vortrag Zukunft'},
+{n:'Ana Andjelic',r:'Autorin, Strategin (ergänzt)',t:['Brand Strategy','Kultur'],ok:1,c:'#ff4f9a',w:'Übersetzt Kulturwandel direkt in Markenstrategie. Genau die Brücke, die du schlagen willst.',d:'Buch „The Business of Aspiration“ und ihr Newsletter.',yt:'Ana Andjelic Business of Aspiration'},
+{n:'Douglas Holt',r:'Cultural Strategy Group (ergänzt)',t:['Strategie','Mythen'],ok:1,c:'#11131c',w:'Theorie dahinter, warum Marken durch kulturelle Spannungen groß werden, nicht durch Produktvorteile.',d:'„Cultural Strategy“ als Fundament für jeden Strategie-Case.',yt:'Douglas Holt cultural strategy'},
+{n:'Sean Monahan',r:'K-HOLE, Autor (ergänzt)',t:['Netzkultur','Begriffe prägen'],ok:1,c:'#e0a100',w:'K-HOLE prägte 2013 „Normcore“. Zeigt, wie ein guter Begriff einen Trend sichtbar macht.',d:'Die frei verfügbaren K-HOLE-Reports als Stilvorlage lesen.',yt:'K-HOLE normcore Sean Monahan'},
+{n:'Jonah Berger',r:'Wharton, Autor von Contagious (ergänzt)',img:'img/p_berger.jpg',cr:'Foto: Jonah Berger, CC BY-SA 3.0, Wikimedia Commons',t:['Viralität','Psychologie'],ok:1,c:'#2340d8',w:'Sein STEPPS-Modell (Social Currency, Triggers, Emotion, Public, Practical Value, Stories) erklärt, warum sich Ideen verbreiten. Verbindet dein Content-Wissen mit Trendarbeit.',d:'STEPPS auf deinen erfolgreichsten Post anwenden.',yt:'Jonah Berger Contagious talk'},
+{n:'Kyle Chayka',r:'The New Yorker, Autor von Filterworld (ergänzt)',t:['Algorithmen','Geschmack'],ok:1,c:'#3c9a4e',w:'Erklärt, wie Feeds Geschmack vereinheitlichen. Wichtig, um echte Trends von Algorithmus-Echos zu unterscheiden.',d:'Frage dich bei jedem Signal: Ist das Kultur oder nur der Feed?',yt:'Kyle Chayka Filterworld'},
+{n:'Jane McGonigal',r:'Institute for the Future (ergänzt)',t:['Foresight','Szenarien'],ok:1,c:'#8a5cf6',w:'Macht Zukunftsdenken zu einer trainierbaren Gewohnheit, mit spielerischen Übungen. Passt zu kreativem Lernen.',d:'Ihre „Zehn Jahre voraus“-Übung einmal pro Monat machen.',yt:'Jane McGonigal Imaginable future'}
 ];
 
 const BOOKS=[
-{id:'dragt',n:'How to Research Trends',a:'Els Dragt, BIS Publishers 2017',p:1,w:'Praktischster Einstieg: Scannen, Analysieren, Anwenden in Übungen.'},
-{id:'raymond',n:'The Trend Forecaster’s Handbook',a:'Martin Raymond, Laurence King',p:1,w:'Das Standardwerk zur Methodik, inklusive Cultural Brailing.'},
-{id:'holt',n:'Cultural Strategy',a:'Douglas Holt & Douglas Cameron, Oxford UP 2010',p:1,w:'Die Brücke von Trends zu Markenstrategie. Für Strategie-Rollen zentral.'},
-{id:'tdi',n:'Trend-Driven Innovation',a:'Mason, Mattin, Luthy, Dumitrescu, Wiley 2015',p:0,w:'Raster vom Konsumtrend zur konkreten Innovation.'},
-{id:'berger',n:'Contagious',a:'Jonah Berger, 2013',p:0,w:'Warum Ideen sich verbreiten. Passt zu deinem Content-Wissen.'},
-{id:'andjelic',n:'The Business of Aspiration',a:'Ana Andjelic, 2021',p:0,w:'Wie Status und Konsum sich verschieben. Strategisch sehr nutzbar.'},
-{id:'chayka',n:'Filterworld',a:'Kyle Chayka, 2024',p:0,w:'Wie Algorithmen Geschmack vereinheitlichen. Pflicht für Social-Trend-Leute.'},
-{id:'fore',n:'The Fashion Forecasters',a:'Blaszczyk & Wubs (Hg.), Bloomsbury 2018',p:0,w:'Geschichte und Geschäftsmodelle der Prognose-Agenturen.'},
-{id:'radical',n:'Radical Matter',a:'Kate Franklin & Caroline Till, Thames & Hudson 2018',p:0,w:'Materialien der Zukunft. Nur wenn Interior oder Produkt dein Feld wird.'},
-{id:'toolkit',n:'The Futures Toolkit',a:'UK Government Office for Science, 2017, kostenloses PDF',p:0,w:'Foresight-Methoden aus der Politikberatung: Szenarien, Three Horizons, Delphi.'},
-{id:'imag',n:'Imaginable',a:'Jane McGonigal, 2022',p:0,w:'Zukunftsdenken als trainierbare Fähigkeit, vom Institute for the Future.'}
+{id:'dragt',n:'How to Research Trends',a:'Els Dragt, BIS Publishers 2017',p:1,w:'Praktischster Einstieg: Scannen, Analysieren, Anwenden in Übungen.',col:'#ffd23f',m:'dots',hear:'Wenn du nur ein Buch zum Start liest, dann dieses. Els Dragt zeigt in drei Schritten, wie Trendforschung praktisch abläuft: Scannen, also Signale sammeln, Analysieren, also Muster erkennen, und Anwenden, also daraus etwas für eine Organisation machen. Viele Übungen, wenig Theorie, gut für kurze Lesehappen.'},
+{id:'raymond',n:'The Trend Forecaster’s Handbook',a:'Martin Raymond, Laurence King',p:1,w:'Das Standardwerk zur Methodik, inklusive Cultural Brailing.',col:'#2340d8',m:'rings',hear:'Das Handbuch von Martin Raymond ist das Standardwerk des Berufs. Es erklärt, wie Trends entstehen und sich verbreiten, wie Scouts arbeiten, was Cultural Brailing ist und wie ein Trendreport aufgebaut wird. Viele Bilder, gut zum Durchblättern.'},
+{id:'holt',n:'Cultural Strategy',a:'Douglas Holt & Douglas Cameron, Oxford UP 2010',p:1,w:'Die Brücke von Trends zu Markenstrategie. Für Strategie-Rollen zentral.',col:'#11131c',m:'stripes',hear:'Cultural Strategy erklärt, warum Marken wie Ben and Jerry’s oder Nike nicht durch bessere Produkte groß wurden, sondern weil sie eine kulturelle Spannung ihrer Zeit aufgegriffen haben. Das Buch ist anspruchsvoller, aber es ist genau der Schritt von Trendbeobachtung zu Strategie.'},
+{id:'holt2',n:'How Brands Become Icons',a:'Douglas Holt, Harvard Business School Press 2004',p:0,w:'Kürzerer, älterer Vorläufer von Cultural Strategy. Gut als Einstieg in Holts Denken.',img:'img/holt2.jpg',hear:'Der Vorläufer von Cultural Strategy. Holt zeigt an Marken wie Mountain Dew und Volkswagen, wie Marken zu Ikonen werden, indem sie Mythen für gesellschaftliche Spannungen anbieten. Leichter zu lesen als das spätere Buch.'},
+{id:'tdi',n:'Trend-Driven Innovation',a:'Mason, Mattin, Luthy, Dumitrescu, Wiley 2015',p:0,w:'Raster vom Konsumtrend zur konkreten Innovation.',col:'#ff4f9a',m:'arrow',hear:'Vom Team von TrendWatching. Das Buch liefert ein klares Raster: Welche Grundbedürfnisse verändern sich, welche Treiber stecken dahinter, und welche konkrete Innovation folgt daraus. Sehr nützlich für Workshops und Bewerbungs-Cases.'},
+{id:'berger',n:'Contagious',a:'Jonah Berger, 2013',p:0,w:'Warum Ideen sich verbreiten. Passt zu deinem Content-Wissen.',col:'#e53935',m:'burst',hear:'Jonah Berger erklärt mit dem Modell STEPPS, warum manche Dinge viral gehen: soziale Währung, Auslöser, Emotion, Sichtbarkeit, praktischer Nutzen und Geschichten. Du kennst vieles davon aus der Praxis, hier bekommst du die Sprache dafür.'},
+{id:'andjelic',n:'The Business of Aspiration',a:'Ana Andjelic, 2021',p:0,w:'Wie Status und Konsum sich verschieben. Strategisch sehr nutzbar.',col:'#c9b6ff',m:'circle',hear:'Ana Andjelic beschreibt, wie sich Statussymbole verschieben: weg vom teuren Logo, hin zu Wissen, Zugehörigkeit und Geschmack. Für Strategie-Arbeit mit Mode-, Beauty- und Lifestyle-Marken sehr direkt anwendbar.'},
+{id:'chayka',n:'Filterworld',a:'Kyle Chayka, 2024',p:0,w:'Wie Algorithmen Geschmack vereinheitlichen. Pflicht für Social-Trend-Leute.',col:'#00a3a3',m:'grid',hear:'Filterworld fragt, warum Cafés auf der ganzen Welt gleich aussehen und warum Feeds unseren Geschmack glätten. Für dich als Social-Media-Mensch wichtig, um zu unterscheiden, was echte Kultur ist und was nur der Algorithmus verstärkt.'},
+{id:'hitmakers',n:'Hit Makers',a:'Derek Thompson, 2017 (ergänzt)',p:0,w:'Warum Dinge populär werden: Vertrautheit plus Überraschung. Leicht zu lesen.',img:'img/hitmakers.jpg',hear:'Derek Thompson erklärt Popularität: Menschen mögen Neues, das sich vertraut anfühlt. Er nennt das das MAYA-Prinzip, most advanced yet acceptable. Ein sehr gutes Werkzeug, um einzuschätzen, ob ein Trend den Sprung in den Mainstream schafft.'},
+{id:'fore',n:'The Fashion Forecasters',a:'Blaszczyk & Wubs (Hg.), Bloomsbury 2018',p:0,w:'Geschichte und Geschäftsmodelle der Prognose-Agenturen.',col:'#8d6e63',m:'stripes',hear:'Ein wissenschaftlicher Sammelband über die Geschichte der Farb- und Trendprognose, von den frühen Farbkarten bis zu WGSN. Interessant, um das Geschäftsmodell der Branche zu verstehen. Eher zum Nachschlagen als zum Durchlesen.'},
+{id:'radical',n:'Radical Matter',a:'Kate Franklin & Caroline Till, Thames & Hudson 2018',p:0,w:'Materialien der Zukunft. Nur wenn Interior oder Produkt dein Feld wird.',col:'#3c9a4e',m:'wave',hear:'Ein Bildband über neue Materialien, von Pilzleder bis recyceltem Plastik. Sehr visuell. Lohnt sich vor allem, wenn du Richtung Interior, Produkt oder Mode-Material gehen willst.'},
+{id:'toolkit',n:'The Futures Toolkit',a:'UK Government Office for Science, 2017, kostenloses PDF',p:0,w:'Foresight-Methoden aus der Politikberatung: Szenarien, Three Horizons, Delphi.',col:'#455a64',m:'grid',hear:'Ein kostenloses Methodenhandbuch der britischen Regierung. Es beschreibt Werkzeuge wie Szenarien, Three Horizons und Delphi-Befragungen Schritt für Schritt. Ideal zum Nachschlagen, wenn du einen Workshop vorbereitest.'},
+{id:'imag',n:'Imaginable',a:'Jane McGonigal, 2022',p:0,w:'Zukunftsdenken als trainierbare Fähigkeit, vom Institute for the Future.',col:'#ff7043',m:'burst',hear:'Jane McGonigal macht Zukunftsdenken zu einem Spiel. Mit kurzen Übungen trainierst du, dir mögliche Zukünfte vorzustellen. Das passt gut zu kreativem, spielerischem Lernen.'}
 ];
 const BSTAT=['Später','Lese ich','Gelesen'];
 
@@ -271,8 +390,15 @@ const MEDIA=[
  ['Embedded','Kate Lindsay','Online-Leben, Creator-Ökonomie'],
  ['Culture Study','Anne Helen Petersen','Gesellschaft, Arbeit, Alltag'],
  ['K-HOLE Reports','Archiv, frei','Trend-Sprache, Normcore'],
+ ['Pinterest Predicts','Jährlicher Report','Suchdaten als Trendsignale'],
+ ['TikTok Creative Center','Trend-Daten','Hashtags, Sounds, Creator'],
+ ['Google Trends','Daten-Werkzeug','Suchinteresse vergleichen'],
  ['Zukunftsinstitut Artikel','Freie Beiträge','Megatrends, DACH'],
  ['Dezeen','Online-Magazin','Design, Architektur, Material']]],
+['Zum Hören und Sehen',[
+ ['Die Hörstunden in diesem Tool','Methoden-Tab','Jede Methode in zwei Minuten'],
+ ['The Business of Fashion Podcast','BoF','Mode-Industrie, Interviews'],
+ ['Vorträge der Köpfe','YouTube-Links bei jeder Person','Denken live erleben']]],
 ['Indie-Magazine für Ästhetik und Subkultur',[
  ['System Magazine','Print','Mode, Industrie, Kultur'],
  ['032c','Print, Berlin','Mode, Kunst, Politik'],
@@ -290,21 +416,53 @@ const MEDIA=[
 ];
 
 const METHODS=[
-{n:'Cultural Brailing',s:'Raymond',w:'Viele kleine, scheinbar unverbundene Eindrücke „ertasten“, bis ein Muster entsteht.',st:['Ort oder Szene wählen, die nicht deine ist','90 Minuten nur beobachten: Schaufenster, Menükarten, Kleidung, Sprache','Alles fotografieren oder notieren, nicht bewerten','Abends 10 Signale ins Radar übertragen'],x:'Ein Nachmittag in einem Viertel, in dem du sonst nie bist.'},
-{n:'STEEP-Scan',s:'Foresight-Standard',w:'Prüft, ob ein Trend Treiber in mehreren Bereichen hat. Ein Trend mit nur einem Treiber ist meist ein Hype.',st:['Trend in einem Satz formulieren','Treiber suchen in Gesellschaft, Technologie, Ökonomie, Ökologie, Politik','Fehlende Bereiche notieren','Stärke einschätzen: 1 Treiber Hype, 3+ Treiber Trend'],x:'Nimm einen viralen TikTok-Trend und prüfe ihn mit STEEP.'},
-{n:'Signal-Pyramide',s:'Signal, Mikro, Makro, Mega',w:'Ordnet Beobachtungen nach Reichweite und Dauer, damit du nicht Hype und Wandel verwechselst.',st:['Signal: eine einzelne Beobachtung','Mikrotrend: mehrere Signale, 1–3 Jahre','Makrotrend: über Branchen hinweg, 5–10 Jahre','Megatrend: Jahrzehnte, z. B. Individualisierung'],x:'Ordne fünf deiner Signale einem Megatrend des Zukunftsinstituts zu.'},
-{n:'Futures Wheel',s:'Jerome Glenn, 1971',w:'Denkt Konsequenzen erster, zweiter und dritter Ordnung durch. Ideal für die Frage „Was heißt das für Marke X?“.',st:['Trend in die Mitte schreiben','Direkte Folgen im ersten Ring','Folgen der Folgen im zweiten Ring','Chancen und Risiken markieren'],x:'Ein Futures Wheel für deinen Trend als Carousel gestalten.'},
-{n:'2×2-Szenarien',s:'Shell, Oxford Scenarios',w:'Zwei unsichere, wichtige Treiber als Achsen ergeben vier plausible Zukünfte statt einer Prognose.',st:['Fokusfrage festlegen','Zwei unsichere Schlüsseltreiber wählen','Vier Felder benennen und beschreiben','Je Szenario eine Strategie ableiten'],x:'Vier Szenarien: Wie sieht Social Media 2030 aus?'},
-{n:'Three Horizons',s:'Sharpe, Futures Toolkit',w:'Zeigt das Heute (H1), das Neue, das schon existiert (H3), und den Übergang (H2). Sehr gut für Workshops.',st:['H1: Was verliert an Kraft?','H3: Welche Signale zeigen die Zukunft schon heute?','H2: Welche Innovationen verbinden beide?','Maßnahmen für H2 festlegen'],x:'Three Horizons für deine eigene Branche skizzieren.'},
-{n:'Trend zu Insight zu Idee',s:'TrendWatching-Logik',w:'Übersetzt einen Trend in eine Kundenspannung und dann in eine Markenidee. Das ist Strategiearbeit.',st:['Trend und seine Treiber','Welches Bedürfnis wird neu oder anders erfüllt?','Spannung: Was nervt Menschen heute daran?','Idee: Was kann Marke X konkret tun?'],x:'Spec-Case für eine Marke, die du magst.'}
+{k:'brailing',n:'Cultural Brailing',s:'Martin Raymond',w:'Viele kleine, scheinbar unverbundene Eindrücke „ertasten“, bis ein Muster entsteht. Wie Blindenschrift: einzeln sinnlos, zusammen lesbar.',st:['Ort oder Szene wählen, die nicht deine ist','90 Minuten nur beobachten: Schaufenster, Menükarten, Kleidung, Sprache','Alles fotografieren oder notieren, nicht bewerten','Abends 10 Signale ins Radar übertragen und nach Ähnlichkeit sortieren'],deep:'Profis machen das in festen Routen: dieselbe Straße jeden Monat, damit Veränderungen auffallen. Achte auf drei Ebenen: Dinge (Produkte, Materialien), Verhalten (wie Leute sich bewegen, bezahlen, posen) und Sprache (Wörter auf Schildern, in Kommentaren). Ein Signal wird stark, wenn es auf mehreren Ebenen und an verschiedenen Orten auftaucht. Wichtig: erst sammeln, dann deuten. Wer zu früh deutet, sieht nur, was er schon erwartet.',x:'Ein Nachmittag in einem Viertel, in dem du sonst nie bist.',
+ talk:[['A','Was ist Cultural Brailing eigentlich?'],['B','Der Begriff kommt von Martin Raymond. Brailing wie Braille, also Blindenschrift. Ein einzelner Punkt sagt nichts. Erst viele Punkte zusammen ergeben ein Wort.'],['A','Und übertragen auf Trends?'],['B','Du sammelst viele kleine Eindrücke: ein Café-Menü, eine Farbe in Schaufenstern, ein neues Wort in Kommentaren. Jeder für sich ist banal. Aber wenn du zwanzig davon nebeneinanderlegst, siehst du ein Muster.'],['A','Wie fange ich konkret an?'],['B','Geh an einen Ort, der nicht deiner ist. Neunzig Minuten nur schauen, fotografieren, notieren. Nicht bewerten. Abends überträgst du die Fotos ins Radar und schiebst ähnliche zusammen.'],['A','Was ist der häufigste Fehler?'],['B','Zu früh deuten. Wer schon weiß, was er finden will, sieht nur das. Erst sammeln, dann sortieren, dann benennen.']]},
+{k:'steep',n:'STEEP-Scan',s:'Foresight-Standard',w:'Prüft, ob ein Trend Treiber in mehreren Bereichen hat. Ein Trend mit nur einem Treiber ist meist ein Hype.',st:['Trend in einem Satz formulieren','Treiber suchen in Gesellschaft, Technologie, Ökonomie, Ökologie, Politik','Fehlende Bereiche notieren','Stärke einschätzen: 1 Treiber Hype, 3+ Treiber Trend'],deep:'STEEP steht für Social, Technological, Economic, Environmental, Political. Varianten heißen PESTLE (mit Legal) oder STEEPLE (mit Ethics). Der Trick: Für jeden Bereich eine konkrete Quelle oder Zahl finden, nicht nur ein Gefühl. Beispiel „Run Clubs statt Dating-Apps“: Gesellschaft (Einsamkeit, App-Müdigkeit), Technologie (Strava, Instagram-Communities), Ökonomie (günstiges Hobby). Drei Treiber, also eher Trend als Hype.',x:'Nimm einen viralen TikTok-Trend und prüfe ihn mit STEEP.',
+ talk:[['A','STEEP klingt nach Schulbuch. Wozu brauche ich das?'],['B','Um Hype von Trend zu unterscheiden. Ein Hype hat meist nur einen Grund, zum Beispiel ein virales Video. Ein Trend hat mehrere Gründe gleichzeitig.'],['A','Und die fünf Buchstaben?'],['B','Gesellschaft, Technologie, Ökonomie, Ökologie, Politik. Du fragst bei jedem: Gibt es hier etwas, das den Trend antreibt?'],['A','Ein Beispiel?'],['B','Run Clubs als Alternative zu Dating-Apps. Gesellschaftlich: Leute sind müde vom Swipen und einsam. Technologisch: Apps wie Strava machen Gruppen sichtbar. Ökonomisch: Laufen kostet fast nichts. Drei Treiber, das spricht für einen echten Trend.']]},
+{k:'pyramid',n:'Signal-Pyramide',s:'Signal, Mikro, Makro, Mega',w:'Ordnet Beobachtungen nach Reichweite und Dauer, damit du nicht Hype und Wandel verwechselst.',st:['Signal: eine einzelne Beobachtung','Mikrotrend: mehrere Signale, 1–3 Jahre','Makrotrend: über Branchen hinweg, 5–10 Jahre','Megatrend: Jahrzehnte, z. B. Individualisierung'],deep:'Die Zeitangaben sind Faustregeln, keine Gesetze. Wichtiger ist die Richtung: Ein Mikrotrend ist meist eine sichtbare Ausprägung eines größeren Makrotrends. Wenn du einen Mikrotrend keinem Makro- oder Megatrend zuordnen kannst, ist er wahrscheinlich ein Fad, eine kurze Mode. Das Zukunftsinstitut nennt etwa Konnektivität, Gesundheit, Neo-Ökologie und Individualisierung als Megatrends.',x:'Ordne fünf deiner Signale einem Megatrend des Zukunftsinstituts zu.',
+ talk:[['A','Woher weiß ich, ob etwas groß oder klein ist?'],['B','Mit der Pyramide. Ganz unten das einzelne Signal. Darüber der Mikrotrend: mehrere Signale, ein bis drei Jahre. Dann der Makrotrend, der über Branchen hinweg wirkt. Ganz oben der Megatrend, der Jahrzehnte dauert.'],['A','Und was nützt mir das?'],['B','Wenn du einen Mikrotrend keinem größeren Trend zuordnen kannst, ist er wahrscheinlich nur eine kurze Mode. Wenn er gut zu einem Megatrend passt, lohnt es sich, ihn zu beobachten.']]},
+{k:'wheel',n:'Futures Wheel',s:'Jerome Glenn, 1971',w:'Denkt Konsequenzen erster, zweiter und dritter Ordnung durch. Ideal für die Frage „Was heißt das für Marke X?“.',st:['Trend in die Mitte schreiben','Direkte Folgen im ersten Ring','Folgen der Folgen im zweiten Ring','Chancen und Risiken markieren'],deep:'Die spannenden Erkenntnisse liegen fast immer im zweiten Ring. Direkte Folgen sieht jeder; Folgen zweiter Ordnung sind das, wofür Kunden zahlen. Arbeite mit Post-its oder auf Papier, das ist visuell und schnell. In Workshops lässt du jede Person eigene Ringe ergänzen und markierst danach Chancen grün und Risiken rot.',x:'Ein Futures Wheel für deinen Trend als Carousel gestalten.',
+ talk:[['A','Was ist ein Futures Wheel?'],['B','Ein Kreis mit dem Trend in der Mitte. Darum herum schreibst du die direkten Folgen. Und um jede Folge herum die Folgen der Folgen.'],['A','Warum so viele Ringe?'],['B','Weil die direkten Folgen jeder sieht. Die Folgen zweiter Ordnung sind die eigentliche Erkenntnis. Und genau dafür bezahlen Kunden.'],['A','Gut für Content?'],['B','Sehr. Ein Futures Wheel ist ein perfektes Carousel: Folie eins der Trend, dann Ring für Ring nach außen.']]},
+{k:'matrix',n:'2×2-Szenarien',s:'Shell, Oxford Scenarios',w:'Zwei unsichere, wichtige Treiber als Achsen ergeben vier plausible Zukünfte statt einer Prognose.',st:['Fokusfrage festlegen','Zwei unsichere Schlüsseltreiber wählen','Vier Felder benennen und beschreiben','Je Szenario eine Strategie ableiten'],deep:'Szenarien sagen nicht voraus, was passiert, sondern bereiten auf mehrere Möglichkeiten vor. Die Achsen müssen wirklich unsicher sein, sonst entstehen langweilige Felder. Gib jedem Szenario einen bildhaften Namen und eine kurze Geschichte, so bleibt es im Kopf. Dann fragst du: Welche Strategie funktioniert in allen vier Welten? Das ist eine robuste Strategie.',x:'Vier Szenarien: Wie sieht Social Media 2030 aus?',
+ talk:[['A','Warum nicht einfach eine Prognose?'],['B','Weil niemand die Zukunft kennt. Szenarien geben dir vier mögliche Zukünfte, auf die du dich vorbereiten kannst.'],['A','Wie baue ich die?'],['B','Du nimmst zwei Entwicklungen, die wichtig und unsicher sind, und machst sie zu Achsen. Zum Beispiel: Plattformen offen oder geschlossen, und Menschen online mehr oder weniger. Das ergibt vier Felder.'],['A','Und dann?'],['B','Jedes Feld bekommt einen Namen und eine kleine Geschichte. Zum Schluss fragst du: Welche Strategie funktioniert in allen vier Welten? Das ist die stärkste.']]},
+{k:'horizons',n:'Three Horizons',s:'Bill Sharpe, Futures Toolkit',w:'Zeigt das Heute (H1), das Neue, das schon existiert (H3), und den Übergang (H2). Sehr gut für Workshops.',st:['H1: Was verliert an Kraft?','H3: Welche Signale zeigen die Zukunft schon heute?','H2: Welche Innovationen verbinden beide?','Maßnahmen für H2 festlegen'],deep:'Das Modell hilft, über Veränderung zu sprechen, ohne das Heute schlechtzumachen. H1 ist das bestehende System, das noch funktioniert, aber an Kraft verliert. H3 sind Keimlinge der Zukunft, oft genau deine Weak Signals. H2 ist der umkämpfte Übergang. Für eine Marke heißt das: Wo investieren wir, damit wir in H3 ankommen, ohne H1 zu früh aufzugeben?',x:'Three Horizons für deine eigene Branche skizzieren.',
+ talk:[['A','Three Horizons, was ist das?'],['B','Drei Kurven. Die erste ist das Heute, das langsam an Kraft verliert. Die dritte ist die Zukunft, die schon als kleine Signale existiert. Die zweite ist der Übergang dazwischen.'],['A','Und meine Weak Signals sind ...'],['B','... meistens Horizont drei. Genau. Und Strategie passiert in Horizont zwei: Was tun wir jetzt, um von eins nach drei zu kommen?']]},
+{k:'flow',n:'Trend zu Insight zu Idee',s:'TrendWatching-Logik',w:'Übersetzt einen Trend in eine Kundenspannung und dann in eine Markenidee. Das ist Strategiearbeit.',st:['Trend und seine Treiber','Welches Bedürfnis wird neu oder anders erfüllt?','Spannung: Was nervt Menschen heute daran?','Idee: Was kann Marke X konkret tun?'],deep:'Ein Insight ist kein Fakt, sondern eine Spannung: „Ich will X, aber Y hält mich davon ab.“ Gute Insights lassen Leute nicken. Formuliere ihn immer aus Sicht der Menschen, nie der Marke. Die Idee muss dann genau diese Spannung lösen. So entsteht aus einer Trendbeobachtung ein Strategie-Case für dein Portfolio.',x:'Spec-Case für eine Marke, die du magst.',
+ talk:[['A','Wie komme ich vom Trend zur Strategie?'],['B','Über den Insight. Ein Insight ist eine Spannung im Leben von Menschen: Ich will etwas, aber etwas hält mich davon ab.'],['A','Ein Beispiel?'],['B','Trend: Menschen suchen echte Begegnungen. Insight: Ich will neue Leute treffen, aber Dating-Apps fühlen sich anstrengend an. Idee für eine Sportmarke: Lauftreffs mit Kaffee danach.'],['A','Das klingt nach einem Portfolio-Case.'],['B','Genau das ist es. Trend, Insight, Idee. Drei Folien, und du zeigst, dass du strategisch denken kannst.']]}
 ];
 const DIFF=[['Innovatoren',2.5],['Frühe Übernehmer',13.5],['Frühe Mehrheit',34],['Späte Mehrheit',34],['Nachzügler',16]];
+
+const CARDS=[
+['Weak Signal','Ein frühes, schwaches Anzeichen einer möglichen Veränderung. Einzeln unscheinbar, in Mustern aussagekräftig.'],
+['Cultural Brailing','Viele unverbundene Eindrücke sammeln, bis ein Muster lesbar wird. Begriff von Martin Raymond.'],
+['Mikrotrend','Mehrere Signale mit gemeinsamer Richtung, meist 1 bis 3 Jahre sichtbar.'],
+['Makrotrend','Wandel über mehrere Branchen hinweg, etwa 5 bis 10 Jahre.'],
+['Megatrend','Langfristiger Wandel über Jahrzehnte, z. B. Individualisierung, Konnektivität, Neo-Ökologie.'],
+['Fad / Hype','Kurzlebige Mode ohne breite Treiber. Schnell hoch, schnell weg.'],
+['STEEP','Raster für Treiber: Social, Technological, Economic, Environmental, Political.'],
+['Treiber','Die Ursache hinter einem Trend, z. B. eine Technologie oder eine gesellschaftliche Sehnsucht.'],
+['Diffusionskurve','Everett Rogers: Innovatoren, frühe Übernehmer, frühe Mehrheit, späte Mehrheit, Nachzügler.'],
+['Early Adopter','Frühe Übernehmer, etwa 13,5 Prozent. Sie machen Neues für die Mehrheit akzeptabel.'],
+['Futures Wheel','Trend in der Mitte, Folgen erster und zweiter Ordnung in Ringen darum.'],
+['Szenario','Eine plausible, beschriebene Zukunft. Keine Vorhersage, sondern Vorbereitung.'],
+['Three Horizons','H1 das schwindende Heute, H3 die keimende Zukunft, H2 der Übergang.'],
+['Insight','Eine menschliche Spannung: „Ich will X, aber Y hält mich ab.“ Basis jeder Strategie.'],
+['Kulturelle Spannung','Holt: Gesellschaftlicher Widerspruch, den eine Marke mit einem neuen Mythos auflösen kann.'],
+['Normcore','Begriff von K-HOLE (2013) für bewusst unauffälligen Stil. Beispiel dafür, wie ein Name einen Trend sichtbar macht.'],
+['MAYA-Prinzip','Most Advanced Yet Acceptable: Neues setzt sich durch, wenn es sich trotzdem vertraut anfühlt.'],
+['STEPPS','Jonah Berger: Social Currency, Triggers, Emotion, Public, Practical Value, Stories.'],
+['Foresight vs. Forecasting','Forecasting sagt einen Trend voraus. Foresight erkundet mehrere mögliche Zukünfte.'],
+['Wildcard','Unwahrscheinliches Ereignis mit großer Wirkung, z. B. eine Pandemie.'],
+['Filterworld','Kyle Chayka: Algorithmen vereinheitlichen Geschmack. Nicht jeder Feed-Trend ist Kultur.']
+];
 
 const PATHS=[
 {c:'',n:'Festanstellung auf Top-Level',l:['Trend Analyst / Insights Manager','Strategic Planner / Brand Strategist','Cultural Strategist / Senior Strategist','Head of Strategy / Foresight Lead'],wo:'Kreativ- und Social-Agenturen, Trendagenturen (WGSN, The Future Laboratory, Zukunftsinstitut, TRENDONE), Inhouse bei Mode-, Beauty-, Interior- und Retail-Marken, Beratungen.',need:'Portfolio mit 2–3 Reports und einem Strategie-Case, sicheres Präsentieren, Daten lesen können (Social Listening, Google Trends).',next:'Deine Social-Erfahrung ist der Einstieg: „Social Strategist mit Trendfokus“ ist eine Rolle, die es gibt und die nach oben führt.'},
 {c:'b',n:'Freelance',l:['Trend-Briefing für eine Marke (einmalig)','Workshop: Trends zu Content-Strategie','Cultural Audit einer Marke','Monatliches Signal-Retainer'],wo:'Marken ohne eigene Insights-Abteilung, kleinere Agenturen, die Strategie zukaufen.',need:'Sichtbarkeit (dein Content), 1–2 Referenzkunden, klar umrissene Pakete mit Festpreis.',next:'Starte mit dem Workshop-Format: Es verbindet dein heutiges Können mit Trendarbeit.'},
 {c:'c',n:'Agentur',l:['Quartals-Trendreport als Produkt','Strategie-Sprint auf Basis des Reports','Netzwerk aus Scouts in Städten oder Szenen','Eigene Marke und Methode'],wo:'Mittelständische Marken, Agenturen als White-Label-Partner.',need:'Wiederholbare Methode, Team, eine benannte Perspektive (Nische), die niemand sonst so besetzt.',next:'Erst sinnvoll, wenn Freelance-Aufträge sich wiederholen. Dein Report-Archiv wird dann das Produkt.'}
 ];
+const SLIDES=[['1','Hook','Ein Bild, das irritiert, plus eine Frage.'],['2','Signale','3–5 Fotos aus deinem Radar.'],['3','Name','Der Trend in 2–4 Wörtern.'],['4','Warum jetzt','Die Treiber aus deinem STEEP-Scan.'],['5','So what','Was Marken jetzt tun sollten.'],['6','Frage','Hast du das auch gesehen? Lädt zu Signalen ein.']];
 
 const FACTS=[
 ['Link zu „How to Research Trends“','Führt zu einem Blogartikel von Exploding Topics, nicht zum Buch. Das Buch ist von Els Dragt, BIS Publishers 2017.','Beim Verlag oder Buchhandel suchen.','warn'],
@@ -320,62 +478,158 @@ const FACTS=[
 ['Jonah Berger, „Contagious“','Stimmt, 2013.','Kann zitiert werden.','ok']
 ];
 
+/* ---------- drawings ---------- */
+function cover(b){const L=[];let cur='';for(const w of b.n.split(' ')){if((cur+' '+w).trim().length>11&&cur){L.push(cur);cur=w}else cur=(cur+' '+w).trim()}L.push(cur);
+const dark=['#11131c','#2340d8','#455a64','#8d6e63','#3c9a4e','#00a3a3','#e53935'].includes(b.col);const fg=dark?'#fff':'#11131c';let m='';
+const M={dots:()=>{let s='';for(let i=0;i<5;i++)for(let j=0;j<4;j++)s+=`<circle cx="${22+j*32}" cy="${150+i*20}" r="${4+((i+j)%3)*3}" fill="${fg}" opacity=".25"/>`;return s},
+rings:()=>[60,44,28,12].map(r=>`<circle cx="100" cy="195" r="${r}" fill="none" stroke="#ff4f9a" stroke-width="5"/>`).join(''),
+stripes:()=>[0,1,2,3,4,5].map(i=>`<rect x="0" y="${150+i*20}" width="150" height="9" fill="${i%2?'#ff4f9a':fg}" opacity=".7"/>`).join(''),
+arrow:()=>`<path d="M20 230 L90 170 L90 195 L130 160" fill="none" stroke="${fg}" stroke-width="8" stroke-linejoin="round"/><path d="M118 152 L136 156 L130 174 Z" fill="${fg}"/>`,
+burst:()=>Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2;return`<line x1="75" y1="195" x2="${75+Math.cos(a)*55}" y2="${195+Math.sin(a)*55}" stroke="${fg}" stroke-width="4" opacity=".55"/>`}).join('')+`<circle cx="75" cy="195" r="16" fill="${fg}"/>`,
+circle:()=>`<circle cx="75" cy="190" r="48" fill="#ff4f9a"/><circle cx="95" cy="175" r="30" fill="${fg}" opacity=".2"/>`,
+grid:()=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<4;j++)s+=`<rect x="${14+j*32}" y="${148+i*16}" width="26" height="11" rx="2" fill="${fg}" opacity="${(i*j)%3?0.15:0.6}"/>`;return s},
+wave:()=>[0,1,2,3].map(i=>`<path d="M0 ${165+i*20} Q37 ${150+i*20} 75 ${165+i*20} T150 ${165+i*20}" fill="none" stroke="${fg}" stroke-width="5" opacity=".5"/>`).join('')};
+m=(M[b.m]||M.dots)();
+return`<svg viewBox="0 0 150 250" role="img" aria-label="Gestaltetes Platzhalter-Cover für ${esc(b.n)}"><rect width="150" height="250" fill="${b.col}"/><rect x="0" y="0" width="6" height="250" fill="#000" opacity=".15"/>${m}${L.map((l,i)=>`<text x="14" y="${30+i*19}" fill="${fg}" font-family="Syne,sans-serif" font-weight="800" font-size="${Math.min(15,Math.floor(124/Math.max(6,l.length)/0.86))}">${esc(l)}</text>`).join('')}<text x="14" y="${36+L.length*19}" fill="${fg}" opacity=".8" font-family="Inter,sans-serif" font-size="9">${esc(b.a.split(',')[0])}</text></svg>`}
+
+function monogram(p){const ini=p.n.split(' ').map(w=>w[0]).slice(0,2).join('');return`<svg viewBox="0 0 400 300" role="img" aria-label="Monogramm ${esc(p.n)}"><rect width="400" height="300" fill="${p.c}"/><circle cx="330" cy="40" r="90" fill="#fff" opacity=".1"/><circle cx="60" cy="280" r="120" fill="#000" opacity=".12"/><circle cx="200" cy="128" r="46" fill="#fff" opacity=".9"/><path d="M110 300 Q200 170 290 300Z" fill="#fff" opacity=".9"/><text x="200" y="143" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="30" fill="${p.c}">${esc(ini)}</text></svg>`}
+
+const B='#2340d8',P='#ff4f9a',I='currentColor';
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-family="Inter,sans-serif" fill="${I}" ${o}>${t}</text>`;
+const DIAG={
+brailing:()=>{let s='';const pts=[[30,30,P],[70,150,B],[110,40,'#00a3a3'],[40,110,'#e0a100'],[150,170,P],[260,30,B],[290,150,'#3c9a4e'],[200,20,'#e0a100'],[300,90,P],[230,175,'#00a3a3'],[20,180,B],[120,110,P]];pts.forEach(([x,y,c])=>{s+=`<line x1="${x}" y1="${y}" x2="190" y2="100" stroke="${c}" stroke-opacity=".35" stroke-dasharray="3 4"/><rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="${c}"/>`});return s+`<circle cx="190" cy="100" r="30" fill="${I}"/><text x="190" y="104" text-anchor="middle" font-size="12" font-weight="700" font-family="Inter" fill="var(--bg)">Muster</text>`},
+steep:()=>{const L=['Gesellschaft','Technologie','Ökonomie','Ökologie','Politik'];let s='';L.forEach((l,i)=>{const a=i/5*Math.PI*2-Math.PI/2,x=160+Math.cos(a)*68,y=112+Math.sin(a)*58;s+=`<line x1="160" y1="112" x2="${x}" y2="${y}" stroke="${B}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="20" fill="${i<3?P:'var(--card)'}" stroke="${B}" stroke-width="2"/>`+T(x+Math.cos(a)*30+(Math.abs(x-160)<5?0:Math.sign(x-160)*34),y+Math.sin(a)*30+4+(Math.abs(x-160)<5?-6:0),l)});return s+`<circle cx="160" cy="112" r="26" fill="${B}"/>`+T(160,116,'Trend','fill="#fff" font-weight="700"')},
+pyramid:()=>{const R=[['Megatrend',P,90],['Makrotrend',B,140],['Mikrotrend','#5f78f0',190],['Signale','#9fb0ff',240]];return R.map(([l,c,w],i)=>`<path d="M${160-w/2+ (i?0:0)} ${30+i*42} h${w} l${12} 38 h${-(w+24)}z" fill="${c}"/>`+T(160,56+i*42,l,'fill="#fff" font-weight="700"')).join('')},
+wheel:()=>{let s='';for(let i=0;i<4;i++){const a=i/4*Math.PI*2+0.4,x=160+Math.cos(a)*62,y=100+Math.sin(a)*55;s+=`<line x1="160" y1="100" x2="${x}" y2="${y}" stroke="${B}" stroke-width="2"/>`;for(const d of[-.35,.35]){const x2=160+Math.cos(a+d)*125,y2=100+Math.sin(a+d)*88;s+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${P}" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="9" fill="${P}"/>`}s+=`<circle cx="${x}" cy="${y}" r="13" fill="${B}"/>`}return s+`<circle cx="160" cy="100" r="22" fill="${I}"/>`+T(160,104,'Trend','fill="var(--bg)" font-weight="700"')},
+matrix:()=>`<rect x="40" y="16" width="240" height="170" fill="none"/><rect x="44" y="20" width="114" height="80" fill="${B}" opacity=".85"/><rect x="162" y="20" width="114" height="80" fill="${P}" opacity=".85"/><rect x="44" y="104" width="114" height="80" fill="#9fb0ff"/><rect x="162" y="104" width="114" height="80" fill="#ffb3d1"/>`+T(101,64,'Szenario A','fill="#fff" font-weight="700"')+T(219,64,'Szenario B','fill="#fff" font-weight="700"')+T(101,148,'Szenario C','fill="#11131c" font-weight="700"')+T(219,148,'Szenario D','fill="#11131c" font-weight="700"')+T(160,200,'Treiber 1: unsicher ←→','font-size="11"')+`<text x="22" y="102" transform="rotate(-90 22 102)" text-anchor="middle" font-size="11" fill="${I}">Treiber 2</text>`,
+horizons:()=>`<line x1="20" y1="180" x2="300" y2="180" stroke="${I}" opacity=".4"/><path d="M20 40 C120 45 200 120 300 170" fill="none" stroke="${B}" stroke-width="5"/><path d="M20 170 C110 160 140 50 180 60 C220 70 250 150 300 165" fill="none" stroke="#e0a100" stroke-width="5"/><path d="M20 175 C150 170 220 120 300 30" fill="none" stroke="${P}" stroke-width="5"/>`+T(52,32,'H1 Heute','font-weight="700"')+T(168,46,'H2 Übergang','font-weight="700"')+T(268,24,'H3 Zukunft','font-weight="700"')+T(160,198,'Zeit →','font-size="11"'),
+flow:()=>{const L=['Trend','Bedürfnis','Spannung','Idee'];return L.map((l,i)=>`<rect x="${10+i*78}" y="70" width="66" height="60" rx="12" fill="${i===3?P:B}"/>`+T(43+i*78,104,l,'fill="#fff" font-weight="700" font-size="11"')+(i<3?`<path d="M${78+i*78} 100 l10 0" stroke="${I}" stroke-width="3"/><path d="M${86+i*78} 94 l6 6 l-6 6" fill="none" stroke="${I}" stroke-width="3"/>`:'')).join('')}
+};
+
 /* ---------- storage ---------- */
-let S={reading:{},notes:{},checks:{}},SIG=[],db=null,uid=null,loaded=false,dirty=false,lastDel=null,mode='local';
+let S={reading:{},notes:{},checks:{},covers:{},cards:{},days:{},missions:0,mi:null},SIG=[],db=null,uid=null,loaded=false,dirty=false,lastDel=null,mode='local',assets=null,tts=null,sample=null;
 const LK='trendkompass.v1';
-const loadLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'{}');if(o.S)S=Object.assign(S,o.S);if(o.SIG)SIG=o.SIG}catch(e){}};
+const base=()=>({reading:{},notes:{},checks:{},covers:{},cards:{},days:{},missions:0,mi:null});
+const loadLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'{}');if(o.S)S=Object.assign(base(),o.S);if(o.SIG)SIG=o.SIG}catch(e){}};
 const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({S,SIG}))}catch(e){}};
 let tS=null;
-function saveState(){saveLocal();if(mode!=='db')return;if(!loaded){dirty=true;return}clearTimeout(tS);tS=setTimeout(()=>{db.doc(`data/users/${uid}/state`).set({S:JSON.stringify(S)}).catch(()=>flag('Speichern fehlgeschlagen'))},700)}
-function saveSig(s){saveLocal();if(mode==='db')db.doc(`data/users/${uid}/${s.id}`).set(s).catch(()=>flag('Speichern fehlgeschlagen'))}
-function delSig(id){saveLocal();if(mode==='db')db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})}
+function saveState(){saveLocal();stats();if(mode!=='db')return;if(!loaded){dirty=true;return}clearTimeout(tS);tS=setTimeout(()=>{db.doc(`data/users/${uid}/state`).set({S:JSON.stringify(S)}).catch(()=>flag('Speichern fehlgeschlagen'))},700)}
+function saveSig(s){saveLocal();stats();if(mode==='db')db.doc(`data/users/${uid}/${s.id}`).set(s).catch(()=>flag('Speichern fehlgeschlagen'))}
+function delSig(id){saveLocal();stats();if(mode==='db')db.doc(`data/users/${uid}/${id}`).delete().catch(()=>{})}
 const flag=t=>{$('saveState').textContent=t};
+const dkey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const markDay=()=>{S.days[dkey()]=1};
 
-/* ---------- render ---------- */
+/* ---------- stats ---------- */
+function stats(){const chk=Object.values(S.checks).filter(Boolean).length,rd=Object.values(S.reading).filter(v=>v===2).length,kn=Object.values(S.cards).filter(v=>v>0).length;
+const xp=SIG.length*10+chk*15+rd*50+(S.missions||0)*20+kn*2;let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i});const nx=LEVELS[li+1];
+$('stLvl').textContent=LEVELS[li][1];$('stXp').textContent=xp+' XP';$('stSig').textContent=SIG.length;
+$('lvlBar').style.width=nx?((xp-LEVELS[li][0])/(nx[0]-LEVELS[li][0])*100)+'%':'100%';$('lvlTxt').textContent=nx?`Noch ${nx[0]-xp} XP bis ${nx[1]}`:'Höchste Stufe erreicht';
+const days=new Set(Object.keys(S.days));SIG.forEach(s=>days.add(dkey(new Date(s.ts))));let n=0,d=new Date();if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}$('stStreak').textContent=n}
+
+/* ---------- views ---------- */
 function tabs(){$('tabs').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join('')}
-function route(){const h=location.hash.slice(1);const k=VIEWS.some(v=>v[0]===h)?h:'kompass';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===k));document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))}
+function route(){let h=location.hash.slice(1);if(h==='kompass')h='heute';const k=VIEWS.some(v=>v[0]===h)?h:'heute';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===k));document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.k===k))}
+
+function mission(){if(S.mi==null||S.mi>=MISSIONS.length){const d=new Date();S.mi=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%MISSIONS.length}const m=MISSIONS[S.mi];$('mTitle').textContent=m[0];$('mText').textContent=m[1];const done=S.days['m'+dkey()];$('mMeta').textContent=`Mission des Tages · ${m[2]}${done?' · heute erledigt':''}`;$('mDone').disabled=!!done}
 
 function plan(){let tot=0,done=0;$('plan').innerHTML=PLAN.map(([w,items],i)=>`<div class="wk">${w}</div>`+items.map((t,j)=>{const id=`p${i}_${j}`,on=!!S.checks[id];tot++;if(on)done++;return`<label class="check${on?' done':''}"><input type="checkbox" data-c="${id}"${on?' checked':''}><span>${t}</span></label>`}).join('')).join('');$('planBar').style.width=(done/tot*100)+'%';$('planTxt').textContent=`${done} von ${tot} Schritten erledigt`}
 
-function books(){let r=0;$('books').innerHTML=BOOKS.map((b,i)=>{const st=S.reading[b.id]??0;if(st===2)r++;return`<div class="card"><div class="meta">${i+1}${b.p?' · <b style="color:var(--pink)">Pflicht</b>':''}</div><h3>${b.n}</h3><div class="meta" style="margin-bottom:8px">${b.a}</div><p>${b.w}</p><div class="status" role="group" aria-label="Lesestatus">${BSTAT.map((l,k)=>`<button type="button" data-b="${b.id}" data-s="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div><textarea class="n" id="note_${b.id}" data-n="${b.id}" placeholder="Wichtigste Erkenntnis in einem Satz">${esc(S.notes[b.id]||'')}</textarea></div>`}).join('');$('readBar').style.width=(r/BOOKS.length*100)+'%';$('readTxt').textContent=`${r} von ${BOOKS.length} gelesen`}
+const sayBtn=(k,l='Anhören')=>`<button class="say" data-say="${k}" aria-pressed="false">${SPK}<span>${l}</span></button>`;
+function covHTML(b){const a=S.covers[b.id];if(a)return`<img src="/_blob/${esc(a)}" alt="Eigenes Cover: ${esc(b.n)}">`;if(b.img)return`<img src="${b.img}" alt="Cover: ${esc(b.n)}" loading="lazy">`;return cover(b)}
+function books(){let r=0;$('books').innerHTML=BOOKS.map((b,i)=>{const st=S.reading[b.id]??0;if(st===2)r++;return`<div class="card"><div class="book"><div><div class="cov">${covHTML(b)}</div>${assets?`<button class="covbtn" data-cov="${b.id}">Eigenes Cover</button>`:''}</div><div><div class="meta">${i+1}${b.p?' · <b style="color:var(--pink)">Pflicht</b>':''}</div><h3>${b.n}</h3><div class="meta" style="margin-bottom:8px">${b.a}</div><p>${b.w}</p>${tts?sayBtn('b:'+b.id,'Hör-Teaser'):''}</div></div><div class="status" role="group" aria-label="Lesestatus" style="margin-top:12px">${BSTAT.map((l,k)=>`<button type="button" data-b="${b.id}" data-s="${k}" aria-pressed="${st===k}">${l}</button>`).join('')}</div><textarea class="n" id="note_${b.id}" data-n="${b.id}" placeholder="Wichtigste Erkenntnis in einem Satz">${esc(S.notes[b.id]||'')}</textarea></div>`}).join('');$('readBar').style.width=(r/BOOKS.length*100)+'%';$('readTxt').textContent=`${r} von ${BOOKS.length} gelesen`}
 
 function media(){$('media').innerHTML=MEDIA.map(([g,list])=>`<h3 style="margin-top:22px">${g}</h3><div class="scroll"><table class="stack"><thead><tr><th>Titel</th><th>Von / Form</th><th>Wofür</th></tr></thead><tbody>${list.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`).join('')}
 
-function people(){$('people').innerHTML=PEOPLE.map(p=>`<div class="card"><h3>${p.n}</h3><div class="meta" style="margin-bottom:8px">${p.r}</div><div>${p.t.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag ${p.ok===1?'ok':'warn'}">${p.ok===1?'Angaben stimmen':'Details prüfen'}</span></div><p style="margin-top:8px">${p.w}</p><div class="try">${p.d}</div></div>`).join('')}
+function people(){$('people').innerHTML=PEOPLE.map((p,i)=>`<div class="card"><div class="pic">${p.img?`<img src="${p.img}" alt="Foto: ${esc(p.n)}" loading="lazy"><div class="cr">${esc(p.cr)}</div>`:monogram(p)}</div><h3>${p.n}</h3><div class="meta" style="margin-bottom:8px">${p.r}</div><div>${p.t.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag ${p.ok===1?'ok':'warn'}">${p.ok===1?'Angaben stimmen':'Details prüfen'}</span></div><p style="margin-top:8px">${p.w}</p><div class="try">${p.d}</div><div class="watch"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.yt)}" target="_blank" rel="noopener">▶ Vorträge auf YouTube</a>${tts?sayBtn('p:'+i,'Vorlesen'):''}</div></div>`).join('')}
 
-function methods(){$('methods').innerHTML=METHODS.map(m=>`<div class="card"><h3>${m.n}</h3><div class="meta" style="margin-bottom:8px">${m.s}</div><p>${m.w}</p><ol class="steps">${m.st.map(s=>`<li>${s}</li>`).join('')}</ol><div class="try"><b>Diese Woche:</b> ${m.x}</div></div>`).join('');$('diff').innerHTML=DIFF.map(([n,v])=>`<div><span>${n}</span><div class="bar"><i style="width:${v/34*100}%"></i></div><span>${v} %</span></div>`).join('')}
+function methods(){$('methods').innerHTML=METHODS.map((m,i)=>`<div class="card"><div class="diag"><svg viewBox="0 0 320 210" role="img" aria-label="Diagramm ${esc(m.n)}" style="color:var(--ink)">${DIAG[m.k]()}</svg></div><h3>${m.n}</h3><div class="meta" style="margin-bottom:8px">${m.s}</div><p>${m.w}</p>${tts?`<div class="row" style="margin-bottom:8px">${sayBtn('m:'+i,'Hörstunde')}</div>`:''}<ol class="steps">${m.st.map(s=>`<li>${s}</li>`).join('')}</ol><details><summary>Tiefer einsteigen</summary><p style="font-size:15px;margin-top:6px">${m.deep}</p></details><div class="try"><b>Diese Woche:</b> ${m.x}</div>${sample?`<details data-ex="${i}"><summary>Erklär’s an meinem Beispiel</summary><div class="row" style="margin-top:6px"><input id="ex_${i}" placeholder="Thema, z. B. Matcha, Run Clubs, Second Hand"><button class="sm pri" data-exgo="${i}">Los</button></div><div class="try" id="exo_${i}" hidden></div></details>`:''}</div>`).join('');
+$('diff').innerHTML=DIFF.map(([n,v])=>`<div><span>${n}</span><div class="bar"><i style="width:${v/34*100}%"></i></div><span>${v} %</span></div>`).join('')}
 
-function paths(){$('paths').innerHTML=PATHS.map(p=>`<div class="card path ${p.c}"><h3>${p.n}</h3><div class="ladder">${p.l.map(x=>`<div>${x}</div>`).join('')}</div><p><b>Wo:</b> ${p.wo}</p><p><b>Was du brauchst:</b> ${p.need}</p><div class="try">${p.next}</div></div>`).join('')}
+function paths(){$('paths').innerHTML=PATHS.map(p=>`<div class="card path ${p.c}"><h3>${p.n}</h3><div class="ladder">${p.l.map(x=>`<div>${x}</div>`).join('')}</div><p><b>Wo:</b> ${p.wo}</p><p><b>Was du brauchst:</b> ${p.need}</p><div class="try">${p.next}</div></div>`).join('');
+$('carousel').innerHTML=SLIDES.map((s,i)=>`<div style="aspect-ratio:4/5;border-radius:12px;padding:12px;background:${i%2?'var(--pink)':'var(--blue)'};color:#fff;display:flex;flex-direction:column;justify-content:space-between"><b style="font-family:Syne,sans-serif;font-size:28px">${s[0]}</b><div><b>${s[1]}</b><div style="font-size:13px">${s[2]}</div></div></div>`).join('')}
 
 function facts(){$('facts').innerHTML=FACTS.map(f=>`<tr><td><b>${f[0]}</b></td><td><span class="tag ${f[3]}">${f[3]==='ok'?'Stimmt':'Prüfen'}</span> ${f[1]}</td><td>${f[2]}</td></tr>`).join('')}
 
+/* flashcards: S.cards[i] = known level (0 new/again, >0 known); queue picks lowest */
+let ci=0;
+function nextCard(){let best=0,bv=1e9;CARDS.forEach((c,i)=>{const v=(S.cards[i]||0)*10+((i*7+Object.keys(S.cards).length)%10);if(i!==ci&&v<bv){bv=v;best=i}});ci=best;showCard()}
+function showCard(){$('fc').classList.remove('flip');const c=CARDS[ci];$('fcF').textContent=c[0];$('fcB').textContent=c[1];
+$('chips').innerHTML=CARDS.map((_,i)=>`<span class="chip${S.cards[i]>0?' k':''}"></span>`).join('');const k=CARDS.filter((_,i)=>S.cards[i]>0).length;$('fcTxt').textContent=`${k} von ${CARDS.length} Begriffen sitzen`}
+
+/* signals */
 const cat=k=>CATS.find(c=>c[0]===k)||CATS[0];
-function sigs(){const f=$('flt').value,q=$('q').value.toLowerCase();const list=SIG.filter(s=>(!f||s.c===f)&&(!q||(s.t+' '+s.w+' '+s.f+' '+s.q).toLowerCase().includes(q))).sort((a,b)=>b.ts-a.ts);
+const imgOf=s=>s.img?`/_blob/${encodeURIComponent(s.img)}`:'';
+function sigs(){const f=$('flt').value,q=$('q').value.toLowerCase(),v=$('vw').value;const list=SIG.filter(s=>(!f||s.c===f)&&(!q||(s.t+' '+s.w+' '+s.f+' '+s.q).toLowerCase().includes(q))).sort((a,b)=>b.ts-a.ts);
 $('sigN').textContent=`(${SIG.length})`;
-$('sigs').innerHTML=list.length?list.map(s=>{const c=cat(s.c);const src=/^https:\/\//.test(s.q||'')?`<a href="${esc(s.q)}" target="_blank" rel="noopener">Quelle</a>`:esc(s.q||'');return`<div class="sig"><span class="dot" style="background:${c[2]}"></span><div><b>${esc(s.t)}</b>${s.w?`<div style="font-size:15px">${esc(s.w)}</div>`:''}<small>${c[1]} · ${RING[s.r]} · ${esc(s.f)} · ${new Date(s.ts).toLocaleDateString('de-DE')}${src?' · '+src:''}</small></div><button class="x" data-del="${esc(s.id)}" aria-label="Signal löschen">Löschen</button></div>`}).join(''):`<div class="empty" style="margin-top:12px"><p style="margin:0 auto 10px">${SIG.length?'Nichts gefunden.':'Noch keine Signale. Dein erstes Signal links eintragen, oder mit Beispielen ausprobieren.'}</p>${SIG.length?'':'<button id="demo">4 Beispiel-Signale laden</button>'}</div>`;
+if(!list.length){$('sigs').innerHTML=`<div class="empty" style="margin-top:12px"><p style="margin:0 auto 10px">${SIG.length?'Nichts gefunden.':'Noch keine Signale. Dein erstes Signal links eintragen, oder mit Beispielen ausprobieren.'}</p>${SIG.length?'':'<button id="demo">4 Beispiel-Signale laden</button>'}</div>`}
+else if(v==='mood'){$('sigs').innerHTML=`<div class="mood" style="margin-top:12px">${list.map(s=>{const c=cat(s.c);return`<figure>${s.img?`<img src="${imgOf(s)}" alt="${esc(s.t)}" loading="lazy">`:`<div style="aspect-ratio:${1+(s.t.length%3)*.25};background:${c[2]};display:grid;place-items:center;padding:14px;color:#fff;font-family:Syne,sans-serif;font-weight:700;text-align:center">${esc(s.t)}</div>`}<figcaption>${s.img?esc(s.t)+' · ':''}<span style="color:${c[2]}">●</span> ${c[1]}</figcaption></figure>`}).join('')}</div>`}
+else{$('sigs').innerHTML=list.map(s=>{const c=cat(s.c);const src=/^https:\/\//.test(s.q||'')?`<a href="${esc(s.q)}" target="_blank" rel="noopener">Quelle</a>`:esc(s.q||'');return`<div class="sig">${s.img?`<img class="thumb" src="${imgOf(s)}" alt="" loading="lazy">`:`<div class="thumb" style="background:${c[2]}"></div>`}<div><b>${esc(s.t)}</b>${s.w?`<div style="font-size:15px">${esc(s.w)}</div>`:''}<small>${c[1]} · ${RING[s.r]} · ${esc(s.f)} · ${new Date(s.ts).toLocaleDateString('de-DE')}${src?' · '+src:''}</small></div><button class="x" data-del="${esc(s.id)}" aria-label="Signal löschen">Löschen</button></div>`}).join('')}
 radar()}
 
-function radar(){const svg=$('radar');const W=svg.clientWidth||400,H=W,cx=W/2,cy=H/2,R=W/2-34;const ink='#fff';let g='';
+function radar(){const svg=$('radar');const W=svg.clientWidth||400,H=W,cx=W/2,cy=H/2,R=W/2-52;let g='';
 for(let i=3;i>0;i--)g+=`<circle cx="${cx}" cy="${cy}" r="${R*i/3}" fill="${i===1?'rgba(255,255,255,.16)':i===2?'rgba(255,255,255,.09)':'rgba(255,255,255,.04)'}" stroke="rgba(255,255,255,.35)"/>`;
-CATS.forEach((c,i)=>{const a=(i/CATS.length)*Math.PI*2-Math.PI/2;g+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*R}" y2="${cy+Math.sin(a)*R}" stroke="rgba(255,255,255,.3)"/>`;const am=a+Math.PI/CATS.length,lx=cx+Math.cos(am)*(R+16),ly=cy+Math.sin(am)*(R+16);g+=`<text x="${lx}" y="${ly}" fill="${ink}" font-size="${W<380?11:13}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${c[1].split(' & ')[0]}</text>`});
+CATS.forEach((c,i)=>{const a=(i/CATS.length)*Math.PI*2-Math.PI/2;g+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*R}" y2="${cy+Math.sin(a)*R}" stroke="rgba(255,255,255,.3)"/>`;const am=a+Math.PI/CATS.length,lx=cx+Math.cos(am)*(R+22),ly=cy+Math.sin(am)*(R+22);g+=`<text x="${lx}" y="${ly}" fill="#fff" font-size="${W<380?11:13}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${c[1].split(' & ')[0]}</text>`});
 ['Schwach','Aufkommend','Etabliert'].forEach((t,i)=>{g+=`<text x="${cx+4}" y="${cy-R*(3-i)/3+14}" fill="rgba(255,255,255,.75)" font-size="11">${t}</text>`});
-SIG.forEach((s,k)=>{const i=Math.max(0,CATS.findIndex(c=>c[0]===s.c));let h=0;for(const ch of s.id)h=(h*31+ch.charCodeAt(0))%997;const a=(i+0.15+0.7*(h%100)/100)/CATS.length*Math.PI*2-Math.PI/2;const rr=R*((2-s.r)+0.25+0.5*((h>>3)%10)/10)/3;g+=`<circle cx="${cx+Math.cos(a)*rr}" cy="${cy+Math.sin(a)*rr}" r="7" fill="${cat(s.c)[2]}" stroke="#fff" stroke-width="2"><title>${esc(s.t)}</title></circle>`});
-svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
-const n=SIG.length,w=SIG.filter(s=>s.r===0).length;$('radarCap').textContent=n?`Dein Radar: ${n} Signale, davon ${w} schwache. Je weiter innen, desto früher.`:'Dein Radar ist noch leer. Jeder Punkt wird ein Signal, das du festhältst: innen die schwachen, außen die etablierten.'}
+SIG.forEach(s=>{const i=Math.max(0,CATS.findIndex(c=>c[0]===s.c));let h=0;for(const ch of s.id)h=(h*31+ch.charCodeAt(0))%997;const a=(i+0.15+0.7*(h%100)/100)/CATS.length*Math.PI*2-Math.PI/2;const rr=R*((2-s.r)+0.25+0.5*((h>>3)%10)/10)/3;g+=`<circle cx="${cx+Math.cos(a)*rr}" cy="${cy+Math.sin(a)*rr}" r="7" fill="${cat(s.c)[2]}" stroke="#fff" stroke-width="2"><title>${esc(s.t)}</title></circle>`});
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g}
+
+/* ---------- audio ---------- */
+let speaking=null;
+function sayText(k){if(k==='mission'){const m=MISSIONS[S.mi];return[{text:`Deine Mission heute: ${m[0]}. ${m[1]} Dauer: etwa ${m[2].replace('Min','Minuten')}.`}]}
+if(k==='card'){const c=CARDS[ci];return[{text:c[0]+'.'},{text:c[1]}]}
+if(k==='clusters'){return[...document.querySelectorAll('#clusters .card')].map(c=>({text:c.innerText.replace(/\n+/g,'. ')}))}
+const [t,i]=k.split(':');
+if(t==='b'){const b=BOOKS.find(x=>x.id===i);return[{text:`${b.n}, von ${b.a.split(',')[0]}. ${b.hear}`}]}
+if(t==='p'){const p=PEOPLE[+i];return[{text:`${p.n}. ${p.r}. ${p.w} Was du übernehmen kannst: ${p.d}`}]}
+if(t==='m'){const m=METHODS[+i];return[{text:`Hörstunde: ${m.n}.`,voice:'airy'},...m.talk.map(([w,x])=>({text:x,voice:w==='A'?'airy':'rounded'})),{text:`Deine Übung diese Woche: ${m.x}`,voice:'airy'}]}
+if(t==='x'){return[{text:$('exo_'+i).innerText}]}
+return[]}
+async function say(btn){if(!tts)return;const k=btn.dataset.say;if(speaking===btn){tts.stop();return}
+const lines=sayText(k).filter(l=>l.text).map(l=>({...l,language:'de'}));if(!lines.length)return;
+document.querySelectorAll('.say[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));speaking=btn;btn.setAttribute('aria-pressed','true');
+try{await tts.speak(lines)}catch(e){if(e&&e.code==='rate_limited')toast('Kurz warten, dann nochmal.');else if(e&&e.code==='not_granted'){tts=null;document.querySelectorAll('.say').forEach(b=>b.hidden=true)}}
+if(speaking===btn){speaking=null;btn.setAttribute('aria-pressed','false')}}
+
+/* ---------- timer ---------- */
+let tEnd=0,tLeft=15*60,tInt=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function tDraw(){const tot=+$('tLen').value*60;$('tt').textContent=fmt(Math.max(0,tLeft));$('ringP').setAttribute('stroke-dashoffset',540.4*(1-tLeft/tot))}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+1.2);o.start();o.stop(a.currentTime+1.2)}catch(e){}}
+$('tGo').addEventListener('click',()=>{if(tInt){clearInterval(tInt);tInt=null;$('tGo').textContent='Weiter';return}tEnd=Date.now()+tLeft*1000;$('tGo').textContent='Pause';tInt=setInterval(()=>{tLeft=Math.round((tEnd-Date.now())/1000);tDraw();if(tLeft<=0){clearInterval(tInt);tInt=null;tLeft=0;tDraw();beep();$('tGo').textContent='Fokus starten';tLeft=+$('tLen').value*60;toast('Fokuszeit geschafft. Kurze Pause!')}},500)});
+$('tReset').addEventListener('click',()=>{clearInterval(tInt);tInt=null;tLeft=+$('tLen').value*60;$('tGo').textContent='Fokus starten';tDraw()});
+$('tLen').addEventListener('change',()=>{if(!tInt){tLeft=+$('tLen').value*60;tDraw()}});
 
 /* ---------- events ---------- */
-document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){S.checks[c]=e.target.checked;plan();saveState()}});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){S.checks[c]=e.target.checked;if(e.target.checked){markDay();toast('+15 XP')}plan();saveState()}});
 let tN=null;document.addEventListener('input',e=>{const n=e.target.dataset.n;if(n){S.notes[n]=e.target.value;clearTimeout(tN);tN=setTimeout(saveState,500)}if(e.target.id==='q')sigs()});
-$('flt').addEventListener('change',sigs);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){S.reading[b.dataset.b]=+b.dataset.s;books();saveState();return}
+$('flt').addEventListener('change',sigs);$('vw').addEventListener('change',sigs);
+$('mDone').addEventListener('click',()=>{S.missions=(S.missions||0)+1;S.days['m'+dkey()]=1;markDay();toast('Mission geschafft, +20 XP');mission();saveState()});
+$('mNext').addEventListener('click',()=>{S.mi=(S.mi+1+Math.floor(Math.random()*(MISSIONS.length-1)))%MISSIONS.length;mission();saveState()});
+const flip=()=>$('fc').classList.toggle('flip');$('fc').addEventListener('click',flip);$('fc').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
+$('fcKnow').addEventListener('click',()=>{S.cards[ci]=(S.cards[ci]||0)+1;markDay();saveState();nextCard()});
+$('fcAgain').addEventListener('click',()=>{S.cards[ci]=0;saveState();nextCard()});
+let covFor=null;
+$('covIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!assets||!covFor)return;toast('Lade Cover hoch …');try{const r=await assets.upload(f);S.covers[covFor]=r.id;saveState();books();toast('Cover gespeichert')}catch(err){toast(err&&err.message?String(err.message):'Upload fehlgeschlagen')}});
+document.addEventListener('click',async e=>{
+const sb=e.target.closest('.say');if(sb){say(sb);return}
+const b=e.target.closest('[data-b]');if(b){S.reading[b.dataset.b]=+b.dataset.s;if(+b.dataset.s===2){markDay();toast('Gelesen, +50 XP')}books();saveState();return}
+const cv=e.target.closest('[data-cov]');if(cv){covFor=cv.dataset.cov;$('covIn').click();return}
+const ex=e.target.closest('[data-exgo]');if(ex){explain(+ex.dataset.exgo,ex);return}
 const d=e.target.closest('[data-del]');if(d){const s=SIG.find(x=>x.id===d.dataset.del);SIG=SIG.filter(x=>x!==s);lastDel=s;$('undo').hidden=false;delSig(s.id);sigs();return}
 if(e.target.id==='demo'){const now=Date.now();[['Cafés werben mit „kein WLAN, kein Laptop“','Gegenbewegung zur Dauererreichbarkeit, wird als Qualität verkauft','ges',0,'Food & Hospitality'],['Gen Z kauft Digicams und MP3-Player gebraucht','Imperfekte, „echte“ Ästhetik gegen Smartphone-Perfektion','kul',1,'Social & Netzkultur'],['Run Clubs ersetzen Dating-Apps','Treffen über gemeinsame Aktivität statt Swipen','ges',1,'Arbeit & Lifestyle'],['Möbelmarken zeigen Reparatur-Anleitungen statt Neuware','Langlebigkeit als Markenversprechen','umw',0,'Interior & Wohnen']].forEach((x,i)=>{const s={id:'sig_'+(now+i).toString(36),t:x[0],w:x[1],c:x[2],r:x[3],f:x[4],q:'Beispiel',ts:now-i*86400000};SIG.push(s);saveSig(s)});sigs()}});
 $('undo').addEventListener('click',()=>{if(!lastDel)return;SIG.push(lastDel);saveSig(lastDel);lastDel=null;$('undo').hidden=true;sigs()});
 $('copy').addEventListener('click',async()=>{const t=SIG.map(s=>`- ${s.t} (${cat(s.c)[1]}, ${RING[s.r]}, ${s.f})${s.w?': '+s.w:''}${s.q?' ['+s.q+']':''}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Kopiert'}catch(e){$('copy').textContent='Kopieren nicht erlaubt'}setTimeout(()=>$('copy').textContent='Als Text kopieren',2000)});
-$('sf').addEventListener('submit',e=>{e.preventDefault();const t=$('s_t').value.trim();if(!t)return;const s={id:'sig_'+Date.now().toString(36),t,w:$('s_w').value.trim(),c:$('s_c').value,r:+$('s_r').value,f:$('s_f').value,q:$('s_q').value.trim(),ts:Date.now()};SIG.push(s);saveSig(s);$('s_t').value='';$('s_w').value='';$('s_q').value='';flag('Gespeichert');setTimeout(()=>flag(''),1500);sigs();$('s_t').focus()});
+$('s_i').addEventListener('change',()=>{const f=$('s_i').files[0];$('s_iN').textContent=f?f.name:''});
+$('sf').addEventListener('submit',async e=>{e.preventDefault();const t=$('s_t').value.trim();if(!t)return;const s={id:'sig_'+Date.now().toString(36),t,w:$('s_w').value.trim(),c:$('s_c').value,r:+$('s_r').value,f:$('s_f').value,q:$('s_q').value.trim(),ts:Date.now()};
+const f=$('s_i').files[0];if(f&&assets){$('s_go').disabled=true;flag('Bild wird hochgeladen …');try{const r=await assets.upload(f);s.img=r.id}catch(err){flag('Bild nicht gespeichert: '+(err&&err.message?String(err.message):'Fehler'))}$('s_go').disabled=false}
+SIG.push(s);saveSig(s);$('s_t').value='';$('s_w').value='';$('s_q').value='';$('s_i').value='';$('s_iN').textContent='';flag('Gespeichert, +10 XP');setTimeout(()=>flag(''),1800);sigs();$('s_t').focus()});
 
-/* ---------- Claude clustering ---------- */
-let sample=null;
+/* ---------- Claude ---------- */
+async function explain(i,btn){const topic=$('ex_'+i).value.trim();const o=$('exo_'+i);if(!topic){$('ex_'+i).focus();return}const m=METHODS[i];btn.disabled=true;o.hidden=false;o.textContent='Claude denkt nach …';
+try{await sample(`Du bist eine Trendforscherin und Strategin und erklärst einer kreativen Person mit ADHS eine Methode. Wende die Methode „${m.n}“ (${m.w} Schritte: ${m.st.join('; ')}) konkret auf das Thema „${topic}“ an. Schreibe auf Deutsch, in kurzen Sätzen, maximal 140 Wörter, als nummerierte Schritte mit konkreten Beispielen, ohne Einleitung und ohne Markdown-Formatierung außer Zahlen. Schließe mit einer Zeile „Mini-Aufgabe:“ für 5 Minuten.`,{modelTier:'quick',onText:({text})=>{o.textContent=text}});
+if(tts&&!o.nextElementSibling?.matches?.('.say'))o.insertAdjacentHTML('afterend',`<div style="margin-top:6px">${sayBtn('x:'+i,'Vorlesen')}</div>`)}catch(err){o.textContent=err&&err.code==='rate_limited'?'Gerade zu viele Anfragen, bitte später nochmal.':'Das hat nicht geklappt, bitte erneut versuchen.'}btn.disabled=false}
+
 async function cluster(){if(!sample)return;if(SIG.length<3){$('cluN').textContent='Mindestens 3 Signale nötig, besser 8.';return}
 const btn=$('clu');btn.disabled=true;$('cluN').textContent='Claude ordnet deine Signale …';
 const data=SIG.map(s=>({id:s.id,beobachtung:s.t,warum:s.w,bereich:cat(s.c)[1],reife:RING[s.r],feld:s.f}));
@@ -387,33 +641,36 @@ ${JSON.stringify(data)}`;
 try{const r=await sample.json(prompt,{modelTier:'default'});renderClusters(r);S.lastCluster=JSON.stringify(r);saveState();$('cluN').textContent='Entwurf. Prüfe jede These gegen deine Signale.'}catch(err){$('cluN').textContent=err&&err.code==='rate_limited'?'Gerade zu viele Anfragen, bitte später nochmal.':err&&err.code==='not_granted'?'Claude ist hier nicht freigegeben.':'Das hat nicht geklappt, bitte erneut versuchen.'}
 btn.disabled=false}
 function renderClusters(r){const T=(r&&Array.isArray(r.trends))?r.trends:[];const byId=Object.fromEntries(SIG.map(s=>[s.id,s]));
-$('clusters').innerHTML=T.map(t=>`<div class="card"><span class="tag">${esc(t.reife)}</span><span class="tag">${esc(t.megatrend)}</span><h3 style="margin-top:6px">${esc(t.name)}</h3><p>${esc(t.these)}</p><p class="meta"><b>Treiber:</b> ${esc(t.treiber)}</p><ul style="padding-left:18px;font-size:14px;margin:0 0 8px">${(t.signale||[]).map(id=>byId[id]?`<li>${esc(byId[id].t)}</li>`:'').join('')}</ul><p style="font-size:15px"><b>Strategie:</b> ${esc(t.strategie)}</p><p style="font-size:15px"><b>Content:</b> ${esc(t.content)}</p><div class="try"><b>Noch suchen:</b> ${esc(t.fehlt)}</div></div>`).join('')+((r&&r.offen&&r.offen.length)?`<div class="card"><h3>Noch ohne Trend</h3><ul style="padding-left:18px;font-size:15px">${r.offen.map(id=>byId[id]?`<li>${esc(byId[id].t)}</li>`:'').join('')}</ul><p class="meta">Einzelne Signale sind normal. Beobachte, ob ähnliche dazukommen.</p></div>`:'');
-}
+$('clusters').innerHTML=T.map(t=>{const imgs=(t.signale||[]).map(id=>byId[id]).filter(s=>s&&s.img).slice(0,4);return`<div class="card">${imgs.length?`<div class="pic" style="display:grid;grid-template-columns:repeat(${imgs.length},1fr)">${imgs.map(s=>`<img src="${imgOf(s)}" alt="">`).join('')}</div>`:''}<span class="tag">${esc(t.reife)}</span><span class="tag">${esc(t.megatrend)}</span><h3 style="margin-top:6px">${esc(t.name)}</h3><p>${esc(t.these)}</p><p class="meta"><b>Treiber:</b> ${esc(t.treiber)}</p><ul style="padding-left:18px;font-size:14px;margin:0 0 8px">${(t.signale||[]).map(id=>byId[id]?`<li>${esc(byId[id].t)}</li>`:'').join('')}</ul><p style="font-size:15px"><b>Strategie:</b> ${esc(t.strategie)}</p><p style="font-size:15px"><b>Content:</b> ${esc(t.content)}</p><div class="try"><b>Noch suchen:</b> ${esc(t.fehlt)}</div></div>`}).join('')+((r&&r.offen&&r.offen.length)?`<div class="card"><h3>Noch ohne Trend</h3><ul style="padding-left:18px;font-size:15px">${r.offen.map(id=>byId[id]?`<li>${esc(byId[id].t)}</li>`:'').join('')}</ul><p class="meta">Einzelne Signale sind normal. Beobachte, ob ähnliche dazukommen.</p></div>`:'');
+const sb=document.querySelector('[data-say=clusters]');if(sb)sb.hidden=!(tts&&T.length)}
 $('clu').addEventListener('click',cluster);
 
 /* ---------- boot ---------- */
 $('s_c').innerHTML=CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
 $('flt').innerHTML='<option value="">Alle Bereiche</option>'+CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
-loadLocal();tabs();route();plan();books();media();people();methods();paths();facts();sigs();
-try{if(S.lastCluster)renderClusters(JSON.parse(S.lastCluster))}catch(e){}
+document.querySelectorAll('.say:not(:has(svg))').forEach(b=>{b.innerHTML=SPK+'<span>Anhören</span>';b.hidden=true});
+const renderAll=()=>{plan();books();people();methods();sigs();showCard();mission();stats();try{if(S.lastCluster)renderClusters(JSON.parse(S.lastCluster))}catch(e){}};
+loadLocal();tabs();route();media();paths();facts();nextCard();renderAll();tDraw();
 addEventListener('hashchange',route);
 const ro=new ResizeObserver(()=>radar());ro.observe($('radar'));
 $('clu').disabled=true;$('cluN').textContent='Claude wird verbunden …';
-$('foot').textContent='Deine Einträge werden in diesem Browser gespeichert. Hinweis: Inhalte sind meine Einschätzung (Stand Dezember 2026); vor dem Zitieren prüfen.';
+$('foot').textContent='Deine Einträge werden in diesem Browser gespeichert. Inhalte sind meine Einschätzung (Stand Dezember 2026); vor dem Zitieren prüfen. Porträts: Wikimedia Commons, Urheber im Bild. Cover: Open Library.';
 
 (async()=>{try{sample=await window.claude?.use?.('sample')}catch(e){}
- if(sample){$('clu').disabled=false;$('cluN').textContent=''}else{$('cluN').textContent='Claude ist in dieser Ansicht nicht verfügbar.'}})();
+ if(sample){$('clu').disabled=false;$('cluN').textContent='';methods()}else{$('cluN').textContent='Claude ist in dieser Ansicht nicht verfügbar.'}})();
+(async()=>{try{tts=await window.claude?.use?.('tts')}catch(e){}if(tts){document.querySelectorAll('.say').forEach(b=>{if(b.dataset.say!=='clusters')b.hidden=false});books();people();methods();try{tts.onState(({state})=>{if(state==='idle'&&speaking){speaking.setAttribute('aria-pressed','false');speaking=null}})}catch(e){}}})();
+(async()=>{try{assets=await window.claude?.use?.('assets')}catch(e){}if(assets){$('imgRow').hidden=false;books()}})();
 
 (async()=>{try{const d=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;uid=id;mode='db';
  const t=setTimeout(()=>{if(!loaded)flag('Cloud-Speicher antwortet nicht, lokal gespeichert.')},10000);
  db.collection(`data/users/${uid}`).onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;clearTimeout(t);
   const remote=[];let st=null;snap.docs.forEach(x=>{const v=x.data();if(x.id==='state')st=v;else if(v&&v.t)remote.push({...v})});
   if(!loaded){loaded=true;const ids=new Set(remote.map(s=>s.id));const localOnly=SIG.filter(s=>!ids.has(s.id));localOnly.forEach(saveSig);SIG=remote.concat(localOnly);
-   if(st&&st.S){try{const rs=JSON.parse(st.S);if(dirty)S=Object.assign(rs,S,{reading:{...rs.reading,...S.reading},notes:{...rs.notes,...S.notes},checks:{...rs.checks,...S.checks}});else S=Object.assign({reading:{},notes:{},checks:{}},rs)}catch(e){}}
-   saveState();
-   $('foot').textContent='Deine Einträge werden in deinem Claude-Konto gespeichert und sind nur für dich sichtbar. Inhalte sind meine Einschätzung (Stand Dezember 2026); vor dem Zitieren prüfen.';
-  }else{SIG=remote;if(st&&st.S&&!document.activeElement?.dataset?.n){try{S=Object.assign({reading:{},notes:{},checks:{}},JSON.parse(st.S))}catch(e){}}}
-  saveLocal();plan();if(!document.activeElement?.dataset?.n)books();sigs();try{if(S.lastCluster)renderClusters(JSON.parse(S.lastCluster))}catch(e){}
+   if(st&&st.S){try{const rs=Object.assign(base(),JSON.parse(st.S));if(dirty)S=Object.assign(rs,S,{reading:{...rs.reading,...S.reading},notes:{...rs.notes,...S.notes},checks:{...rs.checks,...S.checks},covers:{...rs.covers,...S.covers},cards:{...rs.cards,...S.cards},days:{...rs.days,...S.days},missions:Math.max(rs.missions||0,S.missions||0)});else S=rs}catch(e){}}
+   if(dirty)saveState();
+   $('foot').textContent='Deine Einträge werden in deinem Claude-Konto gespeichert und sind nur für dich sichtbar. Inhalte sind meine Einschätzung (Stand Dezember 2026); vor dem Zitieren prüfen. Porträts: Wikimedia Commons, Urheber im Bild. Cover: Open Library.';
+  }else{SIG=remote;if(st&&st.S&&!document.activeElement?.dataset?.n){try{S=Object.assign(base(),JSON.parse(st.S))}catch(e){}}}
+  saveLocal();const typing=document.activeElement?.dataset?.n;plan();if(!typing)books();sigs();showCard();mission();stats();try{if(S.lastCluster)renderClusters(JSON.parse(S.lastCluster))}catch(e){}
  },()=>{clearTimeout(t);mode='local';flag('Cloud-Speicher nicht erreichbar, lokal gespeichert.')});
 }catch(e){mode='local'}})();
 }
