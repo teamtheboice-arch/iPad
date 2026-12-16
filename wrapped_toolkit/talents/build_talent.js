@@ -59,7 +59,7 @@ cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])CI(s,__dirname+'/'+m[4],x,
  const IMS=F.imgs||[[F.img,F.imgTop,F.imgLabel,4.3]];let ix=0.6;IMS.forEach(m=>{CI(s,__dirname+'/'+m[0],ix,2.05,m[3],4.8,m[1]);if(m[2]){s.addShape(p.shapes.RECTANGLE,{x:ix,y:2.05,w:m[3],h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,m[2],{x:ix+0.12,y:2.14,w:m[3]-0.2,h:0.2,color:C.ow,fontSize:8.5});}ix+=m[3]+0.1;});
  F.tiles.forEach((t,i)=>{const x=ix+0.1,y=2.05+i*1.65,w=12.73-x,h=1.5;s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dk?'1E1E1E':C.lc},line:{type:'none'}});
   let tx=w-0.4;if(t[3]){CI(s,__dirname+'/'+t[3],x+w-1.15,y+0.12,1.0,h-0.24);tx=w-1.5;}
-  L(s,t[1],{x:x+0.2,y:y+0.15,w:tx,h:0.25,color:dk?C.rose:C.red,fontSize:8.5});const bw=F.imgs?2.0:2.6;T(s,t[0],{x:x+0.2,y:y+0.45,w:bw,h:0.8,fontSize:F.imgs?28:34,bold:true,color:dk?C.ow:C.bk,valign:'middle'});
+  L(s,t[1],{x:x+0.2,y:y+0.15,w:tx,h:0.25,color:dk?C.rose:C.red,fontSize:8.5});const bw=F.imgs?2.0:2.6;T(s,t[0],{x:x+0.2,y:y+0.45,w:bw,h:0.8,fontSize:t[0].length>8?22:(F.imgs?28:34),bold:true,color:dk?C.ow:C.bk,valign:'middle'});
   T(s,t[2],{x:x+bw+0.3,y:y+0.4,w:tx-bw-0.1,h:0.95,fontSize:F.imgs?11.5:13,color:dk?'B0B0AA':C.gr,valign:'middle'});});});
 // 05 IG
 s=slide(false,'Instagram',`Vorlesen: „Auf Instagram lag deine Engagement Rate im Schnitt bei ${fmt(erIGm)} Prozent.“\n${SRC_M} ER IG je Monat: ${cfg.erIG.map(v=>v==null?'–':fmt(v)).join(' / ')}. Ø ${fmt(erIGm)} %, Median ${fmt(med(cfg.erIG))} % (${nMon} Monate). Follower: ${SRC_I}`);
@@ -90,7 +90,7 @@ cfg.series.forEach((c,i)=>{const x=0.6+i*3.07;s.addShape(p.shapes.RECTANGLE,{x,y
  T(s,c[2],{x:x+0.25,y:5.2,w:2.4,h:1.4,fontSize:13,color:i==3?'B0B0AA':C.gr,valign:'bottom'});});
 // 10 brands
 s=slide(false,'Marken',`Vorlesen: „${cfg.brands} Marken haben dich in den letzten zwölf Monaten markiert.“\nQuelle: infludata Brand-Value „Letzte 365 Tage“ (nicht Kalenderjahr!), Screenshot 14.12.2026, Instagram. EMV ${cfg.emv} laut infludata, keine Kampagnen-PDF. Top-Partner nach Content-Pieces.`);
-head(s,cfg.brandHead,`${cfg.brandPieces} Inhalte mit Marken. Rund ${cfg.emv} Earned Media Value laut infludata.`);
+head(s,cfg.brandHead,cfg.brandSub||`${cfg.brandPieces} Inhalte mit Marken. Rund ${cfg.emv} Earned Media Value laut infludata.`);
 tile(s,0.6,2.1,4.0,4.75,String(cfg.brands),'MARKEN IN 12 MONATEN',`${cfg.brandPieces} Inhalte auf Instagram`,true);
 cfg.brandList.forEach((b,i)=>{const x=4.8+(i%2)*4.0,y=2.1+Math.floor(i/2)*2.45;s.addShape(p.shapes.RECTANGLE,{x,y,w:3.85,h:2.3,fill:{color:C.lc},line:{type:'none'}});
  T(s,b[0],{x:x+0.25,y:y+0.3,w:3.4,h:0.6,fontSize:22,bold:true,color:C.bk});L(s,b[1].toUpperCase(),{x:x+0.25,y:y+1.35,w:3.4,h:0.3,color:C.red,fontSize:9});L(s,b[2].toUpperCase(),{x:x+0.25,y:y+1.7,w:3.4,h:0.3,color:C.gr,fontSize:9});});

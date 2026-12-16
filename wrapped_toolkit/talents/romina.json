@@ -83,12 +83,12 @@
   [
    "JULI",
    "Romi x Emma",
-   "Dein eigenes Produkt mit Emma bei More Nutrition."
+   "Dein eigenes Produkt mit Emma bei More. Schnell ausverkauft."
   ],
   [
    "OKTOBER",
-   "Stärker als zuvor",
-   "Nach Kreuzbandriss und Schwangerschaft zeigst du, was dein Körper kann."
+   "Runway & Doonails",
+   "Comeback bei ABOUT YOU. Deine Doonails-Edition geht live."
   ],
   [
    "NOVEMBER",
@@ -254,7 +254,7 @@
  "script": {
   "Cover": "Romina, das ist dein Content Wrapped 2026. Wir schauen zusammen auf dein Jahr, auf das, was du aufgebaut hast, und vor allem wollen wir dir heute applaudieren.",
   "Community": "Über zwei Millionen Menschen folgen dir. Und dieses Jahr sind besonders viele dazugekommen, vor allem auf TikTok. Das passiert nicht zufällig: Die Leute bleiben, weil sie sich bei dir verstanden fühlen.",
-  "Dein Jahr": "Dein Jahr hat einen klaren roten Faden: Du bist ehrlicher geworden. Mit dem zweiten Account hast du mehr von dir gezeigt, dann hast du offen über deinen Körper gesprochen, ein eigenes Produkt mit Emma rausgebracht und am Ende sogar deine Community mit nach New York genommen.",
+  "Dein Jahr": "Dein Jahr hat einen klaren roten Faden: Du bist ehrlicher geworden und gleichzeitig mutiger. Mit dem zweiten Account hast du mehr von dir gezeigt, offen über deinen Körper gesprochen, zwei eigene Produkte mitentwickelt und bist im Oktober zurück auf den Laufsteg gegangen. Am Ende hast du sogar deine Community mit nach New York genommen.",
   "Momente": "Schau dir deine drei Momente an. Der stärkste ist kein Werbe-Video, sondern ein Satz: Wir schauen oft auf das, was fehlt, statt zu sehen, wie weit wir gekommen sind. Damit hast du acht Millionen Menschen erreicht. Dann Romi x Emma, dein eigenes Produkt. Und New York, wo zwei aus deiner Community mitdurften. Das zeigt, wie nah du deinen Leuten bist.",
   "Instagram": "Auf Instagram sieht man ein klares Muster: Wenn du ehrlich über deinen Körper sprichst, hören dir Millionen zu. Deine ehrlichen Emotionen im Juli und dein „stärker als jemals zuvor“ nach dem Kreuzbandriss gehören zu deinen stärksten Reels. Du machst anderen Frauen Mut.",
   "TikTok": "Auf TikTok hast du dieses Jahr einen riesigen Sprung gemacht, um über die Hälfte gewachsen. Und dein Bikini Hack wurde so oft gespeichert wie kein anderes Video. Das heißt: Die Leute vertrauen deinen Tipps und wollen sie wiederfinden.",
@@ -263,9 +263,53 @@
   "Serien 2027": "Für 2027 bauen wir auf dem auf, was deine Community schon liebt: ehrliche Tests als feste Serie, deine Model Diaries, Antworten auf eure Fragen und Bewegung mit Romina. Der rote Faden bleibt: echt, nah und ehrlich.",
   "Marken": "Fast 100 Marken haben dieses Jahr mit dir gearbeitet, allen voran Doonails, sogar mit deiner eigenen Limited Edition bei dm. Das zeigt: Marken wollen deine Ehrlichkeit, weil deine Community dir glaubt.",
   "Persona": "Wenn wir dein Jahr zusammenfassen: Du bist The Honest Friend. Du sprichst ehrlich über deinen Körper, dein Leben als Mama und alles dazwischen. Und deine Community fühlt sich dadurch verstanden.",
-  "Danke": "Danke für 2026, Romina. Wir freuen uns riesig auf 2027 mit dir. Rechts siehst du deine Share-Card. Da stehen keine Zahlen drauf, nur deine Highlights. Die kannst du teilen, wenn du magst."
+  "Danke": "Danke für 2026, Romina. Wir freuen uns riesig auf 2027 mit dir. Rechts siehst du deine Share-Card. Da stehen keine Zahlen drauf, nur deine Highlights. Die kannst du teilen, wenn du magst.",
+  "Model und Produkte": "Und das verdient eine eigene Folie. Im Oktober bist du bei ABOUT YOU zurück auf den Laufsteg gegangen, nach Schwangerschaft und Kreuzbandriss. Das ist ein starkes Zeichen. Und du warst nicht nur das Gesicht von Kampagnen, sondern hast Produkte mitentwickelt: deine Doonails-Edition bei dm und mit Emma eure Shakes bei More, die schnell ausverkauft waren. Das zeigt: Deine Community kauft dir ab, wofür du stehst."
  },
  "ideasBig": "Fast 300",
  "ideasSub": "Ideen haben wir dieses Jahr zusammen besprochen. Danke für dein Vertrauen. Das ist nicht selbstverständlich.",
- "ideasMono": "IDEEN, FORMATE UND INSPIRATIONEN  /  JANUAR BIS NOVEMBER 2026"
+ "ideasMono": "IDEEN, FORMATE UND INSPIRATIONEN  /  JANUAR BIS NOVEMBER 2026",
+ "features": [
+  {
+   "key": "Model und Produkte",
+   "dark": true,
+   "head": "Wieder Model. Und Mitentwicklerin",
+   "sub": "Dein Runway-Comeback bei ABOUT YOU und Produkte, die du selbst mitentwickelt hast.",
+   "imgs": [
+    [
+     "img/rom_aboutyou.jpg",
+     0.0,
+     "RUNWAY / ABOUT YOU",
+     2.7
+    ],
+    [
+     "img/rom_doonails_event.jpg",
+     0.0,
+     "DOONAILS / LAUNCH",
+     2.7
+    ]
+   ],
+   "tiles": [
+    [
+     "Runway",
+     "DEIN COMEBACK BEI ABOUT YOU",
+     "Oktober. Zurück auf dem Laufsteg, sichtbar als Model.",
+     null
+    ],
+    [
+     "5 Designs",
+     "DOONAILS X ROMINA „WILD AT HEART“",
+     "Deine Limited Edition bei dm. Mit Shooting, Event und Launch.",
+     null
+    ],
+    [
+     "Ausverkauft",
+     "ROMI X EMMA BEI MORE",
+     "Eure Shakes waren in kurzer Zeit weg.",
+     "img/rom_DbDpFhKJ4YH.jpg"
+    ]
+   ],
+   "notes": "Quelle: BIANCO „Besondere Momente 2026“ (intern, Stand 15.12.2026): ABOUT YOU-Runway-Comeback (Drive-Runway-Archiv, Oktober-Videos). HZL SS26/AW26 mit ABOUT YOU live laut Jahresrecap, Kooperation soll laut späterem Recap beendet werden: deshalb nicht auf der Folie. Doonails: Südtirol Juni, Shooting Köln Juli, Go-live Co-Creation 10.10. (August-Handover, Jahresrecap), Jahrespartnerschaft lief weiter; dm-Seite „Wild at Heart“, 5 Designs. MORE: Shakes laut BIANCO-Recap in kurzer Zeit ausverkauft; Restock nicht bestätigt, nicht erwähnen. Hunkemöller-Event abgesagt, Dajana-Taschen-Co-Creation nur besprochen: nicht erwähnen. Bilder: BIANCO-Kampagnenmaterial / Runway-Archiv."
+  }
+ ]
 }

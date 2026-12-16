@@ -32,3 +32,9 @@ Gilt für Emma, Nila, Romina. Ergänzt das Briefing "WRAPPED_2026_Uebergabe_Clau
 ## Folie „Zusammen“ / Ideen von BIANCO (Regel, 15.12.2026)
 - Zeig eine gerundete, ungefähre Zahl („Fast 300“, „Über 500“), nie die exakte Summe. Die exakte Zahl steht in den Notizen.
 - Der Text bedankt sich für das Vertrauen, denn das ist nicht selbstverständlich. Kein Stolz auf die eigene Menge.
+
+## Ziele-Abgleich und ehrliches Feedback (Regel, 16.12.2026)
+- Vor dem Build die Ziele und Commitments vom Jahresanfang holen: Miro „BIANCO_Strategy Meeting_<Name>“ (Goals 2026, Image 2026, Do's/Don'ts), monday-Notes, Strategy-PDFs in Drive.
+- In den Sprechernotizen (SAGEN) auf den passenden Folien daran erinnern und zeigen, wie Content-Entscheidungen auf die Ziele eingezahlt haben.
+- Eine Ziele-Folie („Deine Ziele vom Januar“) mit den erreichten Zielen als Kacheln.
+- Ehrlich, nichts übertreiben. Was sein Potenzial noch nicht erreicht hat, wird im Sprechtext kurz und ohne Druck benannt und als Plan für 2027 formuliert (z. B. als Serie). Nie als Headline.

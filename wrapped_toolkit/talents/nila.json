@@ -2,8 +2,8 @@
  "name": "NILA",
  "file": "Nila",
  "persona": "The Style Diarist",
- "personaSub": "Du nimmst deine Community mit in deine Fashion-Welt. Mit deinem Bob, deinen Outfits und deinem Alltag.",
- "personaProof": "DER BOB   /   PRADA BEAUTY   /   FASHION FIRST",
+ "personaSub": "Du nimmst deine Community mit in deine Fashion-Welt. Von deinem Bob über die Fashion Week bis auf den Laufsteg.",
+ "personaProof": "DER BOB   /   FASHION WEEK   /   RUNWAY-DEBÜT",
  "ig": 985224,
  "tt": 2248266,
  "igLabel": "985 TSD.",
@@ -76,9 +76,9 @@
    "Dein Kurzhaar-Reel wird mit 10,3 Mio. Reichweite dein Post des Jahres."
   ],
   [
-   "JUNI",
-   "H&M",
-   "Das Konzept für dich wurde von H&M angenommen. Gifting-Brands für New York gesichert."
+   "JUNI–JULI",
+   "New York",
+   "Fünf Wochen New York und die Vogue Summer School."
   ],
   [
    "AUGUST",
@@ -86,14 +86,14 @@
    "Deine Kooperation erreicht 3 Mio. Menschen."
   ],
   [
-   "AUG–SEP",
-   "Du sprichst",
-   "Freier, natürlicher, mit Girls-Themen. Dein YouTube-Kanal läuft."
+   "SEP–OKT",
+   "Fashion Week",
+   "Mailand und Paris. Dazu Formel 1 in Katar mit TikTok MENA."
   ],
   [
-   "NOVEMBER",
-   "Auf Deutsch",
-   "Deutsche TikToks werden gefeiert. Deine TikTok-ER erreicht ihr Jahreshoch."
+   "DEZEMBER",
+   "Runway-Debüt",
+   "Drei Looks für Sportalm in Kitzbühel."
   ]
  ],
  "moments": [
@@ -204,8 +204,8 @@
    "Von Berlin bis Los Angeles"
   ],
   [
-   "DEIN STIL",
-   "Fashion first"
+   "DEIN DEBÜT",
+   "Auf dem Laufsteg"
   ]
  ],
  "resilience": null,
@@ -253,7 +253,7 @@
  "script": {
   "Cover": "Nila, das ist dein Content Wrapped 2026. Wir schauen zusammen auf dein Jahr, auf das, was du aufgebaut hast, und auf das, was deine Community an dir liebt.",
   "Community": "Über drei Millionen Menschen folgen dir. Und das Spannende ist: Deine Community ist international. Die Leute, die dich liken, sitzen in Los Angeles, Mexico City, Berlin und New York. Du bist eine Creatorin, die über Grenzen hinweg funktioniert.",
-  "Dein Jahr": "Wenn man auf dein Jahr schaut, sieht man, wie klar du dich als Fashion-Creatorin aufgestellt hast. Und dann kam der Bob. Ab April hat deine neue Frisur dein ganzes Jahr geprägt. Im Sommer kamen große Marken wie H&M und Prada Beauty dazu, und im Herbst hast du angefangen, mehr zu sprechen und auch auf Deutsch.",
+  "Dein Jahr": "Wenn man auf dein Jahr schaut, sieht man eine klare Richtung: Du bist von der Creatorin, die Mode zeigt, zu jemandem geworden, der in der Modewelt mitspielt. Erst der Bob, dann New York und die Vogue Summer School, Fashion Week in Mailand und Paris, und im Dezember dein erstes Mal auf dem Laufsteg.",
   "Momente": "Deine drei Momente erzählen eine Geschichte. Du hast dich getraut, etwas zu verändern, und deine Community ist mitgegangen. Der Kurzhaar-Reel ist dein stärkster Post des ganzen Jahres, mit über zehn Millionen Reichweite. Danach kamen die Locken, und Prada Beauty hat gezeigt: Marken sehen das auch.",
   "Instagram": "Auf Instagram sieht man, wofür die Leute dich nutzen: als Inspiration. Deine Outfits werden weitergeschickt, an die beste Freundin, mit dem Gedanken: Das brauchst du auch. Und wenn du einfach du bist und lachst, wird das gespeichert.",
   "TikTok": "TikTok ist deine größte Bühne. Dein stärkstes Video hatte über eine halbe Million Likes. Und im November lag deine Engagement Rate auf dem Jahreshoch. Das zeigt: Je persönlicher du wirst, desto enger wird die Bindung.",
@@ -261,10 +261,54 @@
   "Zusammen": "Dieses Jahr haben wir über 500 Ideen zusammen besprochen. Und dafür wollen wir uns bei dir bedanken: für dein Vertrauen. Dass du uns deine Ideen, deinen Alltag und deine Plattformen anvertraust, ist nicht selbstverständlich. Und du machst aus jeder Idee etwas, das nach dir klingt.",
   "Serien 2027": "Für 2027 bauen wir auf dem auf, was schon funktioniert. Deutsch auf TikTok, ein fester Beauty-Tag, Get Ready With Me im Gespräch mit deiner Community und mehr Long Form auf YouTube. Die Idee: Mehr von dir als Person, nicht nur von deinen Looks.",
   "Marken": "100 Marken haben dieses Jahr mit dir gearbeitet. Dazu gehören große Fashion-Häuser wie MCM und Sandro Paris. Das zeigt: Fashion-Marken sehen dich als eine von ihnen, nicht nur als Werbefläche.",
-  "Persona": "Wenn wir dein Jahr zusammenfassen: Du bist The Style Diarist. Du nimmst deine Community mit in deine Fashion-Welt, mit deinem Bob, deinen Outfits und deinem Alltag.",
-  "Danke": "Danke für 2026, Nila. Wir freuen uns riesig auf 2027 mit dir. Rechts siehst du deine Share-Card. Da stehen keine Zahlen drauf, nur deine Highlights. Die kannst du teilen, wenn du magst."
+  "Persona": "Wenn wir dein Jahr zusammenfassen: Du bist The Style Diarist. Du nimmst deine Community mit in deine Fashion-Welt, von deinem Bob über die Fashion Week bis auf den Laufsteg. Man sieht dir beim Wachsen zu, und genau das macht es so nahbar.",
+  "Danke": "Danke für 2026, Nila. Wir freuen uns riesig auf 2027 mit dir. Rechts siehst du deine Share-Card. Da stehen keine Zahlen drauf, nur deine Highlights. Die kannst du teilen, wenn du magst.",
+  "Laufsteg": "Und diese Entwicklung verdient eine eigene Folie. Fünf Wochen New York und die Vogue Summer School haben deinem Content einen persönlichen roten Faden gegeben, mehr als nur Outfits. Bei der Fashion Week warst du mittendrin, und in Katar hast du die Formel 1 mit TikTok erlebt. Und dann der Rollenwechsel: Bei Sportalm warst du nicht als Gast da, sondern als gebuchtes Model auf dem Laufsteg. Das ist ein echter Meilenstein."
  },
  "ideasBig": "Über 500",
  "ideasSub": "Ideen haben wir dieses Jahr zusammen besprochen. Danke für dein Vertrauen. Das ist nicht selbstverständlich.",
- "ideasMono": "IDEEN, FORMATE UND INSPIRATIONEN  /  JANUAR BIS NOVEMBER 2026"
+ "ideasMono": "IDEEN, FORMATE UND INSPIRATIONEN  /  JANUAR BIS NOVEMBER 2026",
+ "features": [
+  {
+   "key": "Laufsteg",
+   "dark": true,
+   "head": "Von der Modeschule auf den Laufsteg",
+   "sub": "New York, Fashion Week, Formel 1 und dein erstes Mal als Model auf dem Runway.",
+   "imgs": [
+    [
+     "img/nila_sportalm.jpg",
+     0.0,
+     "RUNWAY / SPORTALM",
+     2.7
+    ],
+    [
+     "img/nila_f1katar.jpg",
+     0.0,
+     "FORMEL 1 / KATAR",
+     2.7
+    ]
+   ],
+   "tiles": [
+    [
+     "5 Wochen",
+     "NEW YORK & VOGUE SUMMER SCHOOL",
+     "Juni und Juli. Dein College-Alltag wird zum roten Faden.",
+     null
+    ],
+    [
+     "SS27",
+     "FASHION WEEK MAILAND & PARIS",
+     "Shows, Looks und dein eigener Fit Check.",
+     "img/nila_fashionweek.jpg"
+    ],
+    [
+     "3 Looks",
+     "DEIN RUNWAY-DEBÜT BEI SPORTALM",
+     "Dezember, Kitzbühel. Gebucht als Model, mit Feature bei Grazia.",
+     null
+    ]
+   ],
+   "notes": "Quelle: BIANCO „Besondere Momente 2026“ (intern, Stand 15.12.2026): NYC ca. 5 Wochen + Vogue Summer School (Weekly 13.07., NYC-Redaktionsplan; YouTube-Roadmap „35 Days of Becoming Her“ mit 5 Folgen geplant, Veröffentlichung aller Folgen nicht belegt). Fashion Week Mailand & Paris SS27 (Weekly 06.10., Fashion-Week-Archiv). Formel 1: Madrid (Sol-de-Janeiro-Kampagne aus Outbound-Pitch, Live-Assets nicht belegt) und Katar (3 Tage mit TikTok MENA, PR-Dokument). Sportalm-Showcase AW 27/28 im Stanglwirt Kitzbühel: 3 Looks als gebuchtes Model, Leihlooks, Feature auf Grazias Instagram (Projektnotiz, Weekly 08.12.). Bilder: BIANCO-Projektarchiv."
+  }
+ ]
 }

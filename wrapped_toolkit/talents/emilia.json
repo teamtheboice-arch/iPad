@@ -1,0 +1,358 @@
+{
+ "name": "EMILIA",
+ "file": "Emilia",
+ "ig": 1342826,
+ "tt": 2308217,
+ "igLabel": "1,34 MIO.",
+ "ttLabel": "2,31 MIO.",
+ "commBig": "3,65 Mio.",
+ "commSub": "Menschen folgen dir. Und es werden immer mehr Frauen, so wie du es dir vorgenommen hast.",
+ "erIG": [
+  4.0,
+  3.7,
+  3.2,
+  3.7,
+  3.2,
+  4.1,
+  2.5,
+  2.5,
+  2.6,
+  1.5,
+  2.0
+ ],
+ "erTT": [
+  5.3,
+  5.8,
+  6.1,
+  6.2,
+  6.6,
+  7.6,
+  6.9,
+  7.1,
+  7.0,
+  6.8,
+  7.7
+ ],
+ "cover": [
+  "img/emi_sh_group.jpg",
+  "img/emi_adidas.jpg",
+  "img/emi_pilates.jpg"
+ ],
+ "timeline": [
+  [
+   "JANUAR",
+   "Deine Ziele",
+   "Community, die richtigen Marken, ALL IN. Im Strategy Meeting festgehalten."
+  ],
+  [
+   "FEBRUAR",
+   "Signature-Serien",
+   "Feste Formate für eine starke Frauen-Community. Whoop-Pitch steht."
+  ],
+  [
+   "MÄRZ",
+   "2,3 Mio.",
+   "„you got this!“ wird dein stärkster Mindset-Moment."
+  ],
+  [
+   "JUNI–AUGUST",
+   "Summer House",
+   "Dein eigenes Projekt auf Zypern. 15 Creator:innen, du mittendrin."
+  ],
+  [
+   "OKTOBER",
+   "adidas-Familie",
+   "Seit 30. Oktober offiziell Teil von adidas. Run Rave Sundays mit ALL IN."
+  ],
+  [
+   "DEZEMBER",
+   "Pilates Girl",
+   "Dein größtes Video des Jahres, gedreht in St. Moritz."
+  ]
+ ],
+ "moments": [
+  [
+   "MÄRZ / INSTAGRAM",
+   "2,3 Mio.",
+   "Reichweite für „you got this!“. Dazu 154K Likes.",
+   "BILD",
+   "img/emi_yougotthis.jpg"
+  ],
+  [
+   "SEPTEMBER / INSTAGRAM",
+   "18.508",
+   "Saves für „We all complain…“. Dein meistgespeicherter Post.",
+   "BILD",
+   "img/emi_complain.jpg"
+  ],
+  [
+   "DEZEMBER / TIKTOK",
+   "6,24 Mio.",
+   "Views für „Pilates Girl“ in St. Moritz. Dazu 234K Shares.",
+   "BILD",
+   "img/emi_pilates.jpg"
+  ]
+ ],
+ "momentsSub": "Zwei Mindset-Reels und ein Pilates-Video.",
+ "igHead": "Mindset trägt dein Instagram",
+ "igFacts": [
+  [
+   "3,46 Mio.",
+   "REICHWEITE FÜR RUN RAVE SUNDAYS",
+   "Oktober. Dein Event mit ALL IN, dein stärkster Reel.",
+   "img/emi_runrave.jpg"
+  ],
+  [
+   "0,89 %",
+   "SAVE-RATE AUF „WE ALL COMPLAIN…“",
+   "18.508 Saves. Deine Worte werden aufgehoben.",
+   "img/emi_complain.jpg"
+  ]
+ ],
+ "ttHead": "Auf TikTok steigt dein Engagement fast jeden Monat",
+ "ttFacts": [
+  [
+   "6,24 Mio.",
+   "VIEWS FÜR PILATES GIRL",
+   "Dezember. Humor plus Training, dein größtes Video.",
+   "img/emi_pilates.jpg"
+  ],
+  [
+   "5,21 %",
+   "SAVE-RATE AUF „ROUTINE RESET“",
+   "November. Dein Höchstwert. Routinen werden gespeichert.",
+   "img/emi_routine.jpg"
+  ]
+ ],
+ "works": [
+  [
+   "Mindset",
+   "DEINE WORTE",
+   "Ehrliche Sätze für schlechte Tage. Sie werden gespeichert und geteilt."
+  ],
+  [
+   "Training",
+   "ROUTINEN ZUM NACHMACHEN",
+   "Pilates, Bauch, HYROX. Deine Community trainiert mit."
+  ],
+  [
+   "Gemeinsam",
+   "EVENTS & TRIPS",
+   "Summer House und Run Rave Sundays. Die Leute wollen dabei sein."
+  ]
+ ],
+ "topicsLabel": "DIESE THEMEN LIEFEN BESONDERS  /  GEGEN DEINEN EIGENEN DURCHSCHNITT",
+ "topics": [
+  [
+   "1,4x",
+   "Mindset & Motivation",
+   "MEHR REICHWEITE / INSTAGRAM"
+  ],
+  [
+   "3,7x",
+   "Training & Routinen",
+   "MEHR SAVES / TIKTOK"
+  ],
+  [
+   "4,8x",
+   "Summer House & Travel",
+   "MEHR KOMMENTARE / TIKTOK"
+  ],
+  [
+   "81",
+   "TikToks über dich",
+   "VON ANDEREN CREATOR:INNEN"
+  ]
+ ],
+ "ideas": 584,
+ "ideasBig": "Fast 600",
+ "ideasSub": "Ideen haben wir dieses Jahr zusammen besprochen. Danke für dein Vertrauen. Das ist nicht selbstverständlich.",
+ "ideasMono": "IDEEN, HOOKS, SKRIPTE UND PITCHES  /  FEBRUAR BIS NOVEMBER 2026",
+ "series": [
+  [
+   "MONATLICH",
+   "Bad Days, Good Words",
+   "Baut auf „you got this!“ und „We all complain…“ auf."
+  ],
+  [
+   "SPEICHERN",
+   "Routine Reset",
+   "5,21 % Save-Rate. Dein Höchstwert als feste Serie."
+  ],
+  [
+   "ADIDAS",
+   "HYROX mit Community",
+   "Deine Community gibt dir Tipps. Daraus wird ein Format."
+  ],
+  [
+   "COMEBACK",
+   "Easy Food, no pressure",
+   "Dein Ziel vom Januar. 2027 bekommt es einen festen Platz."
+  ]
+ ],
+ "brands": 52,
+ "brandPieces": 169,
+ "emv": "160,7k €",
+ "brandHead": "52 Marken 2026. Ganz vorne: adidas",
+ "brandList": [
+  [
+   "adidas",
+   "seit 30.10.",
+   "Bali, HYROX, Black Box Pitch"
+  ],
+  [
+   "ALL IN Running",
+   "3,46 Mio.",
+   "Reichweite für Run Rave Sundays"
+  ],
+  [
+   "Whoop",
+   "Pitch",
+   "Von uns gepitcht, von dir umgesetzt"
+  ],
+  [
+   "Sunday Natural",
+   "20.493",
+   "Saves auf deine Kooperation"
+  ]
+ ],
+ "persona": "The Community Host",
+ "personaSub": "Du baust Orte, an die deine Community kommen will. Auf Zypern, beim Laufen und auf TikTok.",
+ "personaProof": "SUMMER HOUSE   /   RUN RAVE SUNDAYS   /   HYROX MIT COMMUNITY",
+ "cardRows": [
+  [
+   "PERSONA",
+   "The Community Host"
+  ],
+  [
+   "DEIN #1 ORT, AN DEM ÜBER DICH GEREDET WIRD",
+   "TikTok"
+  ],
+  [
+   "DEIN #1 THEMA BEI ANDEREN",
+   "Hyrox"
+  ],
+  [
+   "DEIN LAUTESTER MOMENT",
+   "Summer House auf Zypern"
+  ],
+  [
+   "DEINE COMMUNITY-HAUPTSTADT",
+   "Berlin"
+  ]
+ ],
+ "cardImg": "img/emi_sh_group.jpg",
+ "cardPos": "center 40%",
+ "features": [
+  {
+   "key": "Ziele 2026",
+   "dark": true,
+   "head": "Deine Ziele vom Januar. Du hast geliefert",
+   "sub": "Im Strategy Meeting hast du drei Ziele festgehalten. So hat dein Jahr darauf eingezahlt.",
+   "img": "img/emi_allin_group.jpg",
+   "imgTop": 0.1,
+   "imgLabel": "ZIEL 1 / STÄRKERE COMMUNITY",
+   "tiles": [
+    [
+     "5,3 → 7,7 %",
+     "STÄRKERE COMMUNITY",
+     "TikTok-Engagement von Januar bis November. Dazu 81 TikToks anderer über dich.",
+     null
+    ],
+    [
+     "adidas",
+     "DIE RICHTIGEN MARKEN",
+     "Langfristig statt beliebig. Seit Oktober Teil der adidas-Familie.",
+     "img/emi_adidas_hyrox.jpg"
+    ],
+    [
+     "ALL IN",
+     "MEHR OWNEN",
+     "Summer House und Run Rave Sundays. ALL IN wird sichtbar.",
+     "img/emi_runrave.jpg"
+    ]
+   ],
+   "notes": "Quelle: Miro „BIANCO_Strategy Meeting_Emilia“, Exercise 4 Goals 2026 (Januar): Ziele „Stärkere Community/Engagement“, „Kundenbindung mit den richtigen Brands“ (Longterm-Partner, für Brands wie Women's Health interessanter werden), „Positionierung in der Nische Sport/Cooking/Lifestyle verstärken“, „All In priorisieren, mehr ownen“. Do's Content: Community in Events einbinden, Kommentare beantworten, ungefiltert in die Kamera sprechen, mehr Persönlichkeit, Formate konsequent durchziehen, TikTok mehr Liebe. Don'ts: Posting-Pausen, Low-Quality/zu ähnlicher Content, Trends als Lückenfüller, unauthentische Kooperationen, Random Beauty Collabs. Brand: max. 1–2 Brands pro Nische, Fokus IG auf KitchenAid/Sunday Natural. Image 2026 (Update 08/2026): sportlich, Social Media Bestie mit Wohlfühlcontent, Healthy Lifestyle Inspo, nahbar und motivierend. TikTok-ER aus monday (Jan 5,3 / Nov 7,7). 81 TikToks anderer: infludata Social Listening (nur TikTok)."
+  },
+  {
+   "key": "Summer House",
+   "dark": false,
+   "head": "Round of Applause: dein Summer House",
+   "sub": "15 Creator:innen, 347 Inhalte, 7,8 Mio. Reichweite. Und du hast es gehostet.",
+   "imgs": [
+    [
+     "img/emi_sh_group.jpg",
+     0.1,
+     "ZYPERN / SOMMER 2026",
+     3.0
+    ],
+    [
+     "img/emi_sh_ruhe.jpg",
+     0.2,
+     "SUMMER HOUSE",
+     2.4
+    ]
+   ],
+   "tiles": [
+    [
+     "160,7k €",
+     "EARNED MEDIA VALUE",
+     "Laut finaler Kampagnen-Auswertung.",
+     null
+    ],
+    [
+     "76 %",
+     "DER REICHWEITE KAMEN VON DIR",
+     "Du warst das Zentrum des Projekts.",
+     null
+    ],
+    [
+     "1.035",
+     "KOMMENTARE AUF DEN REVEAL",
+     "Dein TikTok-Reveal im April.",
+     "img/emi_reveal.jpg"
+    ]
+   ],
+   "notes": "Quelle: Summer House Auswertung Final 2026 (inkl. Partner und Nachlauf), infludata, 20.06.–05.08., 15 Creator-Profile: 7,8 Mio. Reichweite, 160,7k € EMV (gewinnt gegen monday „fast 100.000 €“), Emilia 76 % der Reichweite, 91,8 % positive Kommentare, 10 bestätigte Brand-Partner (~1,27 Mio. Reichweite). Reveal-TikTok 05.04.: 1.035 Kommentare. Zypern-Giveaway 13.05. (598 Kommentare) als Warm-up, nicht in den KPIs. Gemeinsam erarbeitet: Hooks, Voiceover-Skripte, Content-Ideen, De-Brief."
+  }
+ ],
+ "script": {
+  "Cover": "Emilia, das ist dein Content Wrapped 2026. Wir schauen heute zusammen auf dein Jahr. Und wir schauen dabei auch zurück auf das, was du dir im Januar vorgenommen hast. Spoiler: Da ist einiges aufgegangen.",
+  "Community": "Über dreieinhalb Millionen Menschen folgen dir. Spannender als die Zahl ist, wer dir folgt. Du wolltest im Januar eine stärkere Frauen-Community aufbauen. Und genau das passiert gerade. Auf TikTok sind die meisten deiner Follower Frauen, und auf Instagram schauen dir vor allem Frauen zu. Dass dabei ein paar Follower gegangen sind, gehört dazu: Die Community wird kleiner im Rauschen und stärker im Kern.",
+  "Dein Jahr": "Wenn man auf dein Jahr schaut, sieht man einen roten Faden. Im Januar hast du gesagt: Community, die richtigen Marken, ALL IN. Im Februar kamen die Signature-Serien dazu. Und am Ende des Jahres stehst du mit eigenem Summer House, mit adidas und mit deinem größten Video da. Das ist kein Zufall. Das ist die Strategie, die du durchgezogen hast.",
+  "Momente": "Drei Momente stechen raus. Und schau, was sie verbindet: Zwei davon sind Mindset, also deine eigenen Worte, ungefiltert. Genau das hatten wir uns im Januar als Do vorgenommen: mehr in die Kamera sprechen, mehr Persönlichkeit. Und das dritte ist Pilates Girl, Training mit Humor. Deine Community will dich als Mensch sehen, nicht als perfektes Bild.",
+  "Instagram": "Auf Instagram trägt dich Mindset. Deine Sätze für schlechte Tage werden gespeichert, das heißt: Menschen wollen sie wiederfinden. Das ist der stärkste Vertrauensbeweis, den es gibt. Und dein stärkster Reel war dein eigenes Event mit ALL IN. Da zahlt gleich doppelt auf deine Ziele ein: Community und ALL IN ownen.",
+  "TikTok": "TikTok war eines deiner Ziele für 2026: mehr Liebe für TikTok. Und TikTok hat sie zurückgegeben. Dein Engagement ist fast jeden Monat gestiegen und im November auf dem Jahreshoch. Deine Routinen werden gespeichert, weil man sie wirklich nachmacht. Und Pilates Girl zeigt: Wenn Training und Humor zusammenkommen, geht es richtig weit.",
+  "Was funktioniert": "Wenn wir alles zusammennehmen, gibt es drei Muster. Erstens: deine Worte. Mindset wird gespeichert und geteilt. Zweitens: Training zum Nachmachen. Routinen werden gespeichert, weil sie einen echten Nutzen haben. Drittens: gemeinsame Erlebnisse. Bei Summer House kommentieren die Leute fast fünfmal so viel wie sonst, weil sie sich einbezogen fühlen. Und das Schönste: Über 80 andere Creator:innen haben auf TikTok über dich gepostet.",
+  "Zusammen": "Fast 600 Ideen, Hooks, Skripte und Pitches haben wir dieses Jahr zusammen besprochen. Von Whoop über das Summer House bis zum Black Box Pitch für adidas. Danke, dass du uns so viel Vertrauen schenkst und uns so nah an deine Projekte lässt. Das ist nicht selbstverständlich. Und du hast selbst gesagt, dass deine stärksten Videos im Herbst aus unserer gemeinsamen Content-Liste kamen. Das freut uns riesig.",
+  "Serien 2027": "Für 2027 haben wir vier Serien, die auf deinen Top-Posts aufbauen. Und ehrlich gesagt ist das auch der größte Hebel, den wir sehen: Deine besten Formate verdienen einen festen Rhythmus. Im Januar war ein Ziel, Formate konsequent durchzuziehen und Posting-Pausen zu vermeiden. Das ist dieses Jahr nicht immer gelungen, vor allem rund um Reisen und volle Event-Wochen. Mit festen Serien wird das viel leichter. Und eine Serie ist bewusst ein Comeback: Easy Food. Das war im Januar Teil deiner Positionierung, Sport, Cooking und Lifestyle. Cooking ist dieses Jahr fast ganz untergegangen. 2027 holen wir es zurück, ohne Druck, so wie du es selbst beschrieben hast.",
+  "Marken": "52 Marken hast du dieses Jahr markiert. Aber die wichtigste Geschichte ist eine andere: Im Januar wolltest du langfristige Partner, die zu dir passen. Und seit Oktober bist du offiziell Teil der adidas-Familie. Dazu Whoop, das wir gemeinsam gepitcht haben, und Sunday Natural, die du dir für Instagram als Fokus-Marke gewünscht hattest. Für 2027 schärfen wir das noch: weniger, dafür tiefere Partnerschaften, so wie wir es im Januar formuliert haben.",
+  "Persona": "Und deshalb ist deine Persona 2026: The Community Host. Du baust Orte, an die deine Community kommen will. Auf Zypern, beim Laufen mit ALL IN und auf TikTok, wo dir die Leute Tipps für HYROX geben. Genau das war dein erstes Ziel im Januar.",
+  "Danke": "Danke für dieses Jahr, Emilia. Für deine Offenheit, dein Vertrauen und dafür, dass du so viel ausprobierst. Deine Share-Card liegt bei, im Story-Format und ganz ohne Zahlen. Teil sie, wenn du magst. Im Januar starten wir mit dem Serien-Kick-off.",
+  "Ziele 2026": "Kurzer Blick zurück auf Januar. Du hattest dir drei Dinge vorgenommen. Erstens: eine stärkere Community. Dein TikTok-Engagement ist von gut fünf auf fast acht Prozent gestiegen, und andere Creator:innen posten über dich. Zweitens: die richtigen Marken, langfristig. Da steht jetzt adidas. Drittens: ALL IN mehr ownen. Mit Summer House und Run Rave Sundays ist ALL IN sichtbarer als je zuvor. Ehrlich gesagt: Bei der Regelmäßigkeit und bei Cooking ist noch Luft nach oben. Das nehmen wir mit ins nächste Jahr.",
+  "Summer House": "Und jetzt ein Round of Applause für dein Summer House. Du hast dir im Januar vorgenommen, deine Community in Events einzubinden, damit sie gesehen wird. Genau das ist hier passiert. 15 Creator:innen, und drei Viertel der Reichweite kamen von dir. Die Kampagne hat über 160.000 Euro Media Value erzielt. Das ist dein Projekt, von der Idee bis zum De-Brief."
+ },
+ "explain": {
+  "Community": "Follower vs. Zuschauer:innen: Follower sind alle, die dir folgen. Zuschauer:innen sind alle, die deine Inhalte sehen, auch ohne Follow. Auf Instagram sind deine Follower mehrheitlich Männer, deine Zuschauer:innen aber mehrheitlich Frauen. Für die Frauen-Community zählt die zweite Zahl.",
+  "Instagram": "Save-Rate: Anteil der Menschen, die einen Post speichern, gemessen an der Reichweite. Hohe Save-Rate heißt: Der Inhalt hat einen Nutzen, man will ihn wiederfinden. Erfasst erst ab August, nur Reels ab 50K Reichweite.",
+  "TikTok": "Engagement Rate (ER): Likes, Kommentare, Shares und Saves im Verhältnis zur Reichweite. Unsere ER-Werte kommen aus dem monday-Reporting, Monatswerte Januar bis November.",
+  "Was funktioniert": "Multiplikator: Wie viel besser ein Thema läuft als dein eigener Durchschnitt. 3,7x mehr Saves heißt: Trainings-Videos werden fast viermal so oft gespeichert wie dein typisches Video.",
+  "Summer House": "Earned Media Value (EMV): geschätzter Werbewert der Reichweite, also was die gleiche Sichtbarkeit als bezahlte Werbung gekostet hätte. Kein Umsatz und kein Honorar.",
+  "Marken": "Markierte Marken: alle Marken, die du in Posts oder Storys verlinkt hast, bezahlt oder unbezahlt (infludata Brand-Value-Tab, 12 Monate).",
+  "Ziele 2026": "Grundlage: euer gemeinsames Strategy Meeting im Januar (Miro), Übung „Goals 2026“ und „Image 2026“, plus Update August 2026."
+ },
+ "notes": {
+  "Community": "IG 1.342.826, TikTok 2.308.217 (13.12., infludata). TikTok 59,2 % weiblich (18–24: 64,6 %, infludata). Instagram laut Meta Insights: Follower 72,1 % männlich (Okt/Nov), Zuschauer:innen im März 77,2 % weiblich. Infludata-Geschlecht für IG nicht verwendet. Follower-Delta monday durchgehend leicht negativ (IG Jan −0,24 % bis Nov −0,4 %); laut monday Juli gewollte Zielgruppenschärfung (Fokus Empowerment/Girlhood). Ziel Feb: Aufbau einer Frauen-Community über Signature-Serien.",
+  "Dein Jahr": "Quelle: EMILIA Wrapped v2 (infludata Watchlist/Profil/Listening, Stand 13./14.12.2026), monday Influencer Strategies, Miro „BIANCO_Strategy Meeting_Emilia“ (Goals 2026, Image 2026). Whoop-Pitch Feb (monday). adidas-Familie seit 30.10. (v2). Summer House Juni–August. Pilates Girl 09.12.",
+  "Momente": "you got this! (März, IG) 2,30 Mio. Reichweite, 154K Likes. „We all complain…“ (Sept, IG) 18.508 Saves, 2,08 Mio. Pilates Girl (09.12., TT) 6,24 Mio. Views, 898K Likes, 234K Shares. Quelle: EMILIA Wrapped v2 (infludata Watchlist/Profil/Listening, Stand 13./14.12.2026), monday Influencer Strategies, Miro „BIANCO_Strategy Meeting_Emilia“ (Goals 2026, Image 2026).",
+  "Instagram": "Run Rave Sundays (ALL IN, Anzeige) 23.10.: 3,46 Mio. Reichweite. Save-Rate nur ab August, Reels ab 50K. Mindset-Median 349K vs. Reel-Median 242K (1,4x). ER IG nur monday: Ø 3,0 %. UNBEQUEM (nicht vorlesen): IG-ER sinkt in H2 (Juli 2,5 → Okt 1,5 %), IG-Output gesunken; Vorschlag Reels-im-Feed-verstecken bisher nicht angenommen (monday Aug).",
+  "TikTok": "ER TT monday: Jan 5,3 … Nov 7,7 %, Ø 6,6 %, Median 6,8 %. Routine Reset 10.11.: 5.715 Saves bei 109.600 Views. Pilates Girl 09.12. TikTok-Trendvorschläge wurden im August nicht umgesetzt (monday) – nicht vorlesen.",
+  "Was funktioniert": "Mindset: IG-Median 349K vs. 242K. Training: TT-Save-Rate 1,71 % vs. 0,46 %. Summer House: Ø 291 Kommentare pro TikTok vs. Ø 60. Keyword-Clustering der Captions, Multiplikatoren gegen Durchschnitt (nicht Median) laut v2 – Näherung. Listening nur TikTok (Name nicht eindeutig): 84 TikToks, 81 von anderen, 1,7 Mio. Reichweite; #1 Thema Hyrox, 80 % der Posts über sie auf TikTok.",
+  "Zusammen": "monday Ideen-Spalte: Feb 20, Mär 19, Apr 18, Mai 20, Jun 50, Jul 50, Aug 243, Sep 48, Okt 53, Nov 63 = 584 (Dez 2025: 10 nicht gezählt). Projekte: Whoop-Pitch, Emilia x Athletes, Summer House (Hooks, VO-Skripte, De-Brief), adidas Bali Content-/Postingplan, Black Box Pitch adidas (Nov). Emilia-Feedback Nov: beste Videos aus der gemeinsamen Content-Liste.",
+  "Serien 2027": "Bad Days: „you got this!“ 2,30 Mio., „We all complain…“ 2,08 Mio. Routine Reset 5,21 %, Lower Ab Routine 2,45 %. HYROX: Community-Tipps (monday Nov). Easy Food: Miro Ist-Image 2025 „Inspiration for easy food recipes, with no pressure“, Ziel Positionierung Sport/Cooking/Lifestyle; monday April: Koch-Content komplett ausgefallen. Ehrliches Feedback (nur sinngemäß gesagt): Posting-Pausen bei Reisen (Apr, Aug–Okt, monday), wöchentliche Planung zeitweise vernachlässigt (Mai), Posting-Kalender wirkt (März). Kein Druck-Ton.",
+  "Marken": "52 markierte Brands, 169 Brand-Inhalte IG, 12 Monate (infludata Brand-Value). adidas seit 30.10.; ALL IN 3,46 Mio.; Whoop-Pitch Feb, Kooperation Aug; Sunday Natural 20.493 Saves (Miro: Fokus IG auf KitchenAid/Sunday Natural). Spannung zum Ziel „max. 1–2 Brands pro Nische“: 52 Marken – im Termin als Schärfung 2027 formuliert, nicht als Kritik. Weitere: BMW M 1,19 Mio., Carolina Herrera 1,70 Mio., Zalando 6,03 Mio., MORE Lab Visit, NFL Berlin, oneractive, prepmymeal.",
+  "Persona": "Persona aus v2 übernommen und gegen Ziel 1 (Community) geprüft. Belege: Summer House (76 % der Reichweite), Run Rave Sundays (3,46 Mio.), HYROX-Community-Tipps (monday Nov). Kein Angriffspotenzial.",
+  "Danke": "Share-Card ohne Zahlen. Zeilen aus Listening (TikTok, Hyrox), Kampagne (Summer House), Liker-Stadt (Berlin)."
+ },
+ "brandSub": "169 Inhalte mit Marken auf Instagram. Und eine Partnerschaft, die bleibt."
+}
