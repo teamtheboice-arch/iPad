@@ -1,100 +1,114 @@
 # Müller-Optik · Adventskalender-Countdown 18.–24.12.2026
 
-Template: T1 Split Statement (Feed 1080 × 1350). Facebook + Instagram gleichzeitig über den Planer der Meta Business Suite einplanen.
-Empfohlene Uhrzeit: 18:00 Uhr (Sonntag 21.12.: 11:00 Uhr).
+Grundlage: „Müller-Optik · Social Media Brand Guidelines“ (Brand-Bibel). Jeder Post folgt dem Briefing-Schema aus Abschnitt 9.
+Einplanen: Meta Business Suite → Planer → Beitrag erstellen → Facebook + Instagram anhaken → Datei + Caption → Datum/Uhrzeit.
+Uhrzeit: 18:00 Uhr (Sonntag 20.12.: 11:00 Uhr).
 
-Canva-Designs (jeweils 1 Seite, als PNG exportieren):
+## Übersicht
 
-| Datum | Tag | Headline | Säule | Canva |
+| Datum | Säule | Template | Headline | Canva |
 |---|---|---|---|---|
-| 18.12. | Fr | NOCH 7 TAGE / *Geschenkzeit.* | Geschenk-Inspo | https://www.canva.com/design/DAHdnHt5S_U/edit |
-| 19.12. | Sa | NOCH 6 TAGE / *Winterlicht.* | Wissen | https://www.canva.com/design/DAHdnNlypJk/edit |
-| 20.12. | So | NOCH 5 TAGE / *Festtagsbrille.* | Geschenk-Inspo | https://www.canva.com/design/DAHdnBBIN5U/edit |
-| 21.12. | Mo | NOCH 4 TAGE / *Klarsicht.* | Wissen | https://www.canva.com/design/DAHdnANDVak/edit |
-| 22.12. | Di | NOCH 3 TAGE / *Lieblingsstück.* | Geschenk-Inspo | https://www.canva.com/design/DAHdnPmfsM0/edit |
-| 23.12. | Mi | NOCH 2 TAGE / *Sitzcheck.* | Wissen / Service | https://www.canva.com/design/DAHdnOSZl8M/edit |
-| 24.12. | Do | FROHE / *Weihnachten!* | Anlass | https://www.canva.com/design/DAHdnGPZnGc/edit (Seite 3) |
+| Fr 18.12. | 7 Anlässe (Geschenk-Inspo) | T1 Split Statement | NOCH 7 TAGE BIS ZUR / *Bescherung.* | https://www.canva.com/design/DAHdnHt5S_U/edit |
+| Sa 19.12. | 1 Expertise & Wissen | T4 Wissen To-Go (Karussell, 4 Slides) | NOCH 6 TAGE: DENKT AN / *UV-Schutz.* | https://www.canva.com/design/DAHdnNlypJk/edit |
+| So 20.12. | 7 Anlässe (Geschenk-Inspo) | T1 Split Statement | NOCH 5 TAGE BIS ZUM / *Festtagslook.* | https://www.canva.com/design/DAHdnBBIN5U/edit |
+| Mo 21.12. | 1 Expertise & Wissen | T4 Wissen To-Go (Karussell, 4 Slides) | NOCH 4 TAGE MIT VOLLER / *Klarsicht.* | https://www.canva.com/design/DAHdnANDVak/edit |
+| Di 22.12. | 7 Anlässe (Geschenk-Inspo) | T1 Split Statement | NOCH 3 TAGE: SCHENKT EIN / *Lieblingsstück.* | https://www.canva.com/design/DAHdnPmfsM0/edit |
+| Mi 23.12. | 7 Anlässe (Service-Tipp) | T1 Split Statement | NOCH 2 TAGE: SITZT EURE / *Brille?* | https://www.canva.com/design/DAHdnOSZl8M/edit |
+| Do 24.12. | 7 Anlässe | T1 Split Statement | FROHE / *Weihnachten!* | https://www.canva.com/design/DAHd6VHwSmE/edit |
 
-> 18.12.2026 ist ein Freitag. Am Sonntag (20.12.) ist der Store zu, deshalb dort der CTA „Termin online buchen“.
+Rhythmus laut Bibel: täglich, Geschenk-Inspo im Wechsel mit Wissensposts.
 
----
+## Brand-Check (für alle 7 erfüllt)
 
-## 18.12. · NOCH 7 TAGE / Geschenkzeit.
-
-Noch 7 Tage bis Heiligabend – und noch kein Geschenk? 🎁
-
-Ab heute zeigen wir euch jeden Tag eine Idee aus unserem Store. Von der Sonnenbrille für den nächsten Urlaub bis zur Lieblingsfassung von Dior oder Prada: Wir beraten euch gern, auch wenn ihr für jemand anderen sucht.
-
-Kommt vorbei in der Philipp-Reis-Passage 5 in Friedrichsdorf. ✨
-Mo–Fr 9:30–13 und 14–18:30 Uhr, Sa 9:30–14 Uhr.
+- **Farben:** T1 Off-White #F5F5F3 oben, Foto unten. T4 Graublau #BCC4C8. Text auf hellen Flächen nur #26383F. Maximal zwei Flächenfarben, Gelbgrün nur im Foto.
+- **Schrift:** Nur Poppins (Versalien) plus Times New Roman Condensed kursiv als Akzentwort. Akzentwort am Ende, genau ein Wort, maximal 6 Wörter.
+- **T4:** @muelleroptik oben links, SWIPE → rechts, Folgeslides mit #1–#3, Titel und 2–3 Sätzen.
+- **Fotos:** Echte Menschen im echten Store. Kein Text auf unruhigem Foto ohne Fläche.
+- **3:4-Rastervorschau:** Kerninhalt bleibt im sicheren Bereich, Ränder ≥ 80 px.
+- **Sprache:** Du/Ihr, nie Sie. Emojis nur ✨ 📍 👓. „Müller-Optik“ mit Bindestrich. Jede Caption endet mit einem CTA zu Termin oder Besuch.
 
 ---
 
-## 19.12. · NOCH 6 TAGE / Winterlicht.
+## Fr 18.12. · NOCH 7 TAGE BIS ZUR Bescherung.
+Ziel: Verkauf im Store · Säule 7 · T1 · Feed 4:5 · Bild: Store (Müller-Optik-Tüte)
 
-Sonnenbrille im Dezember? Ja, wirklich. 👓
+Noch 7 Tage – und noch kein Geschenk? ✨
 
-Die Sonne steht im Winter tief und blendet direkt ins Auge. Auf Schnee kommt die Reflexion dazu: Frischer Schnee wirft einen Großteil der UV-Strahlung zurück. Eine gute Sonnenbrille mit UV-Schutz gehört deshalb auch in den Winterurlaub.
+Ab heute zeigen wir euch jeden Tag eine Idee aus unserem Store. Von der neuen Fassung bis zur Sonnenbrille von Dior: Wir beraten euch persönlich, auch wenn ihr für jemand anderen sucht.
 
-Wir zeigen euch, welche Gläser zu euch passen. Termin online buchen – Link in Bio.
-
----
-
-## 20.12. · NOCH 5 TAGE / Festtagsbrille.
-
-Die Brille ist das Accessoire, das ihr jeden Tag tragt. Warum nicht eine, die zum Fest passt? ✨
-
-Farbige Fassungen, feine Metallbrillen oder ein mutiges Statement: In unserem Store findet ihr Modelle von Dior, Prada, Kaleos und vielen mehr.
-
-Ab Montag sind wir wieder für euch da. Termin online buchen – Link in Bio.
+📍 Komm vorbei in der Philipp-Reis-Passage 5.
 
 ---
 
-## 21.12. · NOCH 4 TAGE / Klarsicht.
+## Sa 19.12. · NOCH 6 TAGE: DENKT AN UV-Schutz. (Karussell)
+Ziel: Termin · Säule 1 · T4 · Karussell 4:5 · Bild: Kunde draußen, Store, Beratung
 
-Rein ins Warme, und die Brille ist beschlagen. Kennt ihr? 👓
+Sonnenbrille im Dezember? Unbedingt. 👓
 
-Drei schnelle Tipps:
-1. Brille vorher kurz abnehmen und dann mit Mikrofasertuch reinigen.
-2. Nie mit Pullover oder Taschentuch putzen, das verkratzt die Gläser.
-3. Fragt uns nach Gläsern mit Antibeschlag-Beschichtung.
+Frischer Schnee wirft bis zu 80 % der UV-Strahlung zurück, dazu steht die Sonne tief. Im Karussell zeigen wir euch, worauf es im Winter ankommt.
 
-Kommt vorbei in der Philipp-Reis-Passage 5, wir beraten euch.
+Termin online buchen – Link in Bio.
 
 ---
 
-## 22.12. · NOCH 3 TAGE / Lieblingsstück.
+## So 20.12. · NOCH 5 TAGE BIS ZUM Festtagslook.
+Ziel: Verkauf im Store · Säule 7 · T1 · Feed 4:5 · Bild: Kundin mit Brille im Store
 
-Für alle, die schon alles haben: ein Lieblingsstück, das jeden Tag getragen wird. 🎁
+Welche Brille trägst du an Heiligabend? ✨
 
-Ob neue Fassung, Sonnenbrille oder ein Termin zur Beratung – bei uns findet ihr Geschenke, die wirklich ankommen. Wir helfen euch gern bei der Auswahl.
+Eure Brille ist das Accessoire, das ihr jeden Tag tragt. Farbig, fein oder mutig: Bei uns findet ihr Fassungen von Dior, Prada, Kaleos und Mini Eyewear.
 
-Komm vorbei in der Philipp-Reis-Passage 5 in Friedrichsdorf. ✨
-
----
-
-## 23.12. · NOCH 2 TAGE / Sitzcheck.
-
-Bevor die Feiertage starten: Sitzt eure Brille noch richtig? 👓
-
-Rutscht sie, drückt sie hinter dem Ohr oder steht sie schief? Kommt kurz vorbei, wir justieren sie für euch. So seht ihr an Weihnachten alles klar.
-
-Kommt vor den Feiertagen vorbei in der Philipp-Reis-Passage 5. ✨
+Termin online buchen – Link in Bio.
 
 ---
 
-## 24.12. · FROHE / Weihnachten!
+## Mo 21.12. · NOCH 4 TAGE MIT VOLLER Klarsicht. (Karussell)
+Ziel: Besuch im Store · Säule 1 · T4 · Karussell 4:5 · Bild: Store, Beratung
 
-Frohe Weihnachten von uns allen bei Müller-Optik! ✨
+Rein ins Warme – und die Brille ist beschlagen? 👓
 
-Danke für euer Vertrauen in diesem Jahr. Wir wünschen euch und euren Liebsten schöne Feiertage und freuen uns auf ein Wiedersehen in 2027.
+Drei Tipps für klare Sicht durch den Winter: kurz abnehmen, richtig reinigen und Gläser mit Antibeschlag-Beschichtung. Alles im Karussell.
 
-Euer Team von Müller-Optik
+📍 Komm vorbei in der Philipp-Reis-Passage 5.
 
 ---
 
-## Vor dem Posten klären
+## Di 22.12. · NOCH 3 TAGE: SCHENKT EIN Lieblingsstück.
+Ziel: Verkauf im Store · Säule 7 · T1 · Feed 4:5 · Bild: Beratung an der Kaleos-Wand
 
-- Öffnungszeiten an Heiligabend und zwischen den Jahren: In den Captions steht dazu nichts Konkretes. Bitte nachtragen, sobald bekannt.
-- Gutscheine: Nicht erwähnt, da unklar ist, ob Müller-Optik welche anbietet. Falls ja, passen sie gut in den 18.12. oder 22.12.
-- Fonts und Farben: Die Grafiken übernehmen beides 1:1 aus eurem bestehenden T1-Template („FROHE Weihnachten!“).
+Für alle, die schon alles haben. ✨
+
+Ein Lieblingsstück wird jeden Tag getragen. Als exklusiver Dior-Partner und TOP 100 Optiker 2026/2027 helfen wir euch, genau das Richtige zu finden.
+
+📍 Komm vorbei in der Philipp-Reis-Passage 5.
+
+---
+
+## Mi 23.12. · NOCH 2 TAGE: SITZT EURE Brille?
+Ziel: Besuch im Store · Säule 7 (Service-Tipp) · T1 · Feed 4:5 · Bild: Team bei der Anpassung
+
+Drückt, rutscht oder steht sie schief? 👓
+
+Dann kommt vor den Feiertagen kurz vorbei. Unsere Augenoptikermeister richten eure Brille so aus, dass sie wieder perfekt sitzt.
+
+📍 Komm vorbei in der Philipp-Reis-Passage 5.
+
+---
+
+## Do 24.12. · FROHE Weihnachten!
+Ziel: Bindung, Termin im neuen Jahr · Säule 7 · T1 · Feed 4:5 · Bild: Store mit Logo
+
+Frohe Weihnachten von eurem Team bei Müller-Optik! ✨
+
+Danke für euer Vertrauen in diesem Jahr. Wir wünschen euch schöne Feiertage und freuen uns auf euch in 2027.
+
+Termin fürs neue Jahr? Online buchen – Link in Bio.
+
+---
+
+## Offen / vor dem Posten klären
+
+- **Öffnungszeiten:** Die Zeiten an Heiligabend und zwischen den Jahren fehlen. Bitte als Story ergänzen, sobald bekannt.
+- **Gutscheine:** Nicht erwähnt, weil unbekannt. Falls es welche gibt, passen sie gut zum 18. oder 22.12.
+- **Bildmaterial:** In Canva liegen bisher nur 9 Store-Fotos, deshalb tauchen einige in den Karussells doppelt auf. Mehr Fotos aus dem Drive-Ordner „Bilder“ (53 Stück) in Canva hochladen. Dann wiederholt sich ab Januar nichts.
+- **Offene Fragen aus der Bibel:** Stimmen die Hex-Werte mit dem Brand Kit überein? Sind es 30 oder 40+ Jahre vor Ort?
