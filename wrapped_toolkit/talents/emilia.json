@@ -34,9 +34,9 @@
   7.7
  ],
  "cover": [
-  "img/emi_sh_group.jpg",
-  "img/emi_adidas.jpg",
-  "img/emi_pilates.jpg"
+  "img/emi_track_laugh.jpg",
+  "img/emi_adidas_helmet.jpg",
+  "img/emi_sh_mountains.jpg"
  ],
  "timeline": [
   [
@@ -172,17 +172,23 @@
   [
    "MONATLICH",
    "Bad Days, Good Words",
-   "Baut auf „you got this!“ und „We all complain…“ auf."
+   "Baut auf „you got this!“ und „We all complain…“ auf.",
+   "img/emi_mindset_goals.jpg",
+   0.0
   ],
   [
    "SPEICHERN",
    "Routine Reset",
-   "5,2 % Save-Rate. Dein Höchstwert als feste Serie."
+   "5,2 % Save-Rate. Dein Höchstwert als feste Serie.",
+   "img/emi_track_sit.jpg",
+   0.25
   ],
   [
    "ADIDAS",
    "HYROX mit Community",
-   "Deine Community gibt dir Tipps. Daraus wird ein Format."
+   "Deine Community gibt dir Tipps. Daraus wird ein Format.",
+   "img/emi_adidas_hyrox.jpg",
+   0.2
   ],
   [
    "COMEBACK",
@@ -281,15 +287,15 @@
    "sub": "15 Creator:innen, 347 Inhalte, 7,8 Mio. Reichweite. Und du hast es gehostet.",
    "imgs": [
     [
-     "img/emi_sh_group.jpg",
-     0.1,
+     "img/emi_sh_mountains.jpg",
+     0.15,
      "ZYPERN / SOMMER 2026",
      3.0
     ],
     [
-     "img/emi_sh_ruhe.jpg",
-     0.2,
-     "SUMMER HOUSE",
+     "img/emi_sh_padel.jpg",
+     0.15,
+     "PADEL MIT DER COMMUNITY",
      2.4
     ]
    ],
@@ -314,6 +320,78 @@
     ]
    ],
    "notes": "Quelle: Summer House Auswertung Final 2026 (inkl. Partner und Nachlauf), infludata, 20.06.–05.08., 15 Creator-Profile: 7,8 Mio. Reichweite, 160,7k € EMV (gewinnt gegen monday „fast 100.000 €“), Emilia 76 % der Reichweite, 91,8 % positive Kommentare, 10 bestätigte Brand-Partner (~1,27 Mio. Reichweite). Reveal-TikTok 05.04.: 1.035 Kommentare. Zypern-Giveaway 13.05. (598 Kommentare) als Warm-up, nicht in den KPIs. Gemeinsam erarbeitet: Hooks, Voiceover-Skripte, Content-Ideen, De-Brief."
+  },
+  {
+   "key": "Jahr in Bildern",
+   "dark": true,
+   "head": "Dein Jahr in Bildern",
+   "sub": "Training, Mindset und ganz viel Gemeinschaft.",
+   "gallery": [
+    [
+     "img/emi_on_track.jpg",
+     0.25,
+     "TRAINING",
+     0.6,
+     2.05,
+     3.1,
+     4.8
+    ],
+    [
+     "img/emi_mindset_friends.jpg",
+     0.0,
+     "MINDSET: DU DARFST BEIDES",
+     3.8,
+     2.05,
+     3.0,
+     4.8
+    ],
+    [
+     "img/emi_tennis.jpg",
+     0.2,
+     "TENNIS-SHOOTING",
+     6.9,
+     2.05,
+     2.4,
+     2.35
+    ],
+    [
+     "img/emi_allin_loungers.jpg",
+     0.45,
+     "EMILIA GOES ALL IN",
+     6.9,
+     4.5,
+     2.4,
+     2.35
+    ],
+    [
+     "img/emi_sh_yoga2.jpg",
+     0.25,
+     "SUMMER HOUSE",
+     9.4,
+     2.05,
+     3.33,
+     2.35
+    ],
+    [
+     "img/emi_sh_walk.jpg",
+     0.2,
+     "ZYPERN",
+     9.4,
+     4.5,
+     1.62,
+     2.35
+    ],
+    [
+     "img/emi_allin_tumbler.jpg",
+     0.3,
+     "ALL IN",
+     11.11,
+     4.5,
+     1.62,
+     2.35
+    ]
+   ],
+   "notes": "HINTERGRUND (nicht vorlesen): Bilder vom BIANCO-Team geliefert (16.12.2026). Keine Zahlen auf dieser Folie. Summer-House-Bilder (Zypern, ALL IN Tumbler und Handtücher „Emilia goes ALL IN“, Padel, Yoga) zeigen die Kampagne; Mindset-Carousel ist ihr eigener Post."
   }
  ],
  "script": {
@@ -330,7 +408,8 @@
   "Persona": "Und deshalb ist deine Persona 2026: The Community Host. Du baust Orte, an die deine Community kommen will. Auf Zypern, beim Laufen mit ALL IN und auf TikTok, wo dir die Leute Tipps für HYROX geben. Genau das war dein erstes Ziel im Januar.",
   "Danke": "Danke für dieses Jahr, Emilia. Für deine Offenheit, dein Vertrauen und dafür, dass du so viel ausprobierst. Deine Share-Card liegt bei, im Story-Format und ganz ohne Zahlen. Teil sie, wenn du magst. Im Januar starten wir mit dem Serien-Kick-off.",
   "Ziele 2026": "Kurzer Blick zurück auf Januar. Du hattest dir drei Dinge vorgenommen. Erstens: eine stärkere Community. Dein TikTok-Engagement ist von gut fünf auf fast acht Prozent gestiegen, und andere Creator:innen posten über dich. Zweitens: die richtigen Marken, langfristig. Da steht jetzt adidas. Drittens: ALL IN mehr ownen. Mit Summer House und Run Rave Sundays ist ALL IN sichtbarer als je zuvor. Ehrlich gesagt: Bei der Regelmäßigkeit und bei Cooking ist noch Luft nach oben. Das nehmen wir mit ins nächste Jahr.",
-  "Summer House": "Und jetzt ein Round of Applause für dein Summer House. Du hast dir im Januar vorgenommen, deine Community in Events einzubinden, damit sie gesehen wird. Genau das ist hier passiert. 15 Creator:innen, und drei Viertel der Reichweite kamen von dir. Die Kampagne hat über 160.000 Euro Media Value erzielt. Das ist dein Projekt, von der Idee bis zum De-Brief."
+  "Summer House": "Und jetzt ein Round of Applause für dein Summer House. Du hast dir im Januar vorgenommen, deine Community in Events einzubinden, damit sie gesehen wird. Genau das ist hier passiert. 15 Creator:innen, und drei Viertel der Reichweite kamen von dir. Die Kampagne hat über 160.000 Euro Media Value erzielt. Das ist dein Projekt, von der Idee bis zum De-Brief.",
+  "Jahr in Bildern": "Bevor wir nach vorne schauen, kurz zurück: So sah dein Jahr aus. Auffällig ist, wie oft du nicht allein im Bild bist. Training mit Freundinnen, Yoga und Padel auf Zypern, deine Crew im Summer House. Genau das war dein erstes Ziel im Januar: eine Community, die mitmacht. Und die Bilder zeigen, dass du das gelebt hast."
  },
  "explain": {
   "Community": "Follower vs. Zuschauer:innen: Follower sind alle, die dir folgen. Zuschauer:innen sind alle, die deine Inhalte sehen, auch ohne Follow. Auf Instagram sind deine Follower mehrheitlich Männer, deine Zuschauer:innen aber mehrheitlich Frauen. Für die Frauen-Community zählt die zweite Zahl.",
@@ -354,5 +433,11 @@
   "Persona": "Persona aus v2 übernommen und gegen Ziel 1 (Community) geprüft. Belege: Summer House (76 % der Reichweite), Run Rave Sundays (3,46 Mio.), HYROX-Community-Tipps (monday Nov). Kein Angriffspotenzial.",
   "Danke": "Share-Card ohne Zahlen. Zeilen aus Listening (TikTok, Hyrox), Kampagne (Summer House), Liker-Stadt (Berlin). Berlin bestätigt durch Liker-Daten 16.12.: Berlin 2,8 %, München 1,8 %, Hamburg 1,6 %; Deutschland 50,9 %, Österreich 7,7 %."
  },
- "brandSub": "169 Inhalte mit Marken auf Instagram. Und eine Partnerschaft, die bleibt."
+ "brandSub": "169 Inhalte mit Marken auf Instagram. Und eine Partnerschaft, die bleibt.",
+ "seriesImgs": true,
+ "personaImg": [
+  "img/emi_sh_crew.jpg",
+  0.35,
+  "SUMMER HOUSE / DEINE CREW"
+ ]
 }

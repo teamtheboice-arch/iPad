@@ -56,8 +56,9 @@ cfg.moments.forEach((m,i)=>{const x=0.6+i*4.1;if(m[4])CI(s,__dirname+'/'+m[4],x,
 // 04b features
 (cfg.features||[]).forEach(F=>{s=slide(F.dark!==false,F.key,F.notes||'');
  const dk=F.dark!==false;T(s,F.head,{x:0.6,y:0.75,w:12.1,h:0.7,fontSize:32,bold:true,color:dk?C.ow:C.bk});T(s,F.sub,{x:0.6,y:1.42,w:12,h:0.4,fontSize:16,color:dk?C.rose:C.red});
+ if(F.gallery){F.gallery.forEach(g=>{const [f,tp,lb,x,y,w,h]=g;CI(s,__dirname+'/'+f,x,y,w,h,tp);if(lb){s.addShape(p.shapes.RECTANGLE,{x,y,w,h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,lb,{x:x+0.12,y:y+0.09,w:w-0.2,h:0.2,color:C.ow,fontSize:8.5});}});return;}
  const IMS=F.imgs||[[F.img,F.imgTop,F.imgLabel,4.3]];let ix=0.6;IMS.forEach(m=>{CI(s,__dirname+'/'+m[0],ix,2.05,m[3],4.8,m[1]);if(m[2]){s.addShape(p.shapes.RECTANGLE,{x:ix,y:2.05,w:m[3],h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,m[2],{x:ix+0.12,y:2.14,w:m[3]-0.2,h:0.2,color:C.ow,fontSize:8.5});}ix+=m[3]+0.1;});
- F.tiles.forEach((t,i)=>{const x=ix+0.1,y=2.05+i*1.65,w=12.73-x,h=1.5;s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dk?'1E1E1E':C.lc},line:{type:'none'}});
+ (F.tiles||[]).forEach((t,i)=>{const x=ix+0.1,y=2.05+i*1.65,w=12.73-x,h=1.5;s.addShape(p.shapes.RECTANGLE,{x,y,w,h,fill:{color:dk?'1E1E1E':C.lc},line:{type:'none'}});
   let tx=w-0.4;if(t[3]){CI(s,__dirname+'/'+t[3],x+w-1.15,y+0.12,1.0,h-0.24);tx=w-1.5;}
   L(s,t[1],{x:x+0.2,y:y+0.15,w:tx,h:0.25,color:dk?C.rose:C.red,fontSize:8.5});const bw=F.imgs?2.0:2.6;T(s,t[0],{x:x+0.2,y:y+0.45,w:bw,h:0.8,fontSize:t[0].length>8?22:(F.imgs?28:34),bold:true,color:dk?C.ow:C.bk,valign:'middle'});
   T(s,t[2],{x:x+bw+0.3,y:y+0.4,w:tx-bw-0.1,h:0.95,fontSize:F.imgs?11.5:13,color:dk?'B0B0AA':C.gr,valign:'middle'});});});
@@ -86,6 +87,8 @@ T(s,cfg.ideasSub||'Ideen, Formate und Inspirationen von uns für dich.',{x:0.6,y
 s=slide(false,'Serien 2027',`Vorlesen: „Für 2027 sehen wir vier Serien mit Potenzial.“\nEmpfehlungen, keine Messwerte. Abgeleitet aus offenen Punkten und Wins in monday.`);
 head(s,'Vier Serien mit Potenzial für 2027','Jede Serie baut auf etwas auf, das 2026 funktioniert hat.');
 cfg.series.forEach((c,i)=>{const x=0.6+i*3.07;s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:2.9,h:4.7,fill:{color:i==3?C.bk:C.lc},line:{type:'none'}});
+ if(cfg.seriesImgs){if(c[3]){CI(s,__dirname+'/'+c[3],x,2.1,2.9,2.3,c[4]||0.2);s.addShape(p.shapes.RECTANGLE,{x,y:2.1,w:2.9,h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,c[0],{x:x+0.12,y:2.19,w:2.6,h:0.2,color:C.ow,fontSize:8.5});}else{L(s,c[0],{x:x+0.25,y:2.35,w:2.4,h:0.3,color:i==3?C.rose:C.red});T(s,'2027',{x:x+0.25,y:2.9,w:2.4,h:1.2,fontSize:54,bold:true,color:i==3?C.rose:C.red});}
+  T(s,c[1],{x:x+0.25,y:4.6,w:2.4,h:1.0,fontSize:20,bold:true,color:i==3?C.ow:C.bk});T(s,c[2],{x:x+0.25,y:5.6,w:2.4,h:1.05,fontSize:12,color:i==3?'B0B0AA':C.gr,valign:'bottom'});return;}
  L(s,c[0],{x:x+0.25,y:2.35,w:2.4,h:0.3,color:i==3?C.rose:C.red});T(s,c[1],{x:x+0.25,y:2.9,w:2.4,h:1.6,fontSize:24,bold:true,color:i==3?C.ow:C.bk});
  T(s,c[2],{x:x+0.25,y:5.2,w:2.4,h:1.4,fontSize:13,color:i==3?'B0B0AA':C.gr,valign:'bottom'});});
 // 10 brands
@@ -96,8 +99,11 @@ cfg.brandList.forEach((b,i)=>{const x=4.8+(i%2)*4.0,y=2.1+Math.floor(i/2)*2.45;s
  T(s,b[0],{x:x+0.25,y:y+0.3,w:3.4,h:0.6,fontSize:22,bold:true,color:C.bk});L(s,b[1].toUpperCase(),{x:x+0.25,y:y+1.35,w:3.4,h:0.3,color:C.red,fontSize:9});L(s,b[2].toUpperCase(),{x:x+0.25,y:y+1.7,w:3.4,h:0.3,color:C.gr,fontSize:9});});
 // 11 persona
 s=slide(true,'Persona',`Vorlesen: „Wenn wir dein Jahr in drei Wörtern zusammenfassen: ${cfg.persona}.“\nPersona geprüft auf null Aggressionspotenzial beim Teilen: keine Netz-Begriffe mit Doppeldeutung. Belege: ${cfg.personaProof}.`);
+if(cfg.personaImg){const pi=cfg.personaImg;CI(s,__dirname+'/'+pi[0],9.3,0.9,3.43,5.95,pi[1]);s.addShape(p.shapes.RECTANGLE,{x:9.3,y:0.9,w:3.43,h:0.34,fill:{color:C.bk},line:{type:'none'}});L(s,pi[2],{x:9.42,y:0.99,w:3.2,h:0.2,color:C.ow,fontSize:8.5});
+ L(s,'DEINE WRAPPED-PERSONA 2026',{x:0.6,y:1.4,w:8,h:0.3,color:C.gr});T(s,cfg.persona,{x:0.6,y:1.9,w:8.4,h:2.1,fontSize:62,bold:true,color:C.rose});
+ T(s,cfg.personaSub,{x:0.6,y:4.2,w:8.2,h:1.3,fontSize:20,color:C.ow});L(s,cfg.personaProof,{x:0.6,y:6.5,w:8.4,h:0.3,color:C.gr,fontSize:11});}else{
 L(s,'DEINE WRAPPED-PERSONA 2026',{x:0.6,y:1.4,w:8,h:0.3,color:C.gr});T(s,cfg.persona,{x:0.6,y:1.9,w:12,h:1.6,fontSize:72,bold:true,color:C.rose});
-T(s,cfg.personaSub,{x:0.6,y:3.7,w:10.5,h:1.0,fontSize:22,color:C.ow});L(s,cfg.personaProof,{x:0.6,y:6.5,w:12,h:0.3,color:C.gr,fontSize:11});
+T(s,cfg.personaSub,{x:0.6,y:3.7,w:10.5,h:1.0,fontSize:22,color:C.ow});L(s,cfg.personaProof,{x:0.6,y:6.5,w:12,h:0.3,color:C.gr,fontSize:11});}
 // 12 danke
 s=slide(true,'Danke',`Vorlesen: „Danke für 2026. Wir freuen uns auf 2027 mit dir.“\nShare-Card ohne harte Zahlen, liegt als PNG im Drive.`);
 T(s,'Danke für 2026.',{x:0.6,y:2.0,w:8,h:1.3,fontSize:66,bold:true,color:C.ow});T(s,'Auf 2027.',{x:0.6,y:3.3,w:8,h:1.2,fontSize:66,bold:true,color:C.rose});
