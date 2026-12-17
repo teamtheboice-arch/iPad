@@ -1,0 +1,77 @@
+{
+ "name": "EMILIA",
+ "file": "Emilia",
+ "nStart": 6,
+ "features": [
+  {
+   "key": "HYROX",
+   "dark": true,
+   "head": "Dein erster HYROX. Und deine Community lief mit",
+   "sub": "Von „Emilia goes Hyrox?“ im Mai bis ins Ziel in Düsseldorf im November.",
+   "imgs": [
+    [
+     "img/emi_hyrox_finish.jpg",
+     0.25,
+     "FIRST HYROX / NOVEMBER",
+     3.0
+    ],
+    [
+     "img/emi_hyrox_run.jpg",
+     0.1,
+     "DÜSSELDORF",
+     2.4
+    ]
+   ],
+   "tiles": [
+    [
+     "6 Monate",
+     "VON DER IDEE INS ZIEL",
+     "Mai: „Emilia goes Hyrox?“. November: dein erstes Race."
+    ],
+    [
+     "Tim Wenisch",
+     "TRAINIERT MIT DEM WELTMEISTER",
+     "Härtetest im September, Community-Event vor dem Race."
+    ],
+    [
+     "3,2 Mio.",
+     "REICHWEITE MIT HYROX AUF INSTAGRAM",
+     "30 Inhalte, Storys eingerechnet. Deine Leute waren dabei."
+    ]
+   ],
+   "notes": "Quelle: infludata Watchlist-API Instagram/TikTok, Export 16.12.2026 (Reichweiten geschätzt), Captions und Story-Texte. HYROX-Journey IG: 10.05. Reel „Emilia goes Hyrox?!?“ (242K Reichweite); 15.07. Anmeldung (TikTok 31K); 24.07. erste HYROX-Class mit ALL IN x DRYLL x Pace Club Düsseldorf (Gewinnspiel 5 Plätze); 20.09. Reel Training mit HYROX-Weltmeister Tim Wenisch (317K, 428 Saves) plus YouTube-Video „HYROX Härtetest“; 09.11. Reel „What are we wearing for HYROX“ (222K, 1.511 Saves); 13.11. HYROX Community Event mit Tim Wenisch in Düsseldorf; 14.11. Post „First Hyrox! Coach & I understood the assignment“ (135K Reichweite, 13.674 Likes); 17.11. TikTok „Hyrox wir sehen uns leider wieder…“ (226K, 20.968 Likes). Summe IG: 30 Inhalte inkl. Storys, 3,19 Mio. Reichweite (geschätzt); TikTok 4 Videos, 299K. Auf der Folie bewusst keine Einzel-Post-Zahl, weil kein gesichertes Thumbnail pro Post vorliegt. Bilder vom BIANCO-Team geliefert (17.12.). Whoop-Auswertung ihres Rennens am 19.11. als Anzeige in Storys."
+  },
+  {
+   "key": "Neue Bühnen",
+   "dark": false,
+   "noImg": true,
+   "head": "Neue Bühnen: Moderation, Events und YouTube",
+   "sub": "2026 hast du gezeigt, dass du mehr kannst als 60 Sekunden.",
+   "tiles": [
+    [
+     "99 Laps",
+     "LIVE-MODERATION / JULI",
+     "Du hast den Livestream von DRYLL moderiert. Eine ganze Nacht, live auf YouTube und Twitch."
+    ],
+    [
+     "ALL IN",
+     "HOST DEINER EIGENEN EVENTS",
+     "Run Rave Sundays und Community-Runs. Du stehst vorne und holst alle mit."
+    ],
+    [
+     "51.700",
+     "ABONNENT:INNEN AUF YOUTUBE",
+     "Seit September wieder aktiv, gestartet mit deinem HYROX-Härtetest. Allein im letzten Monat 490 neue."
+    ]
+   ],
+   "notes": "Moderation: Storys 21.07. „99 LAPS / THE HOSTS EMILIA & STEPHAN / July 25–26 / live on YouTube, Twitch“ und 25.07. „99 Laps live / Moderatorinnen @emilia @leoniebeckswim“ (DRYLL). Events: Story 15.11. „Love hosting my ALL IN Running events“, Run Rave Sundays (4,4 Mio. Reichweite Reel). YouTube: Story 11.08. „Soll ich wieder YouTube machen?“ (Community gefragt), erstes neues Video 20.09. HYROX-Härtetest mit Tim Wenisch. infludata YouTube-Profil @EmiliaBartoeck, Stand 16.12.: 51.700 Abonnent:innen, +490 (+1,0 %) in 30 Tagen, 23 Inhalte in 180 Tagen, Median-Views Videos 20.537, Shorts 8.816 (Ø Views/Short 145.507 durch Ausreißer), ER 1,5 %. UNBEQUEM (nicht vorlesen): laut infludata-KI gehen die Aufrufe von Videos und Shorts zuletzt zurück; Rhythmus noch unregelmäßig. Deshalb im Sprechtext als Plan für 2027 formuliert."
+  }
+ ],
+ "script": {
+  "HYROX": "Und dann HYROX. Im Mai hast du noch gefragt: Emilia goes Hyrox? Im November bist du dein erstes Race gelaufen. Dazwischen lagen Training mit dem Weltmeister Tim Wenisch, ein Community-Event in Düsseldorf und ganz viele Leute, die dich auf dem Weg begleitet haben. Genau so wolltest du das im Januar: Sport als Positionierung, und deine Community nicht nur als Publikum, sondern mittendrin. Das passt auch perfekt zu adidas. Und für 2027 wird daraus deine Serie HYROX mit Community.",
+  "Neue Bühnen": "Du hast dieses Jahr außerdem gezeigt, dass du mehr kannst als kurze Clips. Du hast den 99-Laps-Livestream moderiert, eine ganze Nacht live. Du hostest deine eigenen Events mit ALL IN. Und du hast deine Community im August gefragt, ob du wieder YouTube machen sollst. Die Antwort war ja, und seit September bist du zurück. Im Januar hast du dir vorgenommen, mehr ungefiltert zu sprechen. Längere Formate sind genau dafür gemacht. Für 2027 geben wir YouTube einen festen Rhythmus, damit es richtig wachsen kann."
+ },
+ "explain": {
+  "Neue Bühnen": "Abonnent:innen: Menschen, die deinem YouTube-Kanal folgen. Die 51.700 sind der Stand vom 16. Dezember laut infludata."
+ }
+}
