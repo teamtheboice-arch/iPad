@@ -1,0 +1,43 @@
+{
+ "skill": "48b56b1a.26b71566",
+ "harness": "1.1",
+ "name": "Postfach Radar",
+ "prompt": "Großes iPhone-Widget mit allen Nachrichten, die auf mich warten, aus Gmail: gleichzeitig nach Priorität, Deadline und Zeit geordnet. Spam, Newsletter, automatische Update-Mails und Kalender-Einladungen ignorieren, nur wichtige Anliegen oder Mails, die eindeutig ein Mensch persönlich an mich geschrieben hat. Jede Mail im Kontext eingeordnet, mit vorgeschriebener Antwort in meinem Tone of Voice zum Übernehmen; Tippen öffnet die Mail, die Antwort liegt dort als Entwurf. Mails mit Deadline oder wichtigem Datum farblich markiert (rot heute/überfällig, orange bald, blau diese Woche).",
+ "look": {
+  "level": 2,
+  "style": "Priority stack",
+  "idea": "Welche Mail zuerst, bis wann, was antworten",
+  "hero": "Die dringendste Mail mit fertigem Antwortentwurf, darunter Zeilen mit Prioritäts-Balken",
+  "archetype": "color-coded list",
+  "palette": "kühles Hellgrau, Tinte, blauer Akzent, rot und orange für Fristen",
+  "type": "rounded, Titel 17, Zeilen 13 über 13"
+ },
+ "hosts": [
+  "mail.google.com"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Gmail",
+  "tools": [
+   "search_threads",
+   "get_thread",
+   "create_draft"
+  ],
+  "reads": [
+   "search_threads"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 60
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}

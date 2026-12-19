@@ -1,0 +1,7 @@
+# Enthalten Auszüge aus echten Mails oder sind Prüf-Ausgaben: nicht committen.
+replies.json
+preview.json
+index.html
+*.svg
+kept
+start.js
