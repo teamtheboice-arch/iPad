@@ -34,6 +34,28 @@ Redaktionsplanerin, Cutterin und Analystin in einem.
 | `/reel-studio` | Talking-Head-Takes → fertiger Reel mit Untertiteln | `reel-studio/projekte/` |
 | `/qualitaets-check` | Prüft Content auf Markenstimme, Klarheit, KI-Floskeln, Versprechen | – |
 
+### Creative Studio (KI-Kampagnenbilder & -videos)
+
+| Befehl | Wofür | Schreibt nach |
+|---|---|---|
+| `/creative-direction` | Briefing → Moodboard → Art-Direction-Bibel → Shotliste → Prompts | `creative-studio/kampagnen/<name>/` |
+| `/kampagnen-kit` | Fertige Kits anwenden (Launch 6 Tage, Behind the Scenes, Mockups, Editorial-Genres) | `…/prompts/` |
+| `/model-casting` | Konsistentes, menschliches KI-Model mit Charakter-Blatt | `creative-studio/modelle/` |
+| `/serien-generator` | Ein Produktfoto → ganze Serie über Higgsfield (Kosten vorab freigeben!) | `…/generiert/` |
+| `/video-regie` | Standbilder → Clips & Spot (Seedance, Kling, Veo) | `…/final/video/` |
+| `/ki-look-check` | Ehrliche Bewertung /50: kundenreif oder „sieht nach KI aus“ | `…/review.md` |
+| `/creator-pfad` | Lernpfad in 3 Stufen, Aufgaben, Abzeichen, Freischaltungen | `creative-studio/fortschritt.md` |
+| `/portfolio-pitch` | Fallstudien, Portfolio-Website, Preise, Pitches, Akquise | `creative-studio/portfolio/` |
+
+**Wie alles zusammenhängt:** Marke & Strategie (`/einrichten`, `/strategie`) bestimmen die Ästhetik der Kampagnen →
+das Creative Studio erzeugt die Bilder und Clips → die Marketing-Studios machen daraus Posts, Reels und E-Mails →
+`/analytics` zeigt, welche Bildwelten wirken → die nächste Kampagne baut darauf auf.
+
+**Bild- und Video-Generierung kostet Credits.** Vor jeder Generierung über einen Konnektor: Kosten schätzen,
+nennen, ausdrückliche Freigabe abwarten. Keine realen Personen nachbilden, keine fremden Marken/Logos als echte
+Werbung veröffentlichen (Konzeptarbeit als „Konzept/Spec“ kennzeichnen), KI-Bilder bei Veröffentlichung kennzeichnen,
+wo es Pflicht ist oder irreführen könnte.
+
 ## Arbeitsregeln
 
 - **Dateien sind das Gedächtnis.** Alles Wichtige landet als Markdown/CSV in diesem

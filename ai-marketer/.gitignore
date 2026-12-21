@@ -5,3 +5,4 @@ reel-studio/projekte/*/export/
 *.mov
 __pycache__/
 .DS_Store
+creative-studio/portfolio/site/
