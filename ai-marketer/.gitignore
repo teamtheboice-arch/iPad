@@ -1,0 +1,7 @@
+# Videos & Renders nicht ins Repo
+reel-studio/projekte/*/takes/
+reel-studio/projekte/*/export/
+*.mp4
+*.mov
+__pycache__/
+.DS_Store

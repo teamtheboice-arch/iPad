@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein AI Marketer – Dashboard</title>
+<style>
+  :root{--bg:#f6f3ee;--card:#fffdf9;--ink:#1d1b18;--mut:#7a7368;--line:#e6dfd3;--acc:#b5532f;--acc2:#2f6f62;--warn:#c9922e}
+  @media (prefers-color-scheme:dark){:root{--bg:#161412;--card:#1f1c19;--ink:#f1ece4;--mut:#a39a8c;--line:#35302a;--acc:#e07a52;--acc2:#5fb3a1}}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;padding:28px 32px 8px}
+  h1{font:600 28px/1.1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.01em}
+  h1 small{display:block;font:500 13px/1.6 ui-sans-serif,system-ui;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+  h2{font:600 13px/1 ui-sans-serif,system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 14px}
+  main{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;padding:16px 32px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .s12{grid-column:span 12}.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}
+  @media (max-width:900px){.s8,.s4,.s6{grid-column:span 12}main,header{padding-left:16px;padding-right:16px}}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  button,label.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer}
+  button:hover,label.btn:hover{border-color:var(--acc)}
+  button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+  input[type=file]{display:none}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .kpi{padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+  .kpi b{display:block;font:600 26px/1.1 Georgia,serif;margin:4px 0}
+  .kpi span{font-size:13px;color:var(--mut)}
+  .kpi .up{color:var(--acc2)}.kpi .down{color:var(--acc)}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  @media (max-width:700px){.week{grid-template-columns:1fr}}
+  .day{min-height:120px;border:1px solid var(--line);border-radius:10px;padding:8px}
+  .day.today{border-color:var(--acc)}
+  .day h3{margin:0 0 6px;font-size:12px;color:var(--mut);font-weight:600}
+  .post{font-size:13px;border-left:3px solid var(--acc2);padding:4px 8px;margin:6px 0;background:color-mix(in srgb,var(--acc2) 8%,transparent);border-radius:0 6px 6px 0}
+  .post i{display:block;font-style:normal;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+  .post.entwurf{border-color:var(--mut)}.post.freigegeben{border-color:var(--warn)}.post.live{border-color:var(--acc)}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .pipe div{border:1px solid var(--line);border-radius:10px;padding:12px 6px}
+  .pipe b{font:600 24px Georgia,serif;display:block}
+  .pipe span{font-size:12px;color:var(--mut)}
+  .bar{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+  .bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+  .bar .t i{display:block;height:100%;background:var(--acc2);border-radius:6px}
+  .bar .v{text-align:right;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--mut);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .empty{color:var(--mut);font-size:14px;padding:10px 0}
+  .drop{outline:2px dashed var(--acc);outline-offset:-8px}
+  footer{padding:0 32px 30px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1><small>Mein AI Marketer</small>Dashboard</h1>
+  <div class="btns">
+    <label class="btn">Kalender laden<input type="file" id="fK" accept=".csv"></label>
+    <label class="btn">Metriken laden<input type="file" id="fM" accept=".csv"></label>
+    <button id="demo">Beispieldaten</button>
+    <button id="clear">Zurücksetzen</button>
+  </div>
+</header>
+<main>
+  <section class="card s12"><h2>Letzte 7 Tage vs. davor</h2><div class="kpis" id="kpis"></div></section>
+  <section class="card s8"><h2>Diese & nächste Woche</h2><div id="weeks"></div></section>
+  <section class="card s4"><h2>Pipeline</h2><div class="pipe" id="pipe"></div>
+    <h2 style="margin-top:22px">Säulen-Mix (geplant)</h2><div id="mix"></div></section>
+  <section class="card s6"><h2>Engagement nach Format</h2><div id="fmt"></div></section>
+  <section class="card s6"><h2>Engagement nach Hook-Typ</h2><div id="hook"></div></section>
+  <section class="card s12"><h2>Top-Posts (30 Tage)</h2><div id="top"></div></section>
+</main>
+<footer>Lädt <code>kalender/kalender.csv</code> und <code>analytics/metriken.csv</code> aus deinem AI-Marketer-Ordner (Datei wählen oder hierher ziehen). Alles bleibt lokal im Browser gespeichert.</footer>
+<script>
+const $=s=>document.querySelector(s);
+const DAY=864e5, fmtN=n=>n==null?'–':Math.round(n).toLocaleString('de-DE'), pct=n=>n==null?'–':n.toFixed(1).replace('.',',')+' %';
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i++}else if(c=='"')q=false;else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const [h,...b]=rows.filter(r=>r.some(x=>x.trim()));
+  return b.map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||'').trim()])));
+}
+const num=v=>{if(v==null||v==='')return null;v=String(v);if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');const n=+v;return isNaN(n)?null:n};
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch{return[]}};
+let K=load('aim-kalender'), M=load('aim-metriken');
+
+function enrich(r){const reach=num(r.reichweite)??num(r.aufrufe);
+  const inter=['likes','kommentare','geteilt','gespeichert'].reduce((s,k)=>s+(num(r[k])||0),0);
+  return {...r,_reach:reach,_eng:reach?inter/reach*100:null,_save:reach&&num(r.gespeichert)!=null?num(r.gespeichert)/reach*100:null}}
+
+function kpis(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const a=iso(new Date(today-6*DAY)),b=iso(new Date(today-13*DAY)),t=iso(today);
+  const cur=M.filter(r=>r.datum>=a&&r.datum<=t),prev=M.filter(r=>r.datum>=b&&r.datum<a);
+  const sum=(rs,k)=>rs.reduce((s,r)=>s+(num(r[k])||0),0);
+  const items=[['reichweite','Reichweite'],['follows','Neue Follower'],['gespeichert','Gespeichert'],['geteilt','Geteilt'],['link_klicks','Link-Klicks'],['verkaeufe','Verkäufe']];
+  $('#kpis').innerHTML=items.map(([k,l])=>{const c=sum(cur,k),p=sum(prev,k);
+    const ch=p?((c-p)/p*100):null;
+    return `<div class="kpi"><span>${l}</span><b>${fmtN(c)}</b><span class="${ch==null?'':ch>=0?'up':'down'}">${ch==null?'—':(ch>=0?'▲ ':'▼ ')+Math.abs(ch).toFixed(0)+' %'}</span></div>`}).join('')
+    + `<div class="kpi"><span>Posts</span><b>${cur.length}</b><span>vorher ${prev.length}</span></div>`;
+}
+function weeks(){
+  const d=new Date();d.setHours(0,0,0,0);const mon=new Date(d-((d.getDay()+6)%7)*DAY);
+  const names=['Mo','Di','Mi','Do','Fr','Sa','So'];let html='';
+  for(let w=0;w<2;w++){html+='<div class="week" style="margin-bottom:8px">';
+    for(let i=0;i<7;i++){const day=new Date(mon.getTime()+(w*7+i)*DAY),k=iso(day);
+      const posts=K.filter(p=>p.datum===k).sort((a,b)=>(a.uhrzeit||'').localeCompare(b.uhrzeit||''));
+      html+=`<div class="day ${k===iso(d)?'today':''}"><h3>${names[i]} ${day.getDate()}.${day.getMonth()+1}.</h3>${posts.map(p=>`<div class="post ${p.status}" title="${p.datei||''}"><i>${p.uhrzeit||''} · ${p.format||''} · ${p.status||''}</i>${p.titel||''}</div>`).join('')}</div>`}
+    html+='</div>'}
+  $('#weeks').innerHTML=K.length?html:'<p class="empty">Noch kein Kalender geladen. Lade <code>kalender/kalender.csv</code> oder sag in Claude <code>/kalender</code>.</p>';
+}
+function pipe(){const st=['entwurf','freigegeben','geplant','live'];
+  $('#pipe').innerHTML=st.map(s=>`<div><b>${K.filter(p=>p.status===s).length}</b><span>${s}</span></div>`).join('');
+  const t=iso(new Date()),up=K.filter(p=>p.datum>=t);const by={};up.forEach(p=>by[p.saeule||'–']=(by[p.saeule||'–']||0)+1);
+  bars('#mix',Object.entries(by).map(([k,v])=>[k,v/up.length*100]),v=>Math.round(v)+' %','Keine geplanten Posts.');
+}
+function bars(sel,data,f,empty){const max=Math.max(...data.map(d=>d[1]||0),1);
+  $(sel).innerHTML=data.length?data.sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><span>${k}</span><div class="t"><i style="width:${(v||0)/max*100}%"></i></div><span class="v">${f(v)}</span></div>`).join(''):`<p class="empty">${empty}</p>`}
+function groups(key){const g={};M.map(enrich).forEach(r=>{(g[r[key]||'–']??=[]).push(r)});
+  return Object.entries(g).map(([k,rs])=>{const v=rs.map(r=>r._eng).filter(x=>x!=null);return [`${k} (${rs.length})`,v.length?v.reduce((a,b)=>a+b)/v.length:null]})}
+function topPosts(){const lim=iso(new Date(Date.now()-30*DAY));
+  const rs=M.map(enrich).filter(r=>r.datum>=lim).sort((a,b)=>(b._eng||0)-(a._eng||0)).slice(0,8);
+  $('#top').innerHTML=rs.length?`<table><tr><th>Datum</th><th>Titel</th><th>Format</th><th>Säule</th><th>Hook</th><th class="n">Reichweite</th><th class="n">Engagement</th><th class="n">Speichern</th></tr>${rs.map(r=>`<tr><td>${r.datum}</td><td>${r.titel}</td><td>${r.format}</td><td>${r.saeule}</td><td>${r.hook_typ||''}</td><td class="n">${fmtN(r._reach)}</td><td class="n">${pct(r._eng)}</td><td class="n">${pct(r._save)}</td></tr>`).join('')}</table>`:'<p class="empty">Noch keine Metriken. Sag in Claude <code>/analytics</code> und gib deine Zahlen oder Screenshots.</p>'}
+function render(){kpis();weeks();pipe();
+  bars('#fmt',groups('format'),pct,'Noch keine Metriken.');bars('#hook',groups('hook_typ'),pct,'Noch keine Metriken.');topPosts()}
+
+function ingest(text,name){const rows=parseCSV(text);if(!rows.length)return;
+  if('uhrzeit' in rows[0]||'status' in rows[0]){K=rows;localStorage.setItem('aim-kalender',JSON.stringify(K))}
+  else{M=rows;localStorage.setItem('aim-metriken',JSON.stringify(M))}render()}
+for(const id of ['#fK','#fM'])$(id).addEventListener('change',e=>{const f=e.target.files[0];f&&f.text().then(t=>ingest(t,f.name))});
+document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});
+document.addEventListener('dragleave',()=>document.body.classList.remove('drop'));
+document.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');[...e.dataTransfer.files].forEach(f=>f.text().then(t=>ingest(t,f.name)))});
+$('#clear').onclick=()=>{localStorage.removeItem('aim-kalender');localStorage.removeItem('aim-metriken');K=[];M=[];render()};
+$('#demo').onclick=()=>{const d=o=>iso(new Date(Date.now()+o*DAY));
+  const fm=['reel','karussell','story','reel','karussell','reel','story','reel','karussell','reel','reel','karussell'];
+  const sa=['Reichweite','Vertrauen','Verkauf','Meinung'],hk=['fehler','liste','frage','gegen-den-strom','story'];
+  M=Array.from({length:12},(_,i)=>{const r=4000+((i*7919)%14000);return{datum:d(-i-1),plattform:'instagram',format:fm[i],saeule:sa[i%4],titel:['3 Fehler beim Posten','Wochenplan in 10 Min','Freebie-Sequenz','Jeden Tag posten ist überbewertet','Hooks, die stoppen','Mein Setup für Reels','Umfrage: dein größtes Problem','Vorher/Nachher Profil','5 Caption-Formeln','Warum Reichweite nicht alles ist','So drehe ich 4 Reels in 45 Min','Mythen über den Algorithmus'][i],hook_typ:hk[i%5],reichweite:r,likes:Math.round(r*(.03+(i%4)*.01)),kommentare:Math.round(r*.004),geteilt:Math.round(r*(.005+(i%3)*.004)),gespeichert:Math.round(r*(fm[i]=='karussell'?.07:.015)),follows:Math.round(r*.008),link_klicks:i%3*6,verkaeufe:i%5==0?1:0}});
+  K=[[0,'09:00','reel','Reichweite','Der größte Fehler bei Reels','geplant'],[1,'18:00','karussell','Vertrauen','Mein Content-System','geplant'],[2,'12:00','story','Verkauf','Freebie: Wochenplan-Vorlage','freigegeben'],[3,'09:00','reel','Meinung','Weniger posten, mehr verkaufen','entwurf'],[5,'10:00','karussell','Vertrauen','7 Hooks zum Speichern','entwurf'],[-1,'09:00','reel','Reichweite','3 Fehler beim Posten','live'],[8,'09:00','reel','Reichweite','Algorithmus-Mythen','entwurf']]
+    .map(([o,u,f,s,t,st])=>({datum:d(o),uhrzeit:u,plattform:'instagram',format:f,saeule:s,titel:t,status:st}));
+  render()};
+render();
+</script>
+</body>
+</html>
