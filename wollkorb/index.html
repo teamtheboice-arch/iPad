@@ -107,6 +107,8 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 .tick .t{padding:20px 24px;display:grid;gap:7px}.tick a{color:#fff;font-weight:700}
 @media(max-width:560px){.tick{grid-template-columns:1fr}.tick .d{padding:14px;font-size:36px;border-right:0;border-bottom:4px dashed var(--bg)}.tick .t{padding:16px}}
 .place{padding:16px 0;border-top:2px solid var(--line);display:grid;gap:3px;align-content:start}
+#map{max-width:720px;margin:0 auto 22px}#map svg{width:100%;display:block}#map text{font:700 18px Figtree,sans-serif;fill:var(--ink)}#map .s{font-weight:500;font-size:15px;fill:var(--soft)}#map .tw{cursor:pointer}#map p{text-align:center}#event>br{line-height:16px}
+@media(max-width:560px){#map{margin-inline:-12px}#map text{font-size:23px}#map .s{font-size:21px}}
 /* Lernen */
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px 20px}
 .vid .im{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--pink);position:relative}
@@ -165,7 +167,7 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <div id="res" aria-live="polite" style="margin-top:20px"></div></div></div>
 <div class="pink2"><div class="w band" id="event"></div></div>
 <div class="w band"><div class="top"><h2>Gemerkte Angebote</h2></div><div class="seg" id="fseg"></div><div class="grid" id="finds"></div></div>
-<div class="pink2"><div class="w band"><div class="top"><div><h2>Läden in deiner Nähe</h2><p class="soft" id="placeinfo"></p></div></div><div class="seg" id="sseg"></div><div class="grid" id="places"></div></div></div></section>
+<div class="pink2"><div class="w band"><div class="top"><div><h2>Läden in deiner Nähe</h2><p class="soft" id="placeinfo"></p></div></div><div class="seg" id="rseg"></div><div id="map"></div><div class="seg" id="sseg"></div><div class="grid" id="places"></div></div></div></section>
 
 <section class="view" id="v-lernen">
 <div class="pink"><div class="w band"><div class="top"><div><h1>Schau dir an, wie es geht</h1><p id="prog"></p></div></div>
@@ -179,6 +181,6 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <input type="file" id="scanfile" accept="image/*" hidden>
 <div id="toast" role="status" hidden></div>
 <script src="draw.js"></script>
-<script src="app.js"></script>
+<script src="orte.js"></script><script src="app.js"></script>
 </body>
 </html>

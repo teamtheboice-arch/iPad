@@ -4,7 +4,10 @@ const https = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) ? n : 0; };
 const de = (n, d = 1) => Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: d });
 const img = p => /^img\/[a-z0-9-]+\.jpg$/.test(p || '') ? p : /^[\w-]+$/.test(p || '') ? '/_blob/' + p : '';
-const S = { yarn: null, projects: null, stash: null, finds: null, places: null, done: {}, view: 'wolle', f: { y: '', p: '', m: '', f: '', s: '', l: 'anschlag' }, open: null, results: null };
+// Eigene Orte (Startpunkt, Ortsmitten, Region) stehen in orte.js, nicht im Repo
+const ORTE = window.ORTE || { home: [0, 0], homeName: '', label: '', towns: {}, reg: {} }, HOME = ORTE.home, TOWNS = ORTE.towns;
+const REG = { ...ORTE.reg, berlin: ['Berlin', 'Wollläden, die gerade schließen: in Berlin keiner gefunden, Stand 27.12.2026.', 'Berlin'] };
+const S = { yarn: null, projects: null, stash: null, finds: null, places: null, done: {}, view: 'wolle', f: { y: '', p: '', m: '', f: '', s: '', t: '', r: Object.keys(REG)[0], l: 'anschlag' }, open: null, results: null };
 let db, sample, assets, ctl;
 
 /* ---------- Feste Listen ---------- */
@@ -19,6 +22,8 @@ const LEVEL = ['', 'Zum Anfangen', 'Machbar', 'Fordernd', 'Für später'];
 const COLORS = [['#3d4fa8', 'Kornblume'], ['#8fb4e8', 'Himmelblau'], ['#f7a8b8', 'Rosa'], ['#c4122f', 'Kirschrot'], ['#e9dcc4', 'Creme'], ['#8a6a55', 'Braun'], ['#6f9a4c', 'Grün'], ['#8d92a3', 'Grau']];
 const FCAT = [['wolle', 'Wolle'], ['stoff', 'Stoff'], ['nadeln', 'Werkzeug'], ['deko', 'Perlen, Bänder']];
 const SCAT = [['wolle', 'Wolle'], ['stoff', 'Stoff'], ['deko', 'Perlen, Bänder'], ['raeumung', 'Räumung, Umzug']];
+const km = t => Math.hypot((TOWNS[t][1] - HOME[0]) * 111.2, (TOWNS[t][2] - HOME[1]) * 69.4);
+const reg = p => p.region || 'berlin';
 const BASIC = [['rundnadel', 'Rundnadel 3,5 mm', '60 cm, für das Halstuch', '#3d4fa8'], ['rundnadel', 'Rundnadel 5 mm', '80 cm, für Pullover', '#f7a8b8'], ['marker', 'Maschenmarkierer', 'Metall zum Stricken, Plastik zum Häkeln', '#c4122f'], ['haekelnadel', 'Häkelnadel 4 mm', 'rettet gefallene Maschen', '#8fb4e8'], ['sonst', 'Wollnadel, Schere', 'zum Fäden vernähen', '#6f9a4c']];
 const LES = [
   { id: 'anschlag', t: 'Maschen anschlagen', book: 'Maschenanschlag, Kreuzanschlag', s: [['c1', 'Fadenende abmessen: etwa dreimal so lang wie das Strickstück breit wird.'], ['c2', 'Anfangsschlinge auf die Nadel, locker anziehen.'], ['c3', 'Fadenende über den Daumen, Knäuelfaden über den Zeigefinger.'], ['c4', 'Nadel: 1 unter den Daumenfaden, 2 Zeigefingerfaden holen, 3 zurück durch die Daumenschlinge. Daumen raus, festziehen.']] },
@@ -97,13 +102,22 @@ function drawFinds() {
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function drawPlaces() {
   const l = S.places; if (!l) return $('places').innerHTML = wait;
-  const ev = l.filter(p => p.kind === 'markt' && (!p.end || p.end >= today()));
+  const ev = l.filter(p => p.kind === 'markt' && (!p.end || p.end >= today())).sort((a, b) => (reg(b) === S.f.r) - (reg(a) === S.f.r) || (a.end < b.end ? -1 : 1));
   $('event').parentElement.hidden = !ev.length;
-  $('event').innerHTML = ev.map(e => `<div class="tick"><div class="d">${esc(e.day)}<span>${esc(e.month)}</span></div><div class="t"><h2>${esc(e.name)}</h2><p>${esc(e.hours)}</p><p>${esc(e.address)}</p><p>${esc(e.note)}</p><p class="row">${https(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Zur Festivalseite</a>` : ''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.address)}" target="_blank" rel="noopener">Karte</a></p></div></div>`).join('<br>');
-  const s = l.filter(p => p.kind !== 'markt'), cats = p => [...(p.cats || []), ...(p.kind === 'raeumung' ? ['raeumung'] : [])];
+  $('event').innerHTML = ev.map(e => `<div class="tick"><div class="d">${esc(e.day)}<span>${esc(e.month)}</span></div><div class="t"><h2>${esc(e.name)}</h2><p>${esc(e.hours)}</p><p>${esc(e.address)}</p><p>${esc(e.note)}</p><p class="row">${https(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Zur Webseite</a>` : ''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.address)}" target="_blank" rel="noopener">Karte</a></p></div></div>`).join('<br>');
+  const near = l.filter(p => p.kind !== 'markt' && reg(p) === S.f.r), s = near.filter(p => !S.f.t || p.town === S.f.t), cats = p => [...(p.cats || []), ...(p.kind === 'raeumung' ? ['raeumung'] : [])];
+  seg('rseg', Object.entries(REG).map(([k, v]) => [k, v[0]]), S.f.r); drawMap(near);
+  if (S.f.s && !s.some(p => cats(p).includes(S.f.s))) S.f.s = '';
   seg('sseg', [['', 'Alle'], ...SCAT.filter(c => s.some(p => cats(p).includes(c[0])))], S.f.s);
-  $('placeinfo').textContent = 'Wollläden, die gerade schließen: in Berlin keiner gefunden, Stand 27.12.2026. Neu prüfen: oben „Läden: Räumung, Schließung“ wählen.';
-  $('places').innerHTML = s.filter(p => !S.f.s || cats(p).includes(S.f.s)).sort((a, b) => (a.kind === 'raeumung' ? 0 : 1) - (b.kind === 'raeumung' ? 0 : 1) || num(a.ord) - num(b.ord)).map(p => `<article class="place">${p.kind === 'raeumung' ? `<span class="miss">${esc(p.flag || 'Räumung')}</span>` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.address)}</p>${p.hours ? `<p class="soft">${esc(p.hours)}</p>` : ''}<p>${esc(p.note)}</p><p class="row">${https(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Webseite</a>` : ''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' ' + p.address)}" target="_blank" rel="noopener">Karte</a></p></article>`).join('');
+  $('placeinfo').textContent = REG[S.f.r][1] + ' Neu prüfen: oben „Läden: Räumung, Schließung“ wählen.';
+  $('places').innerHTML = s.filter(p => !S.f.s || cats(p).includes(S.f.s)).sort((a, b) => (a.kind === 'raeumung' ? 0 : 1) - (b.kind === 'raeumung' ? 0 : 1) || num(a.ord) - num(b.ord)).map(p => `<article class="place">${p.kind === 'raeumung' ? `<span class="miss">${esc(p.flag || 'Räumung')}</span>` : ''}<h3>${esc(p.name)}</h3><p>${esc(p.address)}${TOWNS[p.town] ? `<span class="soft" style="white-space:nowrap">, etwa ${de(km(p.town), 0)} km</span>` : ''}</p>${p.hours ? `<p class="soft">${esc(p.hours)}</p>` : ''}<p>${esc(p.note)}</p><p class="row">${https(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Webseite</a>` : ''}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name + ' ' + p.address)}" target="_blank" rel="noopener">Karte</a></p></article>`).join('');
+}
+function drawMap(l) {
+  const on = Object.keys(TOWNS).filter(t => l.some(p => p.town === t)); $('map').hidden = !on.length; if (!on.length) return;
+  const X = n => 250 + (n - HOME[1]) * 69.4 * 21, Yy = n => 330 - (n - HOME[0]) * 111.2 * 21;
+  const kids = on.map(t => { const [n, la, lo, right] = TOWNS[t], x = X(lo), y = Yy(la), c = l.filter(p => p.town === t).length, act = S.f.t === t, k = 17 + Math.min(c, 4) * 3;
+    return `<g class="tw" data-t="${t}" role="button" tabindex="0" aria-pressed="${act}" aria-label="${n}, ${c} ${c === 1 ? 'Laden' : 'Läden'}"><circle cx="${x}" cy="${y}" r="40" fill="transparent"/>${act ? `<circle cx="${x}" cy="${y}" r="${k + 6}" fill="var(--ink)"/>` : ''}${ball(x, y, k, act ? '#c4122f' : '#3d4fa8')}<text x="${x + (right ? k + 9 : -k - 9)}" y="${y - 1}" text-anchor="${right ? 'start' : 'end'}">${n}</text><text class="s" x="${x + (right ? k + 9 : -k - 9)}" y="${y + 17}" text-anchor="${right ? 'start' : 'end'}">${c} ${c === 1 ? 'Laden' : 'Läden'}, ${de(km(t), 0)} km</text></g>`; }).join('');
+  $('map').innerHTML = `<svg viewBox="-120 50 770 500" role="group" aria-label="Karte rund um ${ORTE.label}">${[5, 10].map(d => `<circle cx="250" cy="330" r="${d * 21}" fill="${d === 5 ? 'var(--bg)' : 'none'}" fill-opacity=".55" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 7"/><text class="s" x="${250 - d * 21 * .72}" y="${330 - d * 21 * .72 - 6}" text-anchor="end">${d} km</text>`).join('')}<path d="M250 312 l17 15 h-5 v17 h-24 v-17 h-5z" fill="var(--red)"/><text x="250" y="364" text-anchor="middle">${ORTE.homeName}</text>${kids}</svg><p class="soft sm">Ort antippen zum Filtern. Luftlinie, ungefähr.</p>`;
 }
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
 function drawLessons() {
@@ -185,7 +199,7 @@ const WHY = e => ({ not_granted: 'Claude darf hier noch nicht suchen. Seite neu 
 $('find').onsubmit = async e => {
   e.preventDefault(); if (ctl) return ctl.abort(); if (!sample) return $('res').textContent = 'Die Live-Suche läuft nur in der Claude-App, angemeldet.';
   const cat = $('q-cat').value, p = S.projects?.find(x => x.id === $('q-proj').value), text = $('q-text').value.slice(0, 120), city = $('q-city').value.slice(0, 60) || 'Berlin';
-  const what = { wolle: 'hochwertige Strickwolle (Naturfasern wie Merino, Alpaka, Mohair, Baumwolle) im Sale, Restposten, Lagerverkauf oder Ausverkauf', stoff: 'hochwertige Stoffe zum Nähen im Sale, als Restposten, Coupons oder Lagerverkauf', nadeln: 'Stricknadeln, Rundnadel-Sets, Häkelnadeln oder Nähzubehör von guten Marken im Angebot', deko: 'Perlen, Bänder, Borten, Spitze und Knöpfe im Sale oder als Restposten', laeden: `Woll-, Stoff-, Handarbeits- oder Kurzwarenläden in ${city} und Umgebung, die schließen, umziehen oder Räumungsverkauf, Lagerverkauf oder Markttermine haben` }[cat];
+  const what = { wolle: 'hochwertige Strickwolle (Naturfasern wie Merino, Alpaka, Mohair, Baumwolle) im Sale, Restposten, Lagerverkauf oder Ausverkauf', stoff: 'hochwertige Stoffe zum Nähen im Sale, als Restposten, Coupons oder Lagerverkauf', nadeln: 'Stricknadeln, Rundnadel-Sets, Häkelnadeln oder Nähzubehör von guten Marken im Angebot', deko: 'Perlen, Bänder, Borten, Spitze und Knöpfe im Sale oder als Restposten', laeden: `Woll-, Stoff-, Handarbeits- oder Kurzwarenläden in ${city} und Umgebung (etwa 25 km), die schließen, umziehen oder Räumungsverkauf, Lagerverkauf oder Markttermine haben` }[cat];
   const pr = `Heute ist der ${today()}. Suche im Web nach: ${what}. Verkauf in oder nach Deutschland.${text ? ` Wunsch: ${text}.` : ''}${p ? ` Gedacht für das Projekt "${p.title}": ${[p.yarn, wn(p.weight), p.need ? `${p.need} m Lauflänge nötig` : '', p.needle].filter(Boolean).join(', ')}. Rechne in "note" aus, wie viele Knäuel nötig sind und was es zusammen kostet, wenn die Lauflänge bekannt ist.` : ''} Bevorzuge aktuelle, konkrete Angebote mit echtem Preisnachlass und vergleiche den Preis je 100 g. Nimm nur Treffer, die du in den Suchergebnissen wirklich gefunden hast, mit ihrer echten URL. Erfinde keine Preise: unbekannt bleibt "". Lieber wenige gute Treffer als unsichere. Antworte nur mit einem JSON-Array mit höchstens 8 Objekten, bestes zuerst: {"title":"Produkt oder Laden","shop":"Händler","price":"4,95 € / 50 g","was":"7,95 €","where":"Ort oder online","note":"höchstens 18 Wörter: warum gut, bis wann","url":"https://…"}. Nichts gefunden: [].`;
   ctl = new AbortController(); $('go').textContent = 'Stopp'; $('res').innerHTML = `<div class="row"><svg class="spin" viewBox="0 0 100 100">${ball(50, 50, 48, '#f7a8b8')}</svg><span>Sucht im Netz. Du kannst solange weiterblättern.</span></div>`;
   try {
@@ -220,6 +234,9 @@ on('basic', async d => { const b = BASIC[d.i]; if (await save(() => db.collectio
 on('way', d => projectDlg(d.id)); on('wallp', d => projectDlg(d.id));
 on('finds', d => { if (d.fav) upd('finds', d.fav, { fav: !S.finds.find(x => x.id === d.fav).fav }); if (d.del) { const x = S.finds.find(y => y.id === d.del); del('finds', x, 'Angebot'); } });
 for (const [id, k, fn] of [['yseg', 'y', drawYarn], ['pseg', 'p', drawProjects], ['mseg', 'm', drawStash], ['fseg', 'f', drawFinds], ['sseg', 's', drawPlaces], ['lseg', 'l', drawLessons]]) on(id, d => { const x = $(id).scrollLeft; S.f[k] = d.v; fn(); $(id).scrollLeft = x; $(id).querySelector(`[data-v="${d.v}"]`)?.focus({ preventScroll: true }); });
+on('rseg', d => { S.f.r = d.v; S.f.t = S.f.s = ''; $('q-city').value = REG[d.v][2]; try { localStorage.setItem('wk-ort', d.v); } catch {} drawPlaces(); $('rseg').querySelector(`[data-v="${d.v}"]`).focus({ preventScroll: true }); });
+const town = e => { const g = e.target.closest('.tw'); if (!g) return; const t = g.dataset.t; S.f.t = S.f.t === t ? '' : t; drawPlaces(); $('map').querySelector(`[data-t="${t}"]`)?.focus({ preventScroll: true }); };
+$('map').addEventListener('click', town); $('map').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); town(e); } });
 $('addY').onclick = () => form('yarn'); $('addM').onclick = () => form('stash'); $('addP').onclick = () => form('projects');
 const route = () => { const v = location.hash.slice(1), k = ['wolle', 'projekte', 'material', 'angebote', 'lernen'].includes(v) ? v : 'wolle'; S.view = k; document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + k)); document.querySelectorAll('nav a').forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); scrollTo(0, 0); };
 addEventListener('hashchange', route);
@@ -229,6 +246,7 @@ const QF = ['q-cat', 'q-text', 'q-city'];
 window.claude?.hot?.snapshot(() => ({ f: S.f, open: S.open, results: S.results, q: QF.map(i => $(i).value) }));
 async function start(st) {
   document.body.insertAdjacentHTML('afterbegin', DEFS);
+  try { const o = localStorage.getItem('wk-ort'); if (REG[o]) S.f.r = o; } catch {} $('q-city').value = REG[S.f.r][2];
   if (st?.f) Object.assign(S.f, st.f); if (st?.q) QF.forEach((i, n) => $(i).value = st.q[n] ?? $(i).value); if (st?.results) { S.results = st.results; drawResults(); }
   drawStatic(); drawLessons(); Object.values(draw).forEach(f => f()); route();
   const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
