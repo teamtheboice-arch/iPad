@@ -109,6 +109,22 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 .place{padding:16px 0;border-top:2px solid var(--line);display:grid;gap:3px;align-content:start}
 #map{max-width:720px;margin:0 auto 22px}#map svg{width:100%;display:block}#map text{font:700 18px Figtree,sans-serif;fill:var(--ink)}#map .s{font-weight:500;font-size:15px;fill:var(--soft)}#map .tw{cursor:pointer}#map p{text-align:center}#event>br{line-height:16px}
 @media(max-width:560px){#map{margin-inline:-12px}#map text{font-size:23px}#map .s{font-size:21px}}
+/* Eigene Anleitung, Knäuelbedarf */
+.big{font:400 22px/1.1 var(--pf)}.kn{display:block;font-weight:700}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.needs>p{grid-column:1/-1}
+.buy{background:var(--pink2);border-radius:14px;padding:10px 14px;grid-column:1/-1;margin-top:6px}div.buy{display:flex;gap:12px;align-items:center}.deal .buy .pile{height:60px;width:70px;flex:none}.onb .buy{color:var(--ink)}.pink2 .buy{background:var(--bg)}
+.gd{padding:22px clamp(18px,4vw,34px) 34px;display:grid;gap:24px}.gd>.b{justify-self:start}
+.gh{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.gh img,.gh .pile{width:150px;height:170px;object-fit:cover;border-radius:14px}.gh .seg{margin:10px -4px 4px}
+@media(max-width:560px){.gh{grid-template-columns:96px 1fr;gap:14px}.gh img,.gh .pile{width:96px;height:120px}}
+.gp{height:12px;border-radius:9px;background:var(--pink);overflow:hidden;margin:10px 0 4px}.gp span{display:block;height:100%;background:var(--red);transition:width .3s}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;border-block:2px solid var(--line);padding-block:16px}
+.gl{margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 26px}.gl dt{font-weight:700}.gl dt a{font-weight:500;margin-left:8px;display:inline-block;padding:4px 0}.gl dd{margin:2px 0 0}
+.gh h2{margin-bottom:6px}.gd .steps:not(.tx1){grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr))}.gd .steps{padding:0;list-style:none;margin-bottom:0;gap:26px 22px}.gd .steps li{display:flex;flex-direction:column}.gd .steps li.ok svg{opacity:.45}.gd .steps .chk{margin-top:auto;padding-top:6px}
+.gd .steps .tip::before{content:"Tipp: ";font-family:inherit;font-weight:700}.gd .steps.tx1{grid-template-columns:1fr;gap:4px}
+.inf{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.inf span{background:var(--pink);border-radius:99px;padding:3px 11px;font-size:14px;font-weight:700}
+.zus{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;align-items:start;margin-top:14px}.lay{width:100%;max-height:380px;border-radius:12px;background:light-dark(#e9ecfb,#2c2450)}
+.chart{margin-top:20px;overflow-x:auto}.chart svg{min-width:560px;width:100%;display:block}
+.sews{display:flex;flex-wrap:wrap;gap:20px;align-items:end;margin:14px 0}.sews figure{margin:0;flex:0 1 calc(var(--w)*17px)}.sews svg{width:100%;display:block}
 /* Lernen */
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:26px 20px}
 .vid .im{display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--pink);position:relative}
@@ -163,10 +179,10 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <label>Wofür<select id="q-proj"><option value="">Egal, zeig mir Gutes</option></select></label>
 <label>Material, Farbe, Marke<input id="q-text" placeholder="z. B. Mohair, blau" autocomplete="off"></label>
 <label>Stadt<input id="q-city" value="Berlin" autocomplete="off"></label>
-<button class="b p" id="go">Suchen</button></form>
+<button class="b p" id="go">Suchen</button></form><p id="needinfo" aria-live="polite" style="margin-top:14px"></p>
 <div id="res" aria-live="polite" style="margin-top:20px"></div></div></div>
 <div class="pink2"><div class="w band" id="event"></div></div>
-<div class="w band"><div class="top"><h2>Gemerkte Angebote</h2></div><div class="seg" id="fseg"></div><div class="grid" id="finds"></div></div>
+<div class="w band"><div class="top"><h2>Gemerkte Angebote</h2><label style="width:min(100%,300px)">Knäuel umrechnen für<select id="f-proj"></select></label></div><div class="seg" id="fseg"></div><div class="grid" id="finds"></div></div>
 <div class="pink2"><div class="w band"><div class="top"><div><h2>Läden in deiner Nähe</h2><p class="soft" id="placeinfo"></p></div></div><div class="seg" id="rseg"></div><div id="map"></div><div class="seg" id="sseg"></div><div class="grid" id="places"></div></div></div></section>
 
 <section class="view" id="v-lernen">
@@ -181,6 +197,6 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <input type="file" id="scanfile" accept="image/*" hidden>
 <div id="toast" role="status" hidden></div>
 <script src="draw.js"></script>
-<script src="orte.js"></script><script src="app.js"></script>
+<script src="orte.js"></script><script src="guides.js"></script><script src="app.js"></script>
 </body>
 </html>

@@ -103,7 +103,7 @@ const F = {
   b2: frame(cloth + cord('M118 128 C115 90 118 50 132 50', NEW, NEWd) + needle(260, 62, 98, 62, RC) + cord('M132 50 C146 50 149 90 146 128', NEW, NEWd) + cord('M168 128 C160 100 130 96 112 74 C100 56 96 36 112 34 C130 32 150 80 192 128') + needle(20, 20, 118, 48) + arrow('M182 74 Q150 14 92 22'), 'Erste Masche über die zweite heben'),
   b3: frame(cloth + `<g>${[190, 216].map(x => cord(`M${x - 18} 122 Q${x - 6} 108 ${x + 10} 122`)).join('')}</g>` + cord('M118 128 C115 90 118 50 132 50', NEW, NEWd) + needle(260, 62, 98, 62, RC) + cord('M132 50 C146 50 149 90 146 128', NEW, NEWd) + needle(-20, 62, 70, 62) + cord('M46 128 C42 90 44 50 56 50') + tx(196, 96, 'Rand') + tx(132, 34, '1 bleibt'), 'Eine Masche bleibt, weiter bis zum Ende')
 };
-const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="pf" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><clipPath id="low"><path d="M152 80H300V200H100z"/></clipPath></defs></svg>`;
+const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="pf" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="pr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4122f"/></marker><clipPath id="low"><path d="M152 80H300V200H100z"/></clipPath></defs></svg>`;
 
 /** Musterprobe: fn(col,row) → 1 = V (rechts), 0 = Knötchen (links) */
 function swatch(fn, c = '#5b6ccb') {
