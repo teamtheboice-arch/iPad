@@ -41,11 +41,11 @@ const FAB = (() => {
   function cloth(ys, kind, g, W, H, seed, stripe) {
     const CM = W / 8, k1 = W / 920, D = dice(seed), { out: ps, w, h } = paths(kind, g, W, H, CM, D), WX = noise(D, W, H, 150 * k1), WY = noise(D, W, H, 130 * k1);
     const Y = ys.map(y => ({ ...y, rgb: rgb(y.c), rgb2: y.c2 ? rgb(y.c2) : null, spc: (y.sp || []).map(rgb), fz: y.tex === 'flauschig', gl: y.tex === 'glitzer', pa: y.tex === 'pailletten' }));
-    const strands = Y.flatMap(y => Array(stripe ? 1 : y.n).fill(y));
+    const rep = l => l.flatMap(y => Array(y.n).fill(y)), M = Y.filter(y => y.to == null), rows = stripe ? M.map((y, k) => rep([y, ...Y.filter(q => q.to === k || q.to === 'all')])) : null, strands = stripe ? rows.flat() : rep(Y);
     const RGB = new Float32Array(W * H * 3), Z = new Float32Array(W * H).fill(-1e9), L = [-.421, -.622, .662], fuzz = [], T = D.T;
     for (const { P, R, pr, r, s0 } of ps) {
       const ln = [0, 2, 4].reduce((a, i) => a + Math.hypot(P[i + 2] - P[i], P[i + 3] - P[i + 1]), 0), nt = Math.max(6, ln * 1.5 | 0), nu = Math.max(5, R * 3.2 | 0);
-      const use = stripe ? [strands[((r >> 2) % strands.length + strands.length) % strands.length]] : strands, n = use.length, sum = use.reduce((a, y) => a + y.w, 0), cut = []; let acc = 0; for (const y of use) cut.push(acc += y.w / sum);
+      const use = stripe ? rows[((r >> 2) % rows.length + rows.length) % rows.length] : strands, n = use.length, sum = use.reduce((a, y) => a + y.w, 0), cut = []; let acc = 0; for (const y of use) cut.push(acc += y.w / sum);
       const nc = Math.max(3, ln / (R * 1.3) | 0), cols = use.map(y => Array.from({ length: nc }, () => {
         let b = y.rgb2 && Math.sin(s0 / (CM * 9)) > 0 ? y.rgb2 : y.rgb; if (y.spc.length > 1) { b = b.map(v => v + (255 - v) * .22); if (D.u() < .27) b = y.spc[D.u() * y.spc.length | 0]; } const a = y.mel || 4, m = D.n(0, a); return b.map(v => v + m + D.n(0, a * .1)); }));
       const nep = use.map(y => y.spc.length === 1 && D.u() < .16 ? [D.u(), D.r(-.6, .6)] : null), off = D.u() * 8192 | 0;
@@ -109,7 +109,8 @@ const FAB = (() => {
   }
   return (spec, W = 920) => {
     const H = Math.round(W * 14 / 23), y = spec.y, seed = 7; if (!y.length) return cv(W, H);
-    if (spec.mode === 'teile' && y.length > 1) { const C = cv(W, H), x = C.getContext('2d'); y.forEach((q, i) => { const a = Math.round(W * i / y.length), b = Math.round(W * (i + 1) / y.length); x.drawImage(cloth([q], spec.kind, spec.g[i], W, H, seed + i, 0), a, 0, b - a, H, a, 0, b - a, H); }); return C; }
-    return cloth(y, spec.kind, spec.g[0], W, H, seed, spec.mode === 'streifen' && y.length > 1);
+    const M = y.filter(q => q.to == null), wear = (q, i) => [q, ...y.filter(e => e.to === i || e.to === 'all')];
+    if (spec.mode === 'teile' && M.length > 1) { const C = cv(W, H), x = C.getContext('2d'); M.forEach((q, i) => { const a = Math.round(W * i / M.length), b = Math.round(W * (i + 1) / M.length); x.drawImage(cloth(wear(q, i), spec.kind, spec.g[i], W, H, seed + i, 0), a, 0, b - a, H, a, 0, b - a, H); }); return C; }
+    return cloth(y, spec.kind, spec.g[0], W, H, seed, spec.mode === 'streifen' && M.length > 1);
   };
 })();
