@@ -1,0 +1,163 @@
+# id|Name|Gang|Treffer (regex auf Produktname)|Ausschluss|v = typischer Vorrat
+zwiebel|Zwiebeln|obst|^(bio[ -]?)?(speise|gemüse|haushalts)?zwiebeln?\b|röst|ring|granul|gehackt|würfel|schmalz|rot|
+rotezwiebel|Rote Zwiebeln|obst|rote? (bio[ -]?)?(speise)?zwiebeln?|röst|marmel|
+fruehlingszwiebel|Frühlingszwiebeln|obst|(frühlings|lauch)zwiebeln?|frischkäse|dip|
+schalotte|Schalotten|obst|^(bio[ -]?)?schalotten?|essig|
+knoblauch|Knoblauch|obst|^(bio[ -]?)?knoblauch(zehen|knollen)?( bio)?$|^knoblauch(?!.*(sauce|pulver|granulat|butter|baguette))|sauce|soße|pulver|granul|öl|dip|brot|salz|creme|geräuch|getrock|gewürz|
+ingwer|Ingwer|obst|^(bio[ -]?)?(frischer )?ingwer( bio)?|shot|tee|gemahlen|sirup|stäbchen|zitrone|bonbon|kandiert|drink|saft|pulver|schok|keks|kurkuma|
+karotte|Karotten|obst|^(bio[ -]?)?(speise)?(karotten|möhren|mohrrüben|snackmöhren)|saft|salat|brei|suppe|apfel|chips|glas|kuchen|kartoffel|erbsen|pastin|püree|mais|
+kartoffel|Kartoffeln|obst|(speise|speisefrüh)?kartoffeln?( |$|,)|suppe|salat|püree|knödel|kloß|klöße|chips|snack|gratin|puffer|mehl|stärke|gewürz|brot|creme|brat|rösti|taschen|sticks|süß|ecken|spalten|wedges|auflauf|leder|
+suesskartoffel|Süßkartoffeln|obst|süßkartoffeln?|pommes|chips|püree|suppe|brei|curry|fries|snack|cracker|
+tomate|Tomaten|obst|^(bio[ -]?)?(rispen|cherry|strauch|roma|mini|dattel|snack|kirsch|cocktail)?-?tomaten?\b|passiert|gehackt|geschält|stückig|getrock|ketchup|sauce|suppe|mark|saft|mozz|salat|salz|in |mit |basil|mark|fisch|frisch|püree|pesto|creme|brusch|chips|aufstrich|
+paprika|Paprika|obst|^(bio[ -]?)?(paprika( mix| rot| gelb| grün| tricolor| bio)?|spitzpaprika.*|snackpaprika.*|mini.?paprika.*)$|pulver|edel|chips|geröst|gewürz|gemahl|
+chili|Chilischoten|obst|chili(schoten?|s)?\b|sauce|soße|pulver|flocken|con|schok|öl|chips|nüsse|bohnen|mango|salz|cheese|käse|gewürz|mühle|sin|nudel|mix|erdn|mandel|
+gurke|Salatgurke|obst|(salat|mini|snack|schlangen)-?gurken?|salat mit|gewürz|dress|
+zucchini|Zucchini|obst|^(bio[ -]?)?zucchini|gegrillt|suppe|antipasti|puffer|creme|brei|pasta|kartoff|chips|nudel|aufstrich|
+aubergine|Auberginen|obst|^(bio[ -]?)?auberginen?|creme|gegrillt|aufstrich|antipasti|paste|gebr|püree|dip|
+brokkoli|Brokkoli|obst|^(bio[ -]?)?bro[ck]{1,2}oli( bio|röschen)?$|tk|suppe|
+blumenkohl|Blumenkohl|obst|^(bio[ -]?)?blumenkohl( bio|röschen)?$|reis|suppe|käse|
+lauch|Lauch|obst|^(bio[ -]?)?(lauch|porree)|suppe|zwieb|quiche|käse|creme|
+sellerie|Sellerie|obst|^(bio[ -]?)?(stauden|stangen|knollen)?sellerie|salat|saft|salz|gemahl|streif|
+champignon|Champignons|obst|champignons?|konserve|dose|glas|rahm|suppe|sauce|pizza|geschnitten|scheiben|dritte|gebr|pastete|creme|tk|marin|gegrillt|stück|butter|knobl|pfanne|
+spinat|Blattspinat|obst|^(bio[ -]?)?(baby|blatt)?-?spinat( bio|blätter)?|rahm|tk|knödel|ravioli|tortell|brei|pizza|lasagne|käse|feta|nudel|kartoff|pasta|spätz|gefroren|ricotta|
+salat|Blattsalat|obst|(kopfsalat|eisbergsalat|romana(salat)?|salatherzen|feldsalat|rucola|blattsalat)|dress|sauce|pesto|pizza|
+avocado|Avocado|obst|^(bio[ -]?)?avocados?( hass| bio|s)?$|^avocado|öl|creme|guac|dip|hummus|aufstrich|chips|dress|ranch|toast|
+kuerbis|Hokkaido-Kürbis|obst|(hokkaido|butternut|kürbis( bio)?$)|kern|suppe|brei|ravioli|öl|creme|aufstrich|chutney|püree|stück|kart|
+zitrone|Zitronen|obst|^(bio[ -]?)?zitronen?( bio)?$|^bio[ -]?zitronen|saft|schale|limo|tee|eis|abrieb|konz|
+limette|Limetten|obst|^(bio[ -]?)?limetten?( bio)?$|saft|sirup|blätt|
+apfel|Äpfel|obst|^(bio[ -]?)?(äpfel|tafeläpfel|apfel .*(gala|braeburn|elstar|boskoop|pink|jona).*|äpfel .*)$|mus|ring|chips|saft|kuchen|
+banane|Bananen|obst|^(bio[ -]?)?bananen?( bio| fairtrade.*)?$|chips|getrock|brot|
+beeren|Beeren|obst|^(bio[ -]?)?(heidelbeeren|blaubeeren|himbeeren|erdbeeren|kulturheidelbeeren)( bio)?$|tk|getrock|
+petersilie|Petersilie|obst|petersilie|öl|butter|pest|kart|
+basilikum|Basilikum|obst|^(bio[ -]?)?basilikum( bio| frisch| topf)?$|pesto|tomate|öl|sauce|käse|
+schnittlauch|Schnittlauch|obst|schnittlauch|quark|frisch.?käse|butter|dip|creme|käse|zwieb|
+koriander|Koriander, frisch|obst|^(bio[ -]?)?koriander( bio| frisch| blätter)?$|gemahl|samen|
+rosmarin|Rosmarin|obst|^(bio[ -]?)?rosmarin( bio| frisch)?$|salz|kart|crack|
+thymian|Thymian|obst|^(bio[ -]?)?thymian( bio| gerebelt| frisch)?$|honig|
+milch|Milch|kuehl|(voll|h-|frisch|fettarme |alpen|weide|heu)-?(voll)?milch\b|schok|reis|kaffee|butter|kakao|kondens|kefir|kokos|joghurt|pulver|käse|creme|ziege|eis|keks|mager|scheib|bröt|mandel|soja|shake|drink|kinder|säug|
+haferdrink|Haferdrink|kuehl|hafer ?-?(drink|milch)|kakao|schok|vanill|pulver|soja|mandel|kokos|reis|coffee|kaffee|
+sahne|Schlagsahne|kuehl|(schlag|koch)?-?sahne\b|sauer|saure|joghurt|quark|torte|eis|bonbon|hering|likör|steif|sprüh|meerrett|pudding|spray|trüffel|schok|nuss|kuchen|käse|geschnetz|sauce|soße|mousse|eclair|vegan|nougat|roulade|toff|mandel|erdbeer|kirsch|karamell|wind|dessert|
+cremefraiche|Crème fraîche|kuehl|cr[eèé]me fra[iî]che|kräuter|gurke|tomate|
+schmand|Schmand|kuehl|^(bio[ -]?)?(\w+ )?schmand|kuchen|chips|flamm|brot|kräuter|
+butter|Butter|kuehl|^(bio[ -]?)?(deutsche |irische |mildgesäuerte |süßrahm|marken|weide|streichzarte |rahm)*-?butter\b|keks|milch|kräuter|knobl|erdnuss|bröt|croissant|gebäck|schmalz|spekul|nuss|hörn|kuchen|käse|brez|zopf|vegan|toast|waffel|spätz|gemüse|reis|chicken|pop|bis|stoll|mandel|stolle|brie|lebk|plätz|scotch|
+margarine|Margarine|kuehl|margarine|halbfett|
+joghurt|Naturjoghurt|kuehl|(natur|griech\w*|sahne|rahm)-?.?joghurt|^joghurt (natur|mild|3|1|griech)|erdbeer|frucht|vanill|dress|schok|honig|heidel|kirsch|pfirs|himbeer|mango|soja|eis|müsli|drink|nuss|zitr|riegel|maracuj|kokos|soße|sauce|gurke|
+quark|Quark|kuehl|^(bio[ -]?)?(speise|mager)-?quark|frucht|kräuter|vanill|erdbeer|bröt|bäll|kirsch|creme|schok|straccia|himbeer|
+frischkaese|Frischkäse|kuehl|^(\w+ )?(bio[ -]?)?(doppelrahm)?-?frischkäse( natur| classic| bio)?|kräuter|schnitt|meerr|paprika|lachs|ziege|feige|tomate|walnuss|honig|gurke|körn|vegan|ravioli|schaf|bärl|olive|pepp|
+ei|Eier|kuehl|^(\d+ )?(bio[ -]?|frische |freiland|bodenhaltung )*-?eier\b|nudel|likör|spätz|salat|schok|waffel|gekocht|bunt|kuchen|stich|spitz|bröt|reis|zucker|marzipan|sauce|oster|vegan|
+mozzarella|Mozzarella|kuehl|^(bio[ -]?)?(büffel)?-?mozzarella|sticks|tomate|pizza|basil|light|panin|pesto|gerieb|rasp|schinken|tortell|vegan|bagu|
+parmesan|Parmesan|kuehl|(parmigiano|parmesan|grana padano)|pesto|sauce|chips|crack|veg|knobl|risotto|creme|kräut|salami|
+feta|Feta|kuehl|(\bfeta\b|hirtenkäse|schafskäse)|dip|creme|spinat|oliv|gewürz|paprika|pizza|tasch|salat|vegan|tomate|gegrillt|honig|couscous|quiche|brot|aufstrich|kräuter|
+halloumi|Halloumi|kuehl|(halloumi|grillkäse)|burger|sauce|couscous|wrap|chili|pepp|bowl|
+gouda|Gouda|kuehl|^(bio[ -]?|junger |mittelalter )*gouda|chips|vegan|bröt|sauce|wurst|trauben|
+reibekaese|Reibekäse|kuehl|(reibekäse|gerieben|geriebener|pizzakäse|streukäse|gratinkäse)|parm|grana|mand|nuss|kokos|semmel|zitr|kart|hart|vegan|muskat|schale|pecor|meer|kren|apfel|
+cheddar|Cheddar|kuehl|cheddar|chips|sauce|dip|burger|crack|mac|jalap|popc|bröt|snack|erdn|kart|broc|
+ricotta|Ricotta|kuehl|^(bio[ -]?)?ricotta( |$)|ravioli|tortell|spinat|pesto|zitr|
+tofu|Tofu|kuehl|^(bio[ -]?)?(natur|räucher|seiden)?-?tofu( natur| geräuchert| bio)?|würst|curry|nugget|burger|bolo|bällch|basil|spieß|schnitz|gewürz|tomate|erdn|sesam|marin|mandel|oliv|geschnetz|
+hefe|Frische Hefe|kuehl|^(bio[ -]?|frische? )*(back)?hefe\b|flocken|trocken|extrakt|zopf|weizen|teig|kloß|knöd|schmelz|weiß|bier|
+pizzateig|Pizzateig|kuehl|pizza ?-?teig|mix|mehl|back|tk|
+blaetterteig|Blätterteig|kuehl|blätterteig|gebäck|stang|schnecke|tasch|snack|pastet|käse|schinken|lachs|croiss|bröt|
+hackfleisch|Hackfleisch|fleisch|(hackfleisch|rinderhack|gehacktes|hack gemischt|schweinehack)|vegan|vegetar|gewürz|fix|sauce|pfanne|suppe|lauch|veg|bäll|pflanz|soja|steak|geflüg|
+hack_veg|Veganes Hack|fleisch|((vegan|vegetar|veg)\w*\.?.*(hack|gehackt)|hack.*(vegan|pflanz|erbse)|soja ?-?(granulat|schnetzel))|bäll|steak|pfanne|gewürz|burger|tatar|
+haehnchen|Hähnchenbrust|fleisch|(hähnchen|hühner)-?(brust|innen|minuten)\w*|aufschnitt|wurst|panier|gebr|gegart|snack|scheiben|geräuch|nugget|salat|curry|suppe|gewürz|streifen|gegrillt|marin|gekocht|baguette|sandwich|hund|katz|sülze|schinken|ofen|delik|hauch|paprika|reis|sauce|
+haehnchenschenkel|Hähnchenschenkel|fleisch|hähnchen.?(schenkel|keulen|flügel|unter\w+)|gewürz|gebr|
+speck|Speckwürfel|fleisch|(speck ?würfel|bacon|schinken ?würfel|frühstücksspeck|pancetta|speck)|chips|vegan|veg|bohnen|kart|kuchen|sauce|jam|burger|erdn|lebk|knöd|käse|brot|bröt|flamm|zwieb|snack|gummi|fruchtgummi|dattel|pflaum|snack|egg|bbq|ravioli|
+schinken|Kochschinken|fleisch|(koch|hinter|vorder|back)-?schinken|pizza|käse|vegan|würfel|veg|nudel|
+salami|Salami|fleisch|^(bio[ -]?|delikatess |edel|puten|feine )*-?salami|pizza|vegan|snack|stick|bagu|veg|mini|pick|
+bratwurst|Bratwurst|fleisch|(bratwurst|bratwürst\w*)|gewürz|vegan|veg|brät|senf|ketch|
+lachs|Lachsfilet|fleisch|lachs ?-?(filet|loin|rück)\w*|geräuch|räucher|sauce|panier|butter|kräuter|spinat|tatar|senf|dose|öl|gegrillt|gewürz|marin|wrap|bowl|pfeffer|
+raeucherlachs|Räucherlachs|fleisch|räucherlachs|pasta|salat|creme|wrap|frisch|ravioli|pizza|
+fischstaebchen|Fischstäbchen|tk|fischstäbchen|vegan|veg|
+garnelen|Garnelen|fleisch|(garnelen|shrimps)|chips|salat|suppe|cracker|sauce|curry|pfanne|panier|paste|wan|gyoza|pizza|teig|knobl|cocktail|öl|spieß|dim|
+brot|Brot|brot|^(\w+ )?(vollkorn|roggen|misch|bauern|land|dinkel|krusten|sauerteig|mehrkorn|körner)-?(misch)?brot\b|back|chips|mehl|crack|aufstrich|gewürz|mix|toast|
+toast|Toastbrot|brot|(butter|vollkorn|dinkel|weizen|sandwich|mehrkorn)-?(vollkorn)?toast|käse|hawaii|schink|salami|bröt|
+wrap|Wraps / Tortillas|brot|(wraps?\b|tortillas?\b|tortilla.?wraps)|chips|chicken|hähn|falafel|sauce|dip|gemüse|lachs|chips|caesar|thun|rolls|käse|chili|nacho|salsa|gewürz|pute|hummus|omel|kart|triang|cheese|kit|
+naan|Naan / Fladenbrot|brot|(naan|fladenbrot|pita)|chips|curry|falafel|crack|döner|
+baguette|Baguette|brot|baguette|salami|kräuter|knobl|schinken|tomate|käse|cham|thun|chips|pizza|bolog|lachs|sand|hähn|bruschetta|zwieb|
+burgerbun|Burger-Brötchen|brot|(burger|hamburger|brioche)[ -]?(buns?|brötchen|bröt\w*)|patty|käse|chick|
+spaghetti|Spaghetti|trocken|spaghetti|bolog|carb|sauce|fertig|gericht|napoli|eis|pesto|dose|tomat|käse|shirat|konj|gewürz|soße|kürbis|hack|pfanne|linsen|kichererbs|
+penne|Penne / Kurze Nudeln|trocken|(penne|fusilli|rigatoni|farfalle|spirelli|makkaroni|hörnchennudeln)|arrab|sauce|käse|lachs|bolog|spinat|pesto|hähn|gericht|salat|al |alla|gemüse|linsen|kichererbs|rahm|quattro|tomat|gorg|carb|formag|sahn|bacon|pfanne|cheese|auflauf|
+tagliatelle|Tagliatelle|trocken|(tagliatelle|bandnudeln)|lachs|spinat|sauce|rahm|pfiff|trüff|hähn|pilz|gorg|bolo|champ|al |alla|gericht|steinp|carb|
+lasagne|Lasagneplatten|trocken|(lasagne ?-?(platten|blätter)|lasagne$)|bolog|gemüse|spinat|fertig|tk|
+gnocchi|Gnocchi|kuehl|gnocchi|pfanne|sauce|gorg|tomat|käse|spinat|gericht|pesto|gefüll|chips|formag|caprese|
+spaetzle|Spätzle|kuehl|(eier)?-?spätzle|käse|pfanne|linsen|mehl|sauce|geschn|
+asianudeln|Asia-Nudeln|trocken|(mie[ -]?nudeln|udon|ramen ?nudeln|reisnudeln|glasnudeln|soba|wok ?-?nudeln)|suppe|huhn|chicken|hähn|instant|gemüse|sauce|beef|teriy|salat|curry|geschm|cup|gebr|veg|bowl|
+reis|Reis|trocken|(basmati|jasmin|langkorn|natur|spitzen|parboiled|vollkorn|milch)-?.?(langkorn |parboiled )?reis\b|waffel|curry|pudding|drink|milch|gericht|erbsen|gemüse|linsen|quinoa|fertig|express|hähn|chips|beutel mit|mehl|lentil|
+risottoreis|Risottoreis|trocken|(risotto ?-?reis|arborio|carnaroli)|pilz|tomate|spargel|gericht|steinp|safran|waffel|
+couscous|Couscous|trocken|^(bio[ -]?|vollkorn|dinkel)*-?couscous|salat|orient|gemüse|tomate|mix|feta|gewürz|minze|perl|curry|harissa|
+bulgur|Bulgur|trocken|^(bio[ -]?|grober |weizen|dinkel)*-?bulgur|salat|pfanne|gemüse|mix|tomate|feta|
+quinoa|Quinoa|trocken|^(bio[ -]?|weiß\w* |bunte |rote )*quinoa|salat|bratl|chips|riegel|müsli|mix|gemüse|burger|gepufft|crunch|crack|flocken|bowl|
+haferflocken|Haferflocken|trocken|haferflocken|schok|riegel|keks|beeren|proto|apfel|brei|
+linsen|Linsen|trocken|^(bio[ -]?|kleine |feine )*((rote|teller|beluga|braune|grüne|berg|schwarze|puy)[ -]?)?linsen( bio| rot| geschält| getrocknet|, ?.*)?$||
+linsen_dose|Linsen (Dose)|dosen|linsen (mit suppengr\w+|vorgegart|gekocht|aus der dose|im glas)|eintopf|
+kichererbsen|Kichererbsen|dosen|^(bio[ -]?)?kichererbsen|nudel|mehl|chips|snack|salat|curry|fusil|spagh|geröst|eintopf|penne|spir|mus|suppe|knusp|paprika|pasta|bratl|crun|gewürzt|aufstr|
+kidneybohnen|Kidneybohnen|dosen|kidney ?-?bohnen|chili|mais|salat|burger|mix|
+weissebohnen|Weiße Bohnen|dosen|(weiße (riesen)?bohnen|cannellini|weisse bohnen)|tomat|suppe|eintopf|aufstrich|salat|chili|
+mais|Mais|dosen|^(bio[ -]?)?(gemüse|zucker|gold|super ?süßer? )*-?mais( bio|körner| dose)?( |$)|chips|waffel|snack|kidney|mehl|stärke|brot|crack|salat|kolben|pop|puff|grieß|hähn|tort|küch|flips|erbs|paprika|baby|gebäck|bröt|stang|nach|
+erbsen|Erbsen|tk|^(bio[ -]?|junge |feine |sehr feine |zarte )*(erbsen|gemüseerbsen)( |$)|suppe|eintopf|chips|snack|möhr|karot|prot|kicher|wasabi|püree|gelb|geschält|drink|mehl|nudel|mais|pasta|
+passata|Passierte Tomaten|dosen|(passierte tomaten|tomaten passiert|passata|tomaten,? passiert)|kräuter|basil|gewürz|knobl|chili|arrab|
+gehacktetomaten|Gehackte Tomaten|dosen|((gehackte|stückige|gehackt|geschälte) tomaten|tomaten,? ?(gehackt|stückig|geschält)|polpa|pizzatomaten|tomatenstücke)|basil|chili|knobl|kräuter|oreg|zwieb|
+tomatenmark|Tomatenmark|dosen|tomatenmark|gewürz|knobl|
+getrocknetetomaten|Getrocknete Tomaten|dosen|(getrocknete tomaten|tomaten,? getrocknet|soft ?-?tomaten)|pesto|aufstr|frisch|creme|brot|bröt|wurst|nudel|risotto|salami|
+kokosmilch|Kokosmilch|dosen|(kokos(nuss)? ?-?milch|coconut milk)|drink|joghurt|schok|reis|curry|pulver|suppe|eis|ananas|müsli|creme|
+thunfisch|Thunfisch|dosen|thunfisch ?-?(filets?|stücke|in |natur)?|salat|creme|pizza|aufstr|wrap|sandw|bagu|steak|sauce|mais|gemüse|dip|pasta|katz|bohn|toma|frisch|zwieb|
+oliven|Oliven|dosen|oliven\b|öl|brot|paste|ciab|crack|creme|frischk|pesto|feta|schafs|gemüse|tomat|sauce|bröt|antip|hirten|bagu|leder|salami|chips|
+sauerkraut|Sauerkraut|dosen|sauerkraut|saft|suppe|eintopf|kraut mit|wurst|
+gewuerzgurke|Gewürzgurken|dosen|(gewürzgurken|cornichons|essiggurken|gurkensticks)|chips|
+kapern|Kapern|dosen|kapern|sauce|sard|creme|thun|öl mit|
+erdnussbutter|Erdnussmus|dosen|(erdnuss ?-?(mus|butter|creme)|peanut butter)|schok|riegel|cup|eis|keks|protein|cookie|bites|pop|pulver|crisp|pretz|m&m|
+honig|Honig|dosen|^(bio[ -]?)?(blüten|wald|akazien|raps|imker|sommer|wildblüten)?-?honig|senf|nüsse|müsli|bonbon|mandel|erdn|lebk|wein|melon|joghurt|kuchen|zitr|keks|salz|tee|
+bruehe|Gemüsebrühe|gewuerz|gemüse ?-?(brühe|bouillon)|suppe mit||v
+huehnerbruehe|Hühnerbrühe|gewuerz|(hühner|geflügel) ?-?(brühe|bouillon|fond)|nudel|
+rinderbruehe|Rinderbrühe|gewuerz|(rinder|fleisch) ?-?(brühe|bouillon|fond)|nudel|
+sojasauce|Sojasauce|gewuerz|soja ?-?(sauce|soße|sosse)|dress|nudel|crack|chips|ingwer|hering|marin||v
+sriracha|Sriracha|gewuerz|sriracha|mayo|chips|nuss|erdn|nudel|snack|
+currypaste|Currypaste|gewuerz|curry ?-?paste|fertig|
+senf|Senf|gewuerz|^(bio[ -]?|mittelscharfer |delikatess-? ?|dijon-? ?|scharfer )+senf|honig|dill|dress|gurke|körn|hering|feige|süß|
+ketchup|Ketchup|gewuerz|^(\w+ )?(tomaten)?-?ketchup|curry|chips|
+mayo|Mayonnaise|gewuerz|(mayonnaise|\bmayo\b)|salat|trüff|sriracha|knobl|pommes rot|curry|
+pesto|Pesto|gewuerz|pesto|pasta|nudel|tortell|ravioli|gnocc|käse|crack|chips|bröt|pizza|hähn|salami|hummus|brot|frischk|sandw|bagu|panin|penne|salat|mozz|nüss|
+olivenoel|Olivenöl|gewuerz|(olivenöl|natives oliven|olio extra)|sardin|thunf|marg|crack|chips|knobl|zitr|basil|brot|oliven in|spray|dress|pesto|artisch|antip|tomat|makr|bröt|chili|trüff|toma|aioli|butter|feta||v
+rapsoel|Rapsöl|gewuerz|raps ?-?(kern)?öl|marg|butter|hering|mak|sard|fisch|||v
+sesamoel|Sesamöl|gewuerz|sesam ?-?öl|
+essig|Essig|gewuerz|(weißwein|apfel|branntwein|kräuter|rotwein|tafel)-?essig|gurke|drink|saft|gumm|kaps|chips|dress||v
+balsamico|Balsamico|gewuerz|(balsamico|aceto)|chips|dress|zwieb|crack|mandel|erd|feige|knabb|ketch|linsen|snack|soße|nuss|kart||v
+salz|Salz|gewuerz|^(\w+ )?(jod|meer|stein|speise|tafel|ur|alpen)-?salz|chips|butter|schok|nüss|crack|karam|mand|cash|pist|stang|kräuter|pop|erdn|mais|ess|oliven|brez|kart|tort|zitr|pfeff|linsen|macad|scho||v
+pfeffer|Schwarzer Pfeffer|gewuerz|^(bio[ -]?)?((schwarzer |bunter )?pfeffer( schwarz| bunt)?( ganz| gemahlen| körner|mühle)?|pfefferkörner|pfeffer.*)$|salami|minz|sauce|steak|makr|kuchen|nüss|beiß|käse|chips|bal|schink|lachs|lende|frisch|kaffee|saft|mett||v
+paprikapulver|Paprikapulver|gewuerz|paprika ?.?(pulver|edelsüß|edelsüss|edel-süß|rosenscharf|geräuchert|gemahlen|scharf$)|chips|wurst|nüss|salami|mand|erdn|speck||v
+kreuzkuemmel|Kreuzkümmel|gewuerz|(kreuzkümmel|cumin)|gouda|käse|brot|hummus|
+currypulver|Currypulver|gewuerz|^(bio[ -]?|madras )?curry ?-?(pulver|mild|scharf|madras|gewürz|englisch|indisch)|sauce|soße|wurst|ketch|nudel|reis|suppe|gericht||v
+kurkuma|Kurkuma|gewuerz|kurkuma|shot|tee|latte|ingwer|saft|kaps|drink|honig|hummus|milch|
+zimt|Zimt|gewuerz|^(bio[ -]?|ceylon[ -]?)*zimt( gemahlen| ceylon|stangen| bio)?|stern|schneck|zucker|keks|tee|müsli|pflaum|apfel|crun|mand|roll|joghurt|vanill|milch|schok|
+oregano|Oregano|gewuerz|^(bio[ -]?)?oregano|tomat|crack|chips|sauce||v
+muskat|Muskatnuss|gewuerz|muskat|wein|traub|kürbis|teller|sekt|
+chiliflocken|Chiliflocken|gewuerz|(chili ?-?(flocken|pulver|gemahlen|geschrotet)|pul biber|chilis? geschrotet)|schok|
+lorbeer|Lorbeerblätter|gewuerz|lorbeer|kart|
+garammasala|Garam Masala|gewuerz|garam masala|sauce|nüss|
+mehl|Weizenmehl|backen|(weizen ?-?mehl|mehl type 405|^mehl)|vollkorn|bröt|toast|brot|nudel|tort|mais|1050||v
+dinkelmehl|Dinkelmehl|backen|dinkel ?-?(vollkorn)?mehl|bröt|brot|nudel|
+speisestaerke|Speisestärke|backen|((speise|mais|kartoffel) ?-?stärke)||v
+zucker|Zucker|backen|^(\w+ )?(fein(er|ster)? |raffinade|kristall|haushalts)?-?zucker\b|vanill|puder|rohr|frei|ohne|mais|erbs|watte|melon|rübe|schot|weniger|guss|perl|zimt|reduz|hut|gelier|streu|brot||v
+brauner_zucker|Brauner Zucker|backen|(brauner (rohr)?zucker|rohrohrzucker|rohrzucker)|vanill|schok|keks|
+puderzucker|Puderzucker|backen|puderzucker|
+vanillezucker|Vanillezucker|backen|(vanille ?-?zucker|vanillinzucker|bourbon ?-?vanille.?zucker)|||v
+backpulver|Backpulver|backen|(backpulver|weinstein)|schok||v
+natron|Natron|backen|natron|wasser|bröt|laug|
+trockenhefe|Trockenhefe|backen|(trocken ?-?(back)?hefe|hefe trocken)|
+schokolade|Zartbitterschokolade|backen|(zartbitter ?-?(schokolade|kuvertüre)|zartbitter|edelbitter)|keks|nuss|creme|orange|mandel|müsli|eis|butterk|crack|waffel|reis|kirsch|marz|chili|minz|dragee|trauf|pfeff|dattel|erdb|himb|lebk|puffr|
+kakao|Backkakao|backen|(back ?-?kakao|kakaopulver|kakao pulver)|trink|haltig|instant|getränk|
+mandeln|Mandeln|backen|^(bio[ -]?|gemahlene |gehackte |gehobelte |blanchierte |kalifornische |ganze )*mandeln|gebr|schok|geröst|salz|zimt|rauch|drink|mus|honig|kakao|geräu|wasabi|karam|paprika|mix|
+haselnuss|Haselnüsse|backen|^(bio[ -]?|gemahlene |gehackte |ganze )*haselnuss?\w*( |$)|creme|schok|keks|schnitt|eis|drink|waffel|mus|joghurt|krokant|öl|likör|milch|riegel|prot|kaffee|
+walnuss|Walnüsse|backen|^(bio[ -]?|kalifornische )*(walnüsse|walnuss ?kern\w*|walnusskerne)|brot|öl|eis|schok|karam|honig|
+cashew|Cashews|backen|cashew ?-?(kerne|nüsse|bruch|s)?|mus|curry|salz|gewürz|honig|chili|creme|drink|joghurt|geröst|schok|riegel|käse|mix|dattel|pesto|cran|wasabi|aufstr|paprika|frischk|balls|crea|pfeff|cassis|cara|blueb|coco|kokos|
+sesam|Sesam|backen|^(bio[ -]?|heller |weißer |geschälter |schwarzer )*sesam( |$|samen|saat)|öl|riegel|crack|brezel|stang|bröt|mus|honig|tahin|ring|snack|dress|krok|brot|knäck|halva|kart|grissi|sauce|chips|
+rosinen|Rosinen|backen|(rosinen|sultaninen)|bröt|brot|stoll|kuch|müsli|zopf|schok|schneck|nuss|rum|weck|joghurt|
+semmelbroesel|Semmelbrösel|backen|(semmelbrösel|paniermehl|panko)|garn|hähn|fisch|schnitz|
+kokosraspel|Kokosraspel|backen|(kokos ?-?raspel|kokosraspeln|kokosflocken)|schok|
+griess|Grieß|backen|(weich|hart)?-?(weizen|dinkel)?-?grieß( |$)|pudding|brei|klöß|schnitt|dessert|nocker|mais|vanill|joghurt|suppe|knöd|traum|
+tkspinat|TK-Spinat|tk|(rahm ?-?spinat|(blatt|hack)spinat (tief|tk|gefr)|junger spinat|blattspinat gehackt)|pizza|kart|nudel|lachs|
+tkgemuese|TK-Gemüse|tk|(gemüse ?-?mix|asia gemüse|kaisergemüse|suppengemüse|buttergemüse|pfannengemüse|wok ?-?gemüse|gemüsepfanne|suppengrün)|brühe|chips|brei|saft|reis|huhn|hähn|couscous|nudel|lins|pulver|getrock|
+tkbeeren|TK-Beeren|tk|(beeren ?-?(mix|mischung)|(himbeeren|heidelbeeren|erdbeeren|waldbeeren) ?(tief\w*|tk|gefr\w*))|müsli|tee|getrock|joghurt|snack|saft|frucht|gummi|nuss|konf|crun|flak|
+weisswein|Weißwein|getraenke|(riesling|weißwein|grauburgunder|chardonnay|pinot grigio|sauvignon blanc)|essig|schorle|sekt|frei|sauce|salami|schink|schaum|sauer|gelee|trauben|
+rotwein|Rotwein|getraenke|(rotwein|merlot|cabernet|dornfelder|spätburgunder|tempranillo|primitivo)|essig|glüh|sauce|frei|salami|zwieb|käse|salz|schok|traube|gelee|punsch|
+orangensaft|Orangensaft|getraenke|orangen ?-?(direkt)?saft|karott|mango|mult|

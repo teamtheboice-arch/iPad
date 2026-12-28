@@ -1,0 +1,40 @@
+{
+ "skill": "f578aba9.efe13ede",
+ "harness": "1.1",
+ "name": "Mein Einkauf",
+ "prompt": "Interaktives Widget zu meiner Kochbuch-App: zeigt die Einkaufsliste aus Trello (Karte Einkaufsliste) und hakt Zutaten dort ab, damit App und Widget gleich sind. Übersichtlich und visuell.",
+ "look": {
+  "level": 3,
+  "style": "Emailletopf",
+  "idea": "Was noch in den Topf fehlt",
+  "hero": "Zahl der offenen Sachen, der Topf füllt sich",
+  "archetype": "level",
+  "palette": "Weiß, Kobalt, Dotter",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": {
+  "name": "Trello",
+  "tools": [
+   "trelloReadChecklist",
+   "trelloWriteChecklist"
+  ],
+  "reads": [
+   "trelloReadChecklist"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 60
+  }
+ ]
+}

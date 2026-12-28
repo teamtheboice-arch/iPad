@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mein Kochbuch</title>
+<meta name="claude:search" content="Persönliches Kochbuch und Einkaufsplaner auf Deutsch. Rezepte per Foto, Artikel, Link oder nur einem Foto vom Gericht einlesen, sammeln, in einen großen Topf werfen und daraus eine nach Gängen sortierte Einkaufsliste mit Produktfotos machen. Mit Live-Suche je Supermarkt, Wochenplan, Kochmodus mit Timern und Abgleich zum Homescreen-Widget. Auch: recipe archive, meal planner, grocery list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="nav" aria-label="Bereiche"></nav>
+<main id="main" tabindex="-1"><p class="lade">Kochbuch wird aufgeschlagen …</p></main>
+<dialog id="blatt" aria-label="Fenster"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="datei" type="file" accept="image/*" multiple hidden>
+<input id="sicherung" type="file" accept="application/json,.json" hidden>
+<script src="icons.js"></script>
+<script src="daten.js"></script>
+<script src="dienste.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
