@@ -11,9 +11,11 @@ let db, sample, assets, ctl;
 
 /* ---------- Feste Listen ---------- */
 const WEIGHTS = [['lace', 'Lace', '1,5–2,25', 3], ['sock', 'Sockenwolle', '2,25–3,25', 5], ['sport', 'Sport', '3,25–3,75', 7], ['dk', 'DK', '3,75–4,5', 10], ['aran', 'Aran', '4,5–5,5', 14], ['dick', 'Dick', '5,5–8', 20], ['superdick', 'Superdick', '8–12', 29]];
-const wn = w => (WEIGHTS.find(x => x[0] === w) || [, ''])[1];
-const TEX = [['glatt', 'Glatt'], ['flauschig', 'Flauschig (Mohair, Alpaka)'], ['tweed', 'Tweed, meliert'], ['fein', 'Fein, dünner Faden'], ['dick', 'Dick, wenig Windungen']];
-const KINDS = [['stoff', 'Stoff'], ['stricknadel', 'Stricknadeln'], ['rundnadel', 'Rundnadel'], ['haekelnadel', 'Häkelnadel'], ['perlen', 'Perlen'], ['band', 'Band, Borte'], ['knopf', 'Knöpfe'], ['naehgarn', 'Nähgarn'], ['marker', 'Maschenmarkierer'], ['sonst', 'Sonstiges']];
+const wn = w => (YW.find(x => x[0] === w) || [, ''])[1];
+// Glitzer- und Paillettenfaden zählt nicht als Strickgarn: eigene Gruppe, damit er nie einen Projektbedarf deckt
+const YW = [...WEIGHTS, ['beilauf', 'Beilaufgarn', 'zum Mitstricken']];
+const TEX = [['glatt', 'Glatt'], ['flauschig', 'Flauschig (Mohair, Alpaka)'], ['tweed', 'Tweed, meliert'], ['fein', 'Fein, dünner Faden'], ['dick', 'Dick, wenig Windungen'], ['glitzer', 'Glitzer'], ['pailletten', 'Pailletten']];
+const KINDS = [['stoff', 'Stoff'], ['stricknadel', 'Stricknadeln'], ['rundnadel', 'Rundnadel'], ['haekelnadel', 'Häkelnadel'], ['perlen', 'Perlen'], ['band', 'Band, Borte'], ['knopf', 'Knöpfe'], ['naehgarn', 'Nähgarn'], ['marker', 'Maschenmarkierer'], ['filz', 'Filzwolle'], ['sonst', 'Sonstiges']];
 const kn = k => (KINDS.find(x => x[0] === k) || [, 'Material'])[1];
 const STAT = [['wunsch', 'Wunsch'], ['next', 'Als Nächstes'], ['arbeit', 'In Arbeit'], ['fertig', 'Fertig']];
 const CRAFT = [['stricken', 'Stricken'], ['haekeln', 'Häkeln'], ['naehen', 'Nähen']];
@@ -52,6 +54,7 @@ const save = async fn => { if (!db) { toast('Speichern geht gerade nicht. Seite 
 const upd = (col, id, d) => save(() => db.doc(`${col}/${id}`).update(d));
 const del = async (col, it, name) => { const { id, ...d } = it; if (await save(() => db.doc(`${col}/${id}`).delete())) toast(`${name} entfernt`, () => save(() => db.doc(`${col}/${id}`).set(d))); };
 const lvl = n => `<span class="lv" title="${LEVEL[n] || ''}">${[1, 2, 3, 4].map(i => `<svg viewBox="0 0 20 18"><path d="M3 3l7 11 7-11" fill="none" stroke="${i <= n ? 'var(--red)' : 'var(--line)'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join('')}</span>`;
+const nm = y => { const [, a, b] = /^([^,]+), (.+)$/.exec(y.name || '') || [, y.name]; return [a, b]; }; // „Farbe, Garn“: Farbe groß, Garn darunter
 const metres = y => num(y.balls) * num(y.m);
 const guide = p => p && Object.hasOwn(G, p.id) ? G[p.id] : null, zOf = p => { const n = zs(guide(p) || {}); return Math.min(n - 1, p.gs ?? (n > 1 ? 1 : 0)); };
 /** Garnbedarf eines Projekts: aus der eigenen Anleitung, sonst aus den eingetragenen Metern. */
@@ -61,10 +64,12 @@ function needs(p) {
 }
 const kn2 = n => `${n} Knäuel`;
 const needTxt = p => { const l = needs(p), n = l.reduce((a, y) => a + y.balls, 0); return guide(p)?.sew ? 'Stoffreste' : n ? kn2(n) : l.length ? `${de(l[0].need, 0)} m` : ''; };
-function fit(p) { // Reicht der Vorrat? Je Garnstärke; ein Garn muss aus einem Posten kommen, mehrere Farben dürfen sich verteilen
-  const l = needs(p).filter(y => y.w); if (!l.length || !S.yarn?.length) return null; const miss = [];
-  for (const w of new Set(l.map(y => y.w))) { const a = l.filter(y => y.w === w), st = S.yarn.filter(y => y.weight === w).map(metres), have = a.length > 1 ? st.reduce((x, y) => x + y, 0) : Math.max(0, ...st), m = a.reduce((x, y) => x + y.need, 0) - have; if (m > 0) miss.push(`${de(m, 0)} m ${wn(w)}`); }
-  return { ok: !miss.length, miss: miss.join(' und ') };
+function fit(p) { // Reicht der Vorrat? Je Garnstärke, glatt und flauschig getrennt; jede Farbe muss aus einem Posten kommen
+  const l = needs(p).filter(y => y.w); if (!l.length || !S.yarn?.length) return null; const miss = {}, fl = y => (y.tex ?? y.texture) === 'flauschig', lots = S.yarn.map(y => ({ w: y.weight, f: fl(y), m: metres(y) }));
+  for (const y of [...l].sort((a, b) => b.need - a.need)) {
+    const lot = lots.filter(s => s.w === y.w && s.f === fl(y)).sort((a, b) => b.m - a.m)[0], m = y.need - (lot?.m || 0), k = wn(y.w) + (fl(y) ? ' in Flausch' : ''); if (lot) lot.m = Math.max(0, -m); if (m > 0) miss[k] = (miss[k] || 0) + m;
+  }
+  const t = Object.entries(miss).map(([k, m]) => `${de(m, 0)} m ${k}`); return { ok: !t.length, miss: t.join(' und ') };
 }
 /** Angebot auf ein Projekt umrechnen: Knäuelzahl und Summe. */
 function buy(d, p) {
@@ -84,12 +89,12 @@ const needRows = l => l.map(y => `<div class="need">${pile({ balls: y.balls || 1
 const wait = '<p class="empty soft">Lädt …</p>';
 function drawYarn() {
   const l = S.yarn; if (!l) return $('shelf').innerHTML = `<div class="soft">Lädt …</div>`;
-  const fl = [['', 'Alles'], ...WEIGHTS.filter(w => l.some(y => y.weight === w[0])).map(w => [w[0], w[1]])];
+  const fl = [['', 'Alles'], ...YW.filter(w => l.some(y => y.weight === w[0])).map(w => [w[0], w[1]])];
   if (!fl.some(x => x[0] === S.f.y)) S.f.y = '';
   $('yseg').hidden = l.length < 4; seg('yseg', fl, S.f.y);
   const sum = l.reduce((a, y) => a + num(y.balls), 0), g = l.reduce((a, y) => a + num(y.balls) * num(y.g), 0), m = l.reduce((a, y) => a + metres(y), 0);
   $('ystats').innerHTML = l.length ? `<span><b>${de(sum)}</b> Knäuel</span><span><b>${de(g / 1000, 2)}</b> kg</span><span><b>${de(m, 0)}</b> m Faden</span>` : `<span>Noch leer. Tippe auf eine Farbe und leg dein erstes Knäuel ins Regal.</span>`;
-  $('shelf').innerHTML = l.length ? l.filter(y => !S.f.y || y.weight === S.f.y).map(y => `<button data-id="${esc(y.id)}">${pile(y)}<span class="cap"><b>${esc(y.name)}</b><span>${de(y.balls)} × ${de(y.g, 0)} g${metres(y) ? `, ${de(metres(y), 0)} m` : ''}</span><span>${esc([wn(y.weight), y.fiber].filter(Boolean).join(', '))}</span></span></button>`).join('')
+  $('shelf').innerHTML = l.length ? l.filter(y => !S.f.y || y.weight === S.f.y).map(y => `<button data-id="${esc(y.id)}">${pile(y)}<span class="cap"><b>${esc(nm(y)[0])}</b><span>${de(y.balls)} × ${de(y.g, 0)} g${metres(y) ? `, ${de(metres(y), 0)} m` : ''}</span><span>${esc(nm(y)[1] || [wn(y.weight), y.fiber].filter(Boolean).join(', '))}</span></span></button>`).join('')
     : COLORS.map(([c, n], i) => `<button class="ghost" data-c="${c}">${pile({ balls: 1, color: c, texture: i === 1 || i === 2 ? 'flauschig' : 'glatt' })}<span class="cap"><b>${n}</b><span>dazulegen</span></span></button>`).join('');
 }
 function drawStash() {
@@ -229,7 +234,7 @@ ${body}<p class="soft sm">Maschen, Maße und Garn sind durchgerechnet, aber noch
 }
 
 const FORMS = {
-  yarn: { t: ['Knäuel dazulegen', 'Knäuel ändern'], f: [['name', 'Name', 'text', 'z. B. DROPS Nepal', 1], ['balls', 'Anzahl Knäuel', 'num', '0,5 = halbes Knäuel'], ['g', 'Gramm je Knäuel', 'num'], ['m', 'Meter je Knäuel', 'num', 'steht auf der Banderole'], ['weight', 'Garnstärke', WEIGHTS.map(w => [w[0], `${w[1]} (${w[2]} mm)`])], ['texture', 'Aussehen', TEX], ['color', 'Farbe', 'color'], ['color2', 'Zweite Farbe', 'color2'], ['fiber', 'Material', 'text', 'z. B. 70 % Mohair, 30 % Seide'], ['needle', 'Nadelstärke', 'text', 'z. B. 5 mm'], ['note', 'Notiz', 'area', 'Farbnummer, Partie, Preis, Laden']], d: { name: '', balls: 1, g: 50, m: '', weight: 'dk', texture: 'glatt', color: '#3d4fa8', color2: '', fiber: '', needle: '', note: '' } },
+  yarn: { t: ['Knäuel dazulegen', 'Knäuel ändern'], f: [['name', 'Name', 'text', 'z. B. DROPS Nepal', 1], ['balls', 'Anzahl Knäuel', 'num', '0,5 = halbes Knäuel'], ['g', 'Gramm je Knäuel', 'num'], ['m', 'Meter je Knäuel', 'num', 'steht auf der Banderole'], ['weight', 'Garnstärke', YW.map(w => [w[0], `${w[1]} (${w[2]}${w[3] ? ' mm' : ''})`])], ['texture', 'Aussehen', TEX], ['color', 'Farbe', 'color'], ['color2', 'Zweite Farbe', 'color2'], ['fiber', 'Material', 'text', 'z. B. 70 % Mohair, 30 % Seide'], ['needle', 'Nadelstärke', 'text', 'z. B. 5 mm'], ['note', 'Notiz', 'area', 'Farbnummer, Partie, Preis, Laden']], d: { name: '', balls: 1, g: 50, m: '', weight: 'dk', texture: 'glatt', color: '#3d4fa8', color2: '', fiber: '', needle: '', note: '' } },
   stash: { t: ['Material dazulegen', 'Material ändern'], f: [['kind', 'Was ist es', KINDS], ['name', 'Name', 'text', '', 0], ['amount', 'Menge', 'text', 'z. B. 1,5 m oder 40 Stück'], ['size', 'Größe', 'text', 'z. B. 4 mm oder 140 cm breit'], ['color', 'Farbe', 'color'], ['note', 'Notiz', 'area']], d: { kind: 'stoff', name: '', amount: '', size: '', color: '#3d4fa8', note: '' } },
   projects: { t: ['Projekt anlegen', 'Projekt ändern'], f: [['title', 'Name', 'text', '', 1], ['photo', 'Bild', 'file'], ['craft', 'Technik', CRAFT], ['status', 'Stand', STAT], ['level', 'Schwierigkeit', [1, 2, 3, 4].map(i => [String(i), LEVEL[i]])], ['weight', 'Garnstärke', [['', 'Weiß ich noch nicht'], ...WEIGHTS]], ['need', 'Meter gebraucht', 'num'], ['ballm', 'Meter je Knäuel', 'num', 'dann rechne ich die Knäuel aus'], ['needle', 'Nadel', 'text'], ['url', 'Link zur Anleitung', 'text', 'https://…'], ['note', 'Notiz', 'area']], d: { title: '', craft: 'stricken', status: 'wunsch', level: '2', weight: '', need: '', needle: '', url: '', note: '' } }
 };

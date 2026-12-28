@@ -47,7 +47,7 @@ nav a{flex-direction:column;gap:1px;font-size:13px;padding:5px 4px;flex:1;border
 .pile{height:146px;max-width:100%;display:block;flex:none}
 .cap{margin-top:21px;width:100%;line-height:1.25}
 .cap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cap span{font-size:14px;color:light-dark(#3c3560,#e2cfe0);display:block}
+.cap span:last-child:not(:nth-child(2)){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cap span{font-size:14px;color:light-dark(#3c3560,#e2cfe0);display:block}
 .ghost .pile{opacity:.5}.ghost:hover .pile,.ghost:focus-visible .pile{opacity:1}
 .wall .stats{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:10px}.stats b{font:400 24px/1 var(--pf)}
 /* Filter */
@@ -169,7 +169,7 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <div class="w band"><div class="seg" id="pseg"></div><div class="wallp" id="wallp"></div></div></section>
 
 <section class="view" id="v-material"><div class="pink"><div class="w band">
-<div class="top"><div><h1>Stoff und Zubehör</h1><p>Stoffe, Nadeln, Perlen, Bänder, Knöpfe, Garn.</p></div><button class="b p" id="addM">Material dazulegen</button></div>
+<div class="top"><div><h1>Stoff und Zubehör</h1><p>Stoffe, Nadeln, Perlen, Bänder, Knöpfe, Filzwolle.</p></div><button class="b p" id="addM">Material dazulegen</button></div>
 <div class="seg" id="mseg" hidden></div><div class="shelf" id="mshelf"></div></div></div>
 <div class="w band"><h2>Grundausstattung zum Start</h2><p class="soft" style="margin:8px 0 18px">Tippen, sobald du etwas hast. Dann liegt es im Regal.</p><div class="shelf" id="basic" style="min-height:0"></div></div></section>
 
