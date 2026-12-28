@@ -227,7 +227,7 @@ function drawLessons() {
   const l = LES.find(x => x.id === S.f.l) || LES[0];
   $('lessons').innerHTML = `<h2>${l.t}</h2>${l.heft ? heftBild() : l.bp ? `${PLEH}<ol class="steps" style="padding:0;list-style:none">${BP[l.bp][1].map(([s, t]) => `<li>${s}<p>${cap(t)}</p></li>`).join('')}</ol>` : l.s ? `${PLEG}<ol class="steps" style="padding:0;list-style:none">${l.s.map(([k, t]) => `<li>${F[k]}<p>${cap(t)}</p></li>`).join('')}</ol>` : `<p style="margin:10px 0 16px">V heißt rechte Masche, Knötchen heißt linke Masche. Mehr steckt in keinem dieser Muster.</p><div class="sws">${l.sw.map(([a, b, fn, c]) => `<div>${swatch(fn, c)}<h3 style="margin-top:10px">${a}</h3><p class="soft">${b}</p></div>`).join('')}</div>`}
 <div class="row" style="margin-top:18px;gap:12px 24px"><label class="chk"><input type="checkbox" id="lesdone"${S.done[l.id] ? ' checked' : ''}>Sitzt</label>${l.q || l.bp ? `<a href="${yt(l.q || BP[l.bp][2])}" target="_blank" rel="noopener">Video dazu</a>` : ''}${l.book ? `<span class="soft">Im DK-Buch: ${l.book}</span>` : ''}</div>`;
-  $('lesdone').onchange = e => { S.done = { ...S.done, [l.id]: e.target.checked }; const d = S.done; save(() => db.doc('lernen/fortschritt').set({ done: d })); drawLessons(); };
+  $('lesdone').onchange = e => { S.done = { ...S.done, [l.id]: e.target.checked }; const d = S.done; save(() => db.doc('lernen/fortschritt').set({ done: d })); drawLessons(); }; paintFabs();
 }
 function drawStatic() {
   $('vids').innerHTML = VIDS.map(([i, t, by, why, q]) => `<a class="vid" style="text-decoration:none;color:inherit" href="${yt(q)}" target="_blank" rel="noopener"><span class="im"><img src="img/${i}.jpg" alt="" loading="lazy"></span><h3>${t}</h3><span class="soft">${by}</span><br><span>${why}</span></a>`).join('');
