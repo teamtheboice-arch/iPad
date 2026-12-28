@@ -37,13 +37,27 @@ const FAB = (() => {
     }
     return { out, w, h };
   }
+  const PAT = { links: [1, 1, () => 1], rib1: [2, 1.25, c => c % 2], rib2: [4, 1.2, c => c % 4 > 1], perl: [2, 1, (c, r) => (c + r) % 2] }; // Rapport, Anteil der rechten Maschen, wo steht eine linke?
+  function pattern(kind, g, W, H, CM, D) { // Muster aus rechten (V) und linken Maschen (Querbogen); Rippen ziehen die linken nach hinten
+    const w = CM * 10 / g[0], h = CM * 10 / g[1], [per, f, purl] = PAT[kind], rib = kind[0] === 'r', out = [], ny = Math.ceil(H / h) + 3; let s0 = 0;
+    const X = [-per * w]; for (let c = 0; X.at(-1) < W + 2 * w; c++) X.push(X.at(-1) + w * (rib ? (purl(c) ? 2 - f : f) : 1));
+    for (let r = -2; r < ny; r++) for (let c = 0; c < X.length - 1; c++) {
+      const W1 = X[c + 1] - X[c], x = X[c] + D.n(0, w * .018), y = r * h + D.n(0, h * .03), hk = h * D.n(1, .045), k = rib ? w * f : w;
+      if (!purl(c, r + 2)) for (const q of [-1, 1]) { const cx = x + W1 / 2; out.push({ P: [cx + q * k * .045, y + hk * 1.22, cx + q * k * .13, y + hk * .8, cx + q * k * .31, y + hk * .42, cx + q * k * .285, y - hk * .4], R: k * .212 * D.n(1, .03), pr: 0, r, s0, dz: rib ? .5 : -.35 }); s0 += h * 1.5; }
+      else { const dz = rib ? -1.7 : 0, R = Math.min(k * .2, h * .3);
+        out.push({ P: [x + W1 * .02, y + h * .78, x + W1 * .1, y + h * .04, x + W1 * .9, y + h * .04, x + W1 * .98, y + h * .78], R: R * D.n(1, .05), pr: 1, r, s0, dz: dz + .35 }); s0 += w * 1.4;
+        out.push({ P: [x - W1 * .46, y + h * .62, x - W1 * .36, y + h * 1.2, x + W1 * .36, y + h * 1.2, x + W1 * .46, y + h * .62], R: R * D.n(1, .05), pr: 2, r, s0, dz }); s0 += w * 1.4; }
+    }
+    return { out, w, h };
+  }
   /** Ein Gestrick aus Fäden, die zusammen laufen (stripe: Fäden wechseln alle 4 Reihen) */
-  function cloth(ys, kind, g, W, H, seed, stripe) {
-    const CM = W / 8, k1 = W / 920, D = dice(seed), { out: ps, w, h } = paths(kind, g, W, H, CM, D), WX = noise(D, W, H, 150 * k1), WY = noise(D, W, H, 130 * k1);
+  function cloth(ys, kind, g, W, H, seed, stripe, th = 1) { // th: Fadendicke im Verhältnis zur Masche, unter 1 = locker
+    const CM = W / 8, k1 = W / 920, D = dice(seed), { out: ps, w, h } = (PAT[kind] ? pattern : paths)(kind, g, W, H, CM, D), WX = noise(D, W, H, 150 * k1), WY = noise(D, W, H, 130 * k1);
     const Y = ys.map(y => ({ ...y, rgb: rgb(y.c), rgb2: y.c2 ? rgb(y.c2) : null, spc: (y.sp || []).map(rgb), fz: y.tex === 'flauschig', gl: y.tex === 'glitzer', pa: y.tex === 'pailletten' }));
     const rep = l => l.flatMap(y => Array(y.n).fill(y)), M = Y.filter(y => y.to == null), rows = stripe ? M.map((y, k) => rep([y, ...Y.filter(q => q.to === k || q.to === 'all')])) : null, strands = stripe ? rows.flat() : rep(Y);
     const RGB = new Float32Array(W * H * 3), Z = new Float32Array(W * H).fill(-1e9), L = [-.421, -.622, .662], fuzz = [], T = D.T;
-    for (const { P, R, pr, r, s0 } of ps) {
+    if (th !== 1) for (const q of ps) q.R *= th;
+    for (const { P, R, pr, r, s0, dz = 0 } of ps) {
       const ln = [0, 2, 4].reduce((a, i) => a + Math.hypot(P[i + 2] - P[i], P[i + 3] - P[i + 1]), 0), nt = Math.max(6, ln * 1.5 | 0), nu = Math.max(5, R * 3.2 | 0);
       const use = stripe ? rows[((r >> 2) % rows.length + rows.length) % rows.length] : strands, n = use.length, sum = use.reduce((a, y) => a + y.w, 0), cut = []; let acc = 0; for (const y of use) cut.push(acc += y.w / sum);
       const nc = Math.max(3, ln / (R * 1.3) | 0), cols = use.map(y => Array.from({ length: nc }, () => {
@@ -55,10 +69,10 @@ const FAB = (() => {
         const t = i / (nt - 1), m = 1 - t, a = m * m * m, b = 3 * m * m * t, c = 3 * m * t * t, e = t * t * t, px = a * P[0] + b * P[2] + c * P[4] + e * P[6], py = a * P[1] + b * P[3] + c * P[5] + e * P[7];
         let dx = m * m * (P[2] - P[0]) + 2 * m * t * (P[4] - P[2]) + t * t * (P[6] - P[4]), dy = m * m * (P[3] - P[1]) + 2 * m * t * (P[5] - P[3]) + t * t * (P[7] - P[5]); const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
         const prof = pr ? Math.min(1, Math.max(.35, Math.min(t, m) / .1)) ** .5 : Math.min(1, Math.max(0, Math.min(t / .42, m / .16))) ** .6, rad = R * (.55 + .45 * prof), s = s0 + t * ln;
-        const sn = Math.sin(Math.PI * t), dep = pr === 0 ? 1.5 * Math.sin(Math.PI * t * .97) ** .8 - .15 : pr === 1 ? .95 * sn ** .6 + .25 : pr === 2 ? .8 * sn ** .6 : -.9, tw = s / (R * 3.4) + Math.sin(s / (R * 9) + r) * .6;
+        const sn = Math.sin(Math.PI * t), dep = pr === 0 ? 1.5 * Math.sin(Math.PI * t * .97) ** .8 - .15 : pr === 1 ? .95 * sn ** .6 + .25 : pr === 2 ? .8 * sn ** .6 : -.9, dq = dep + dz, tw = s / (R * 3.4) + Math.sin(s / (R * 9) + r) * .6;
         const sf0 = t * (nc - 1), sg = Math.min(sf0 | 0, nc - 2), fr = sf0 - sg; if (i === nt >> 1) mid.splice(0, 4, px, py, dx, dy);
         for (let j = 0; j < nu; j++) {
-          const [u, hz, th] = us[j], z = R * (hz + dep); let X = px - dy * u * rad, Yy = py + dx * u * rad; const xi = X < 0 ? 0 : X >= W ? W - 1 : X | 0, yi = Yy < 0 ? 0 : Yy >= H ? H - 1 : Yy | 0, q = yi * W + xi;
+          const [u, hz, th] = us[j], z = R * (hz + dq); let X = px - dy * u * rad, Yy = py + dx * u * rad; const xi = X < 0 ? 0 : X >= W ? W - 1 : X | 0, yi = Yy < 0 ? 0 : Yy >= H ? H - 1 : Yy | 0, q = yi * W + xi;
           X = Math.round(X + WX[q] * w * .05); Yy = Math.round(Yy + WY[q] * h * .06); if (X < 0 || X >= W || Yy < 0 || Yy >= H) continue; const o = Yy * W + X; if (z <= Z[o]) continue; Z[o] = z;
           let ix = 0, v = th / Math.PI + .5; if (n > 1) { let f = (th + tw) / 6.28318; f -= Math.floor(f); while (ix < n - 1 && f > cut[ix]) ix++; const lo = ix ? cut[ix - 1] : 0; v = (f - lo) / (cut[ix] - lo); }
           const y = use[ix], sf = y.fz; let ply = v * (n === 1 ? 1 : .9) - s / (R * (n === 1 ? 1.9 : 1.3)); ply -= Math.floor(ply); const pg = Math.abs(ply - .5) * 2;
@@ -110,7 +124,7 @@ const FAB = (() => {
   return (spec, W = 920) => {
     const H = Math.round(W * 14 / 23), y = spec.y, seed = 7; if (!y.length) return cv(W, H);
     const M = y.filter(q => q.to == null), wear = (q, i) => [q, ...y.filter(e => e.to === i || e.to === 'all')];
-    if (spec.mode === 'teile' && M.length > 1) { const C = cv(W, H), x = C.getContext('2d'); M.forEach((q, i) => { const a = Math.round(W * i / M.length), b = Math.round(W * (i + 1) / M.length); x.drawImage(cloth(wear(q, i), spec.kind, spec.g[i], W, H, seed + i, 0), a, 0, b - a, H, a, 0, b - a, H); }); return C; }
-    return cloth(y, spec.kind, spec.g[0], W, H, seed, spec.mode === 'streifen' && M.length > 1);
+    if (spec.mode === 'teile' && M.length > 1) { const C = cv(W, H), x = C.getContext('2d'); M.forEach((q, i) => { const a = Math.round(W * i / M.length), b = Math.round(W * (i + 1) / M.length); x.drawImage(cloth(wear(q, i), spec.kind, spec.g[i], W, H, seed + i, 0, spec.th), a, 0, b - a, H, a, 0, b - a, H); }); return C; }
+    return cloth(y, spec.kind, spec.g[0], W, H, seed, spec.mode === 'streifen' && M.length > 1, spec.th);
   };
 })();
