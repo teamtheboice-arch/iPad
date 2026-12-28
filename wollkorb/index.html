@@ -171,6 +171,9 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .art{margin:12px -4px 0!important}
 .wl{font-weight:500;color:inherit;opacity:.75}
+/* Musterheft */
+.heft{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:38px 28px;margin-top:24px}.heft article{display:grid;gap:10px;align-content:start}.heft .fab{width:100%;height:auto;border-radius:14px}.heft ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.hsch{background:light-dark(#e9ecfb,#2c2450);border-radius:12px;padding:10px;display:grid;place-items:center}.hsch svg{width:100%;max-height:230px}.hleg{display:flex;flex-wrap:wrap;gap:8px 22px}.hleg span{display:flex;align-items:center;gap:6px}.hleg svg{width:30px;height:36px}
 /* Verzieren */
 .dkp{position:relative;border-radius:14px;overflow:hidden}.dkp svg{position:absolute;inset:0;width:100%;height:100%}
 .dkh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}.dkw{display:grid;gap:18px}@media(max-width:760px){.dkh{grid-template-columns:minmax(0,1fr)}}
@@ -218,11 +221,11 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 
 <section class="view" id="v-lernen">
 <div class="pink"><div class="w band"><div class="top"><div><h1>Schau dir an, wie es geht</h1><p id="prog"></p></div></div>
-<div class="seg" id="lseg"></div><div id="lessons" style="background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,34px)"></div></div></div>
+<div class="seg" id="lart"></div><div class="seg" id="lseg"></div><div id="lessons" style="background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,34px)"></div></div></div>
 <div class="w band"><h2 style="margin-bottom:18px">Videos aus deinen TikTok-Tipps</h2><div class="vids" id="vids"></div></div>
 <div class="pink2"><div class="w band"><h2 style="margin-bottom:14px">Welche Nadel zu welcher Wolle?</h2><div class="th" id="thick"></div><p class="soft sm" style="margin-top:10px">Richtwerte. Immer zählt die Angabe auf der Banderole und deine Maschenprobe.</p></div></div>
 <div class="w band"><div class="book"><svg viewBox="0 0 150 190" aria-hidden="true"><path d="M8 10q0-6 6-6h128v176H14q-6 0-6 6z" fill="#c4122f"/><path d="M8 186q0-8 8-8h126v8z" fill="#fff" stroke="#c4122f" stroke-width="2"/><g id="bk"></g><text x="78" y="34" fill="#fff" text-anchor="middle" style="font:400 17px 'Bagel Fat One',sans-serif"><tspan x="78">Die große</tspan><tspan x="78" dy="20">Strickschule</tspan></text></svg>
-<div><h2>Dein DK-Buch daneben legen</h2><p style="margin:10px 0">Bei jeder Technik oben steht ein Stichwort. Damit im Register nachschlagen, Zeichnung und Foto vergleichen, dann erst das Video.</p><a href="https://www.dorlingkindersley.de/9783831052578.pdf">Leseprobe beim Verlag</a></div></div></div></section>
+<div><h2>Dein DK-Buch daneben legen</h2><p style="margin:10px 0">Bei jeder Stricktechnik oben steht ein Stichwort. Damit im Register nachschlagen, Zeichnung und Foto vergleichen, dann erst das Video.</p><a href="https://www.dorlingkindersley.de/9783831052578.pdf">Leseprobe beim Verlag</a></div></div></div></section>
 </main>
 <dialog id="dlg"><button class="x" id="dx" aria-label="Schließen">×</button><div id="dc"></div></dialog>
 <input type="file" id="scanfile" accept="image/*" hidden>

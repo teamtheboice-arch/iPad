@@ -11,7 +11,7 @@ const WEG = { strick: ['Einstricken', 'Motiv entsteht beim Stricken, glatt im St
 const GRO = [[6, '6 cm'], [10, '10 cm'], [16, '16 cm'], [24, '24 cm']];
 /** Gewähltes Motiv; die Babydecke hat von Anfang an eins */
 const dkOf = p => p?.dk ? (MOT[p.dk.m] && WEG[p.dk.w] ? p.dk : null) : p && oid(p) === 'lamm' ? { m: 'lamm', w: p.hk ? 'haekel' : 'stick', s: 24, c: MOT.lamm.c } : null;
-const wegOk = (p, w) => { const g = guide(p), sew = g?.sew, gl = !sew && !p.hk && muOf(p) === 'glatt'; if (w === 'strick') return gl ? '' : sew ? 'nur bei Gestricktem' : cr(p) === 'haekeln' ? 'nur bei der gestrickten Fassung' : 'braucht glatt rechts'; if (w === 'stick' && sew) return 'nur bei Gestricktem und Gehäkeltem'; return ''; };
+const wegOk = (p, w) => { const g = guide(p), sew = g?.sew, gl = !sew && !p.hk && muOf(p) === 'glatt'; if (w === 'strick') return gl ? '' : sew ? 'nur bei Gestricktem' : cr(p) === 'haekeln' ? 'nur bei der gestrickten Fassung' : 'braucht glatt rechts'; if (w === 'stick' && muOf(p) === 'gitter') return 'nicht auf Gitter, zu viele Löcher'; if (w === 'stick' && sew) return 'nur bei Gestricktem und Gehäkeltem'; return ''; };
 const probeG = p => { const g = guide(p); if (!g || g.sew) return [22, 30]; return fabSpec(p).g[0]; };
 /** Motiv auf das Maschenraster legen: Zeilen aus '.', '0', '1' */
 const ras = new Map(), raster = (m, s, g) => { const k = [m, s, ...g].join(); if (ras.has(k)) return ras.get(k); const M = MOT[m], nx = Math.max(5, Math.round(s * g[0] / 10)), ny = Math.max(5, Math.round(s * M.h / M.w * g[1] / 10)), x = document.createElement('canvas').getContext('2d'), P = M.p.map(([d, c]) => [new Path2D(d), c]);

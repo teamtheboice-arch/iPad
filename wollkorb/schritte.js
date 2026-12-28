@@ -79,11 +79,12 @@ function etappen(id, g, z, o = {}) {
         for (let k = 1; k <= K; k++) for (let j = si; j < e; j++) { const s = pc.s[j], l = steps[j].map((b, bi) => [b, bi]).filter(([b]) => !b.c || b.c === (K > 1 ? k : x));
           l.forEach(([b, bi], li) => { const q = { id: [pi, x, k, j, bi].join('-'), k: b.k, pi, si: j, x, X, K, kk: k, part: pc.n.split(',')[0], c: s.c || [0], sp: s.sp, st, gk: li === l.length - 1 && k === K && x === X ? `${pi}-${j}` : '' };
             if (b.k === 'a') { q.t = b.t; q.d = txt(b.d, z); if (b.to) st = at(b.to, z); if (b.r) off += b.r; if (b.t === 'Anschlagen' || b.t === 'Luftmaschenkette') vor = 0; else if (b.r || /aufnehmen|beginnen|Hälfte/.test(b.t)) vor = 4; }
-            else { const base = b.pat === 'rund' ? 'glatt' : b.pat === 'lamm' ? 'glatt' : b.pat, chg = !!o.must && !b.fix && base === o.base, n0 = at(b.n, z), plain = !b.ev.length, h = chg || base === o.base ? o.h : o.hp; q.pat = b.pat; q.rd = RUND.has(b.pat); q.w = b.w || 0; q.must = chg ? o.must : ''; q.off = hk ? off : 0; q.par = b.par;
+            else { const base = b.pat === 'rund' ? 'glatt' : b.pat === 'lamm' ? 'glatt' : b.pat, chg = !!o.must && !b.fix && (hk ? /^(fm|fmr|hst|hstr)$/.test(b.pat) && (HOCH[b.pat] ? { 1: 'fm', 2: 'hst' }[HOCH[b.pat]] : b.pat === 'hstr' ? 'hst' : 'fm') === o.base && (pc.f || o.base) === o.base && at(b.n, z) > 3 : base === o.base), n0 = at(b.n, z), plain = !b.ev.length, h = chg || base === o.base ? o.h : o.hp; q.pat = b.pat; q.rd = RUND.has(b.pat); q.w = b.w || 0; q.must = chg && !hk ? o.must : ''; let hm = null; q.off = hk ? off : 0; q.par = b.par;
               q.n = plain && h && Math.abs(h - 1) > .06 && n0 > 3 && !hk ? Math.max(2, Math.round(n0 * h / 2) * 2) : n0; q.n0 = n0; q.cm = n0 / (pc.g || g.g)[1] * 10; q.ev = {}; q.vst = {}; let cur = st;
               const all = b.ev.flatMap(v => { const f = at(v.f, z); return Array.from({ length: at(v.n, z) }, (_, i) => [f + i * at(v.e, z), v, i]); }).sort((a, c) => a[0] - c[0]);
-              for (const [r, v, i] of all) { const d = typeof v.d === 'function' ? v.d(i) : at(v.d, z), t = typeof v.t === 'function' ? v.t(i, cur) : v.t; q.vst[r] ??= cur; cur += d; q.ev[r] = { t: q.ev[r] ? q.ev[r].t + ' ' + t : t, d, st: cur }; }
-              q.vor = Math.min(vor, 4); vor += n0; st = cur; off += n0; }
+              if (hk && chg && (hm = hmuster(q, all, n0, o.must, o.h))) { q.must = o.must; q.n = hm.n; const V = out.at(-1); if (V?.t === 'Luftmaschenkette' && V.pi === pi && V.si === j) { const L = HMUS[o.must][7].L; V.d = V.d.replace(/\d+ Luftmaschen, ganz/, `${st + L} Luftmaschen, ganz`).replace(/in der \d\./, `in der ${L + 1}.`); } }
+              for (const [r, v, i, dr] of hm ? hm.all : all) { const d = typeof v.d === 'function' ? v.d(i) : at(v.d, z), t0 = typeof v.t === 'function' ? v.t(i, cur) : v.t, t = dr ? hdreh(t0) : t0; q.vst[r] ??= cur; cur += d; q.ev[r] = { t: q.ev[r] ? q.ev[r].t + ' ' + t : t, d, st: cur }; }
+              q.vor = Math.min(vor, 4); vor += hk ? q.n : n0; st = cur; off += hk ? q.n : n0; }
             q.st2 = st; out.push(q); }); }
         si = e; } } });
   (g.steps || []).forEach((t, i) => out.push({ id: 's' + i, k: 'a', t: `Nähen, Schritt ${i + 1}`, d: t, part: 'Nähen', gk: 's' + i, X: 1, K: 1 }));
@@ -92,7 +93,7 @@ function etappen(id, g, z, o = {}) {
 }
 /** Was in Reihe r zu tun ist */
 function reihe(e, r) {
-  const back = !e.rd && (r + e.w) % 2 === 0, v = e.ev[r], m = e.must; let t;
+  const back = !e.rd && (r + e.w) % 2 === 0, v = e.ev[r], m = e.must; let t; if (HMUS[m]) { let st = e.st; for (const k in e.ev) if (+k <= r) st = e.ev[k].st; return { ...hreihe(e, r, v, st), v, back, st }; }
   if (m) { const erst = r === 1 && !v; t = m === 'kraus' ? (e.rd && r % 2 === 0 ? 'Alle Maschen links.' : 'Alle Maschen rechts.') : m === 'glatt' ? (back ? 'Alle Maschen links.' : 'Alle Maschen rechts.') : m === 'links' ? (back ? 'Alle Maschen rechts.' : 'Alle Maschen links.') : erst ? (m === 'rib2' ? '*2 rechts, 2 links* bis zum Ende.' : '*1 rechts, 1 links* bis zum Ende.') : m === 'perl' ? 'Auf ein V links, auf ein Knötchen rechts.' : 'Wie es dich anschaut: V rechts, Knötchen links.'; if (e.pat === 'lamm') t = `Rand 15 Maschen Perlmuster. Mitte: ${t}`; }
   else if (e.pat === 'rib1') t = e.st % 2 ? (back ? '1 links, *1 rechts, 1 links* bis zum Ende.' : '1 rechts, *1 links, 1 rechts* bis zum Ende.') : '*1 rechts, 1 links* bis zum Ende.';
   else t = PT[e.pat][back ? 1 : 0];

@@ -50,9 +50,18 @@ const FAB = (() => {
     }
     return { out, w, h };
   }
+  function hpaths(kind, g, W, H, CM, D) { // Häkelmuster: Stäbchen als gedrehte Pfosten, darüber die Maschenköpfe; Lücken bleiben offen
+    const w = CM * 10 / g[0], h = CM * 10 / g[1], out = [], nx = Math.ceil(W / w) + 3, ny = Math.ceil(H / h) + 3; let s0 = 0;
+    const add = (P, R, pr, r, dz = 0) => { out.push({ P, R: R * D.n(1, .04), pr, r, s0, dz }); s0 += h; }, kopf = (x, y, r, R, dz = .35) => { add([x - w * .12, y + R * 1.1, x + w * .25, y - R * .9, x + w * .75, y - R * .9, x + w * 1.08, y + R * .7], R, 1, r, dz); add([x - w * .08, y + R * 1.5, x + w * .3, y + R * 2.6, x + w * .7, y + R * 2.6, x + w * 1.12, y + R * 1.1], R, 2, r, dz - .1); };
+    for (let r = -2; r < ny; r++) for (let c = -2; c < nx; c++) { const x = c * w + D.n(0, w * .02), y = r * h + D.n(0, h * .015), cx = x + w / 2;
+      if (kind === 'h_stb' || kind === 'h_gitter') { const lu = kind === 'h_gitter' && (c & 1), R = Math.min(w * .25, h * .14); if (!lu) { const k = kind === 'h_gitter' ? 1.25 : 1; for (const q of [-1, 1]) add([cx + q * w * .16 * k, y + h * 1.12, cx + q * w * .3 * k, y + h * .72, cx - q * w * .16, y + h * .5, cx - q * w * .15, y - h * .02], R * k, 0, r, q * .3); add([cx - w * .26 * k, y + h * .66, cx - w * .1, y + h * .5, cx + w * .1, y + h * .48, cx + w * .28 * k, y + h * .42], R * .85, 1, r, .5); } kopf(x, y, r, R * (lu ? .85 : .8), .9); }
+      else if (kind === 'h_rippe') { const R = Math.min(w * .2, h * .13); for (const q of [-1, 1]) add([cx + q * w * .06, y + h * 1.02, cx + q * w * .2, y + h * .8, cx + q * w * .3, y + h * .55, cx + q * w * .34, y + h * .25], R * 1.1, 0, r, -.5); add([x - w * .1, y + h * .3, x + w * .25, y - h * .02, x + w * .75, y - h * .02, x + w * 1.1, y + h * .26], R * 1.35, 1, r, 1.5); add([x - w * .05, y + h * .36, x + w * .3, y + h * .52, x + w * .7, y + h * .52, x + w * 1.08, y + h * .34], R, 2, r, .3); }
+      else { const lu = (c + r) & 1, R = Math.min(w * .3, h * .32); if (!lu) { for (const q of [-1, 1]) add([cx + q * w * .02, y + h * 1.5, cx + q * w * .3, y + h * 1.2, cx + q * w * .56, y + h * .75, cx + q * w * .5, y + h * .05], R * 1.12, 0, r, .5); add([cx - w * .55, y + h * .42, cx - w * .2, y + h * .02, cx + w * .2, y + h * .02, cx + w * .55, y + h * .42], R * .85, 1, r, .9); } else add([x - w * .3, y + h * .62, x + w * .25, y + h * .36, x + w * .75, y + h * .36, x + w * 1.3, y + h * .62], R * 1.1, 1, r, -.2); } }
+    return { out, w, h };
+  }
   /** Ein Gestrick aus Fäden, die zusammen laufen (stripe: Fäden wechseln alle 4 Reihen) */
   function cloth(ys, kind, g, W, H, seed, stripe, th = 1) { // th: Fadendicke im Verhältnis zur Masche, unter 1 = locker
-    const CM = W / 8, k1 = W / 920, D = dice(seed), { out: ps, w, h } = (PAT[kind] ? pattern : paths)(kind, g, W, H, CM, D), WX = noise(D, W, H, 150 * k1), WY = noise(D, W, H, 130 * k1);
+    const CM = W / 8, k1 = W / 920, D = dice(seed), { out: ps, w, h } = (PAT[kind] ? pattern : kind.startsWith('h_') ? hpaths : paths)(kind, g, W, H, CM, D), WX = noise(D, W, H, 150 * k1), WY = noise(D, W, H, 130 * k1);
     const Y = ys.map(y => ({ ...y, rgb: rgb(y.c), rgb2: y.c2 ? rgb(y.c2) : null, spc: (y.sp || []).map(rgb), fz: y.tex === 'flauschig', gl: y.tex === 'glitzer', pa: y.tex === 'pailletten' }));
     const rep = l => l.flatMap(y => Array(y.n).fill(y)), M = Y.filter(y => y.to == null), rows = stripe ? M.map((y, k) => rep([y, ...Y.filter(q => q.to === k || q.to === 'all')])) : null, strands = stripe ? rows.flat() : rep(Y);
     const RGB = new Float32Array(W * H * 3), Z = new Float32Array(W * H).fill(-1e9), L = [-.421, -.622, .662], fuzz = [], T = D.T;
