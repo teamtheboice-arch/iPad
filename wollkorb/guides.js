@@ -77,12 +77,12 @@ const G = {
         { t: 'Mit 5 mm glatt rechts. Nach der ersten und vor der letzten Masche je 1 zunehmen: [11|8|8|4]-mal in jeder 6. Reihe, dann [5|10|9|15]-mal in jeder 4. Reihe. Danach gerade bis [90|90|88|86] Reihen. [74|78|80|84] Maschen locker abketten.', s: [[42, 42, 46, 46], [74, 78, 80, 84]], r: [90, 90, 88, 86], d: [2, 4, [16, 18, 17, 19]] }] },
       { n: 'Halsbündchen', m: 'rund', s: [{ t: `Erst beide Schultern nähen. Mit 4,5 mm rund um den Hals aufnehmen: [30|30|32|34] hinten, 16 links, [14|14|16|18] vorn, 16 rechts, zusammen [76|76|80|84]. 8 Runden ${RIP}. Sehr locker abketten.`, tip: 'Vor dem Abketten den Kopf durchstecken.', s: [[76, 76, 80, 84], [76, 76, 80, 84]], r: 8, mod: [4, 0] }] }],
     lay: [[1, 0, 0, 0], [2, [-27.6, -28.8, -31.2, -33.5], [35, 35, 36, 37], 90, 1], [2, [27.6, 28.8, 31.2, 33.5], [35, 35, 36, 37], -90, 1]], fin: ['Schultern zusammennähen.', 'Halsbündchen stricken.', 'Ärmelmitte oben an die Schulternaht legen, Ärmel gerade an Vorder- und Rückenteil nähen.', 'Seiten und Ärmel in einer langen Naht im Matratzenstich schließen.', 'Einweichen, flach auf Maß legen, trocknen lassen.'] },
-  lamm: { g: [22, 30], nd: '4 mm, Rundnadel 80 cm', meas: ['etwa 70 × 85 cm'], y: [['merino', '#f7a8b8', 'Decke'], ['merino', '#fffaf0', 'Lamm'], ['merino', '#3a302e', 'Ohr, Hufe, Auge']], add: [0, 20, 8], ex: ['2 Maschenmarkierer', 'Wollnadel', 'Stecknadeln'], gl: ['stick'], chart: 'lamm', note: 'Das Lamm wird hinterher aufgestickt. Sieht aus wie eingestrickt und ist viel leichter.',
+  lamm: { g: [22, 30], nd: '4 mm, Rundnadel 80 cm', meas: ['etwa 70 × 85 cm'], y: [['merino', '#f7a8b8', 'Decke'], ['merino', '#fffaf0', 'Lamm'], ['merino', '#3a302e', 'Ohr, Hufe, Auge']], add: [0, 40, 15], ex: ['2 Maschenmarkierer', 'Wollnadel', 'Stecknadeln'], gl: [], note: 'Das Lamm kommt hinterher drauf.',
     pcs: [{ n: 'Decke', s: [
       { t: '155 Maschen in Rosa anschlagen. 24 Reihen Perlmuster: 1 rechts, 1 links im Wechsel, in jeder Reihe versetzt. Jede Reihe beginnt und endet mit 1 rechts.', s: [155, 155], r: 24, mod: [2, 1] },
       { t: 'Markierer nach 15 Maschen und vor den letzten 15. 208 Reihen: am Rand 15 Maschen Perlmuster, Mitte 125 Maschen glatt rechts, Rand 15 Maschen Perlmuster.', tip: 'Lange Reihen: Podcast an.', s: [155, 155], r: 208 },
       { t: '24 Reihen Perlmuster über alle Maschen, wie am Anfang. Im Muster abketten.', s: [155, 155], r: 24 }] }],
-    fin: ['Mitte der glatten Fläche mit Stecknadeln markieren.', 'Lamm nach dem Zählbild im Maschenstich aufsticken: 1 Kästchen = 1 Masche.', 'Fäden innen gut vernähen, damit keine Babyfinger hängen bleiben.', 'Anfeuchten, gerade stecken, trocknen lassen.'] },
+    fin: ['Fäden innen gut vernähen, damit keine Babyfinger hängen bleiben.', 'Anfeuchten, gerade stecken, trocknen lassen.'] },
   kapuze: { g: [13, 18], nd: '6,5 mm, Rundnadel 60 cm (Bündchen 6 mm)', meas: ['Erwachsene, Halsumfang 55 cm'], y: [['nepal', '#6d5348'], ['brushed', '#8a6a55', 'als zweiter Faden dazu']], ex: ['Maschenmarkierer'], gl: ['runde', 'dreina', 'aufn'],
     pcs: [{ n: 'Kapuze', m: 'rund', s: [
       { t: `Mit 6 mm und beiden Garnen 72 Maschen anschlagen, zur Runde schließen. 32 Runden ${RIP}.`, s: [72, 72], r: 32, c: [0, 1], mod: [4, 0] },
@@ -177,10 +177,10 @@ G.katzegrau.pcs.forEach(p => p.s.forEach(s => s.c = [s.c[0], s.c[0]])); G.katzeg
 /* ---------- Rechnen ---------- */
 const at = (v, z) => Array.isArray(v) ? v[z] : v, zs = g => g.sz ? g.sz.length : 1;
 const ballsFor = (need, bm) => Math.ceil(need / bm); // Reserve steckt schon im Bedarf
-const perM = (g, craft) => 100 / g[0] * (craft === 'haekeln' ? 6.5 : 3.17) / 1000; // Meter Faden je Masche
+const perM = (g, craft, f) => 100 / g[0] * (craft === 'haekeln' ? f === 'hst' ? 9.2 : 6.5 : 3.17) / 1000; // Meter Faden je Masche
 function calc(g, z) { // Meter je Garn, 15 % Reserve, auf 10 gerundet
   if (g.sew) return []; const m = g.y.map((_, i) => at(g.add?.[i], z) || 0);
-  for (const p of g.pcs) for (const s of p.s) { const n = (at(s.s[0], z) + at(s.s[1], z)) / 2 * at(s.r, z) * (s.k || 1) * (p.x || 1) * perM(p.g || g.g, g.craft), c = s.c || [0]; c.forEach(i => m[i] += n / (s.sp ? c.length : 1)); }
+  for (const p of g.pcs) for (const s of p.s) { const n = (at(s.s[0], z) + at(s.s[1], z)) / 2 * at(s.r, z) * (s.k || 1) * (p.x || 1) * perM(p.g || g.g, g.craft, p.f || g.f), c = s.c || [0]; c.forEach(i => m[i] += n / (s.sp ? c.length : 1)); }
   return g.y.map(([k, col, role], i) => { const [n, w, gr, bm, tex] = GARN[k], need = Math.ceil(m[i] * 1.15 / 10) * 10; return { n, w, g: gr, bm, tex, c: col, role, need, balls: ballsFor(need, bm) }; });
 }
 const txt = (t, z) => t.replace(/\[([^\]]*\|[^\]]*)\]/g, (_, l) => l.split('|')[z]);

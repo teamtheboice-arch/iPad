@@ -156,7 +156,7 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 .les{padding-block:30px;border-top:2px solid var(--line)}.les:first-child{border:0;padding-top:0}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px;margin:16px 0;counter-reset:s}
 .steps li{counter-increment:s}.steps li>svg,.wo svg,.sws svg{width:100%;display:block;border-radius:12px;background:light-dark(#e9ecfb,#2c2450)}
-.steps svg text,.wo svg text{font:700 15px Figtree,sans-serif;fill:var(--ink)}.nr circle{fill:var(--ink)}.nr text{fill:var(--bg)!important}
+.steps svg text,.wo svg text,.dkm svg text{font:700 15px Figtree,sans-serif;fill:var(--ink)}.nr circle{fill:var(--ink)}.nr text{fill:var(--bg)!important}
 .steps p{margin-top:8px;font-weight:500}.steps p::before{content:counter(s) ". ";font-family:var(--pf)}
 .sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .th{display:grid;grid-template-columns:repeat(7,minmax(94px,1fr));overflow-x:auto;gap:0;text-align:center;line-height:1.3}
@@ -169,6 +169,16 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 .empty{padding:26px 0;max-width:56ch}
 .spin{display:inline-block;width:42px;height:42px;animation:r 1.6s linear infinite;flex:none}@keyframes r{to{rotate:1turn}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.art{margin:12px -4px 0!important}
+.wl{font-weight:500;color:inherit;opacity:.75}
+/* Verzieren */
+.dkp{position:relative;border-radius:14px;overflow:hidden}.dkp svg{position:absolute;inset:0;width:100%;height:100%}
+.dkh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}.dkw{display:grid;gap:18px}@media(max-width:760px){.dkh{grid-template-columns:minmax(0,1fr)}}
+.mo4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.mo4 button,.wege button{border:2px solid var(--line);border-radius:14px;background:none;padding:8px;font-size:15px}.mo4 svg{display:block;width:100%;height:56px;margin-bottom:4px}.mo4 [aria-pressed=true],.wege [aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.dkf{display:grid;gap:18px 30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.dks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.dks button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line)}.dks [aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}.wege button{text-align:left;align-content:start;display:grid;gap:4px}.wege svg{width:100%;height:110px;border-radius:9px;background:var(--pink2)}.wege span{font-size:14px;color:var(--soft)}.wege button:disabled{opacity:.45}
+.dkst .wide{grid-column:span 2}@media(max-width:680px){.dkst .wide{grid-column:auto}}.dkst .wide>svg,.dkm.s>svg{width:100%;max-height:420px;background:var(--pink2);border-radius:14px}
+.dkb{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.dkb .dkp{width:180px;flex:none}.dkm>svg{width:100%;max-width:420px;display:block;border-radius:14px;background:var(--pink2)}
 </style>
 </head>
 <body>
@@ -218,6 +228,7 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <input type="file" id="scanfile" accept="image/*" hidden>
 <div id="toast" role="status" hidden></div>
 <script src="draw.js"></script><script src="stoff.js"></script>
-<script src="orte.js"></script><script src="guides.js"></script><script src="schritte.js"></script><script src="app.js"></script><script src="griffe.js"></script><script src="mit.js"></script>
+<script src="orte.js"></script><script src="guides.js"></script><script src="schritte.js"></script>
+<script src="haekel.js"></script><script src="app.js"></script><script src="griffe.js"></script><script src="deko.js"></script><script src="mit.js"></script>
 </body>
 </html>

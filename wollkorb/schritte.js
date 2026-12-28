@@ -78,10 +78,10 @@ function etappen(id, g, z, o = {}) {
       for (let si = 0; si < steps.length;) { let e = si + 1; const K = pc.s[si].k || 1; if (K > 1) while (e < steps.length && pc.s[e].k) e++; else e = si + 1;
         for (let k = 1; k <= K; k++) for (let j = si; j < e; j++) { const s = pc.s[j], l = steps[j].map((b, bi) => [b, bi]).filter(([b]) => !b.c || b.c === (K > 1 ? k : x));
           l.forEach(([b, bi], li) => { const q = { id: [pi, x, k, j, bi].join('-'), k: b.k, pi, si: j, x, X, K, kk: k, part: pc.n.split(',')[0], c: s.c || [0], sp: s.sp, st, gk: li === l.length - 1 && k === K && x === X ? `${pi}-${j}` : '' };
-            if (b.k === 'a') { q.t = b.t; q.d = txt(b.d, z); if (b.to) st = at(b.to, z); if (b.r) off += b.r; if (b.t === 'Anschlagen') vor = 0; else if (b.r || /aufnehmen|beginnen|Hälfte/.test(b.t)) vor = 4; }
+            if (b.k === 'a') { q.t = b.t; q.d = txt(b.d, z); if (b.to) st = at(b.to, z); if (b.r) off += b.r; if (b.t === 'Anschlagen' || b.t === 'Luftmaschenkette') vor = 0; else if (b.r || /aufnehmen|beginnen|Hälfte/.test(b.t)) vor = 4; }
             else { const base = b.pat === 'rund' ? 'glatt' : b.pat === 'lamm' ? 'glatt' : b.pat, chg = !!o.must && !b.fix && base === o.base, n0 = at(b.n, z), plain = !b.ev.length, h = chg || base === o.base ? o.h : o.hp; q.pat = b.pat; q.rd = RUND.has(b.pat); q.w = b.w || 0; q.must = chg ? o.must : ''; q.off = hk ? off : 0; q.par = b.par;
               q.n = plain && h && Math.abs(h - 1) > .06 && n0 > 3 && !hk ? Math.max(2, Math.round(n0 * h / 2) * 2) : n0; q.n0 = n0; q.cm = n0 / (pc.g || g.g)[1] * 10; q.ev = {}; q.vst = {}; let cur = st;
-              const all = b.ev.flatMap(v => { const f = at(v.f, z); return Array.from({ length: at(v.n, z) }, (_, i) => [f + i * v.e, v, i]); }).sort((a, c) => a[0] - c[0]);
+              const all = b.ev.flatMap(v => { const f = at(v.f, z); return Array.from({ length: at(v.n, z) }, (_, i) => [f + i * at(v.e, z), v, i]); }).sort((a, c) => a[0] - c[0]);
               for (const [r, v, i] of all) { const d = typeof v.d === 'function' ? v.d(i) : at(v.d, z), t = typeof v.t === 'function' ? v.t(i, cur) : v.t; q.vst[r] ??= cur; cur += d; q.ev[r] = { t: q.ev[r] ? q.ev[r].t + ' ' + t : t, d, st: cur }; }
               q.vor = Math.min(vor, 4); vor += n0; st = cur; off += n0; }
             q.st2 = st; out.push(q); }); }
@@ -96,6 +96,7 @@ function reihe(e, r) {
   if (m) { const erst = r === 1 && !v; t = m === 'kraus' ? (e.rd && r % 2 === 0 ? 'Alle Maschen links.' : 'Alle Maschen rechts.') : m === 'glatt' ? (back ? 'Alle Maschen links.' : 'Alle Maschen rechts.') : m === 'links' ? (back ? 'Alle Maschen rechts.' : 'Alle Maschen links.') : erst ? (m === 'rib2' ? '*2 rechts, 2 links* bis zum Ende.' : '*1 rechts, 1 links* bis zum Ende.') : m === 'perl' ? 'Auf ein V links, auf ein Knötchen rechts.' : 'Wie es dich anschaut: V rechts, Knötchen links.'; if (e.pat === 'lamm') t = `Rand 15 Maschen Perlmuster. Mitte: ${t}`; }
   else if (e.pat === 'rib1') t = e.st % 2 ? (back ? '1 links, *1 rechts, 1 links* bis zum Ende.' : '1 rechts, *1 links, 1 rechts* bis zum Ende.') : '*1 rechts, 1 links* bis zum Ende.';
   else t = PT[e.pat][back ? 1 : 0];
+  if (HOCH[e.pat]) { const L = r > 1 || e.vor ? `Wenden, ${HOCH[e.pat]} ${HOCH[e.pat] > 1 ? 'Luftmaschen' : 'Luftmasche'}. ` : ''; let st = e.st; for (const k in e.ev) if (+k <= r) st = e.ev[k].st; return { t: v ? (v.t === 'Farbe wechseln.' ? `Farbe wechseln. ${t}` : v.t) : t, L, v, back, st }; }
   let st = e.st; for (const k in e.ev) if (+k <= r) st = e.ev[k].st;
   if (v && !v.d && /^Farbe wechseln\.$/.test(v.t)) return { t: `${v.t} Dann: ${t}`, v, back, st };
   return { t: v ? (m && !/abketten|verdoppeln|\*/.test(v.t) ? v.t.replace(/Rest rechts/, 'Rest im Muster') : v.t) : t, v, back, st };
