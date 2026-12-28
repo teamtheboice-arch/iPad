@@ -56,15 +56,56 @@ const del = async (col, it, name) => { const { id, ...d } = it; if (await save((
 const lvl = n => `<span class="lv" title="${LEVEL[n] || ''}">${[1, 2, 3, 4].map(i => `<svg viewBox="0 0 20 18"><path d="M3 3l7 11 7-11" fill="none" stroke="${i <= n ? 'var(--red)' : 'var(--line)'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`).join('')}</span>`;
 const nm = y => { const [, a, b] = /^([^,]+), (.+)$/.exec(y.name || '') || [, y.name]; return [a, b]; }; // „Farbe, Garn“: Farbe groß, Garn darunter
 const metres = y => num(y.balls) * num(y.m);
-const guide = p => p && Object.hasOwn(G, p.id) ? G[p.id] : null, zOf = p => { const n = zs(guide(p) || {}); return Math.min(n - 1, p.gs ?? (n > 1 ? 1 : 0)); };
+const guide = p => { const k = p?.base || p?.id, g = p && Object.hasOwn(G, k) ? G[k] : null; return g && p.mix ? mixGuide(p, g) : g; }, zOf = p => { const n = zs(guide(p) || {}); return Math.min(n - 1, p.gs ?? (n > 1 ? 1 : 0)); };
 /** Garnbedarf eines Projekts: aus der eigenen Anleitung, sonst aus den eingetragenen Metern. */
 function needs(p) {
+  if (p?.mix) return mixNeeds(p);
   const g = guide(p); if (g) return calc(g, zOf(p)); const need = num(p?.need), bm = num(p?.ballm); if (!need) return [];
   return [{ n: p.yarn || wn(p.weight) || 'Garn', w: p.weight || '', g: 50, bm, tex: p.texture || 'glatt', c: hex(p.color, '#3d4fa8'), need, balls: bm ? ballsFor(need, bm) : 0 }];
 }
 const kn2 = n => `${n} Knäuel`;
 const needTxt = p => { const l = needs(p), n = l.reduce((a, y) => a + y.balls, 0); return guide(p)?.sew ? 'Stoffreste' : n ? kn2(n) : l.length ? `${de(l[0].need, 0)} m` : ''; };
+/* ---------- Kombis: Garne aus dem Regal, frei tauschbar ---------- */
+const MODE = { zusammen: 'Alle Fäden zusammen wie einen Faden stricken.', streifen: 'Ein Faden, alle 4 Runden Farbe wechseln.', teile: 'Jedes Garn für einen anderen Teil.' };
+const KIND = { halstuch: 'kraus', mohairtuch: 'kraus', katzegrau: 'haekeln', katzebeige: 'haekeln' };
+const loop = y => /boucl/i.test(y.name || ''), yarnOf = e => S.yarn?.find(y => y.id === e.y) || null;
+// Wie dick ein Faden im Gestrick wirkt: Gramm je Meter, Flausch trägt mehr auf als er wiegt
+const thick = y => { const t = y && num(y.m) && num(y.g) ? num(y.g) / num(y.m) : .2; return t * (!y || y.texture !== 'flauschig' ? 1 : loop(y) ? 1.87 : 2.75); };
+const units = (p, l) => p.mode === 'zusammen' ? [l] : l.map(e => [e]), dens = l => l.reduce((a, e) => a + thick(yarnOf(e)) * e.n, 0);
+/** Maschen im Verhältnis zur Ur-Kombi: über 1 = dünner und schmaler, unter 1 = dicker */
+const ratios = p => { const o = units(p, p.mix0 || p.mix).map(dens); return units(p, p.mix).map((u, i) => Math.min(2.2, Math.max(.5, Math.sqrt((o[i] ?? o[0]) / (dens(u) || 1))))); };
+const lenOf = p => { if (num(p.len)) return num(p.len); const g = G[p.base]; return calc(g, zOf(p)).reduce((a, y) => a + y.need, 0) / (p.mode === 'zusammen' ? 1 : p.mix.length); };
+function mixNeeds(p) {
+  if (!S.yarn) return []; const L = lenOf(p);
+  return p.mix.map(e => { const y = yarnOf(e), need = Math.ceil((num(e.m) || L) * e.n / 10) * 10, bm = num(y?.m); return { n: y?.name || 'Garn fehlt im Regal', w: y?.weight || '', g: num(y?.g), bm, tex: y?.texture || 'glatt', c: hex(y?.color, '#8d92a3'), c2: y?.color2, need, balls: bm ? ballsFor(need, bm) : 0, role: [e.role, e.n > 1 ? `${e.n} Fäden zusammen` : ''].filter(Boolean).join(', '), e, y }; });
+}
+/** Was andere Kombis von diesem Garn schon verplanen */
+const planned = (yid, pid) => (S.projects || []).filter(q => q.mix && q.id !== pid && q.status !== 'fertig').flatMap(q => mixNeeds(q).filter(x => x.e.y === yid && x.balls).map(x => [q, x.balls]));
+function mixFit(p) {
+  const l = mixNeeds(p); if (!l.length) return null; const by = {}; for (const x of l) (by[x.e.y] ||= { ...x, need: 0 }).need += x.need;
+  const miss = Object.values(by).map(x => !x.y ? 'ein Garn' : !x.bm ? `die Meterangabe für ${nm(x.y)[0]}` : x.need > metres(x.y) ? `${de(x.need - metres(x.y), 0)} m ${nm(x.y)[0]}` : '').filter(Boolean);
+  return { ok: !miss.length, miss: miss.join(' und ') };
+}
+function mixGuide(p, g) { // Grundanleitung mit den Farben und Hinweisen dieser Kombi
+  const c = p.mix.map(e => hex(yarnOf(e)?.color, '#8d92a3')), st = p.mode === 'streifen' && c.length > 1;
+  return { ...g, y: st ? c.slice(0, 2).map(v => ['merino', v]) : g.y.map((y, i) => [y[0], (i ? c.at(-1) : c[0]) || y[1], y[2]]), note: [p.mixn, MODE[p.mode]].filter(Boolean).join(' '),
+    pcs: g.pcs.map(q => ({ ...q, s: q.s.map(s => ({ ...s, t: s.t.replace('beiden Garnen', 'allen Fäden'), ...(st ? { c: [0, 1], sp: 1 } : {}) })) })) };
+}
+const fabSpec = p => { const g = G[p.base].g, r = ratios(p), f = p.mode === 'zusammen' ? [r[0]] : p.mode === 'streifen' ? [r.reduce((a, b) => a + b, 0) / r.length] : r;
+  return { kind: KIND[p.base] || 'glatt', mode: p.mode, g: f.map(v => g.map(n => +(n * v).toFixed(1))), y: p.mix.map(e => { const y = yarnOf(e) || {}; return { c: hex(y.color, '#8d92a3'), c2: y.color2 ? hex(y.color2) : '', n: e.n, tex: y.texture || 'glatt', loop: loop(y), w: +Math.sqrt((num(y.m) && num(y.g) ? num(y.g) / num(y.m) : .2) * (y.texture === 'flauschig' ? 1.5 : 1)).toFixed(3), mel: num(y.mel) || 0, sp: (y.sp || []).map(v => hex(v)) }; }) }; };
+const fabs = new Map(), sigOf = p => JSON.stringify(fabSpec(p)); let fabRun = false;
+/** Fertiges Bild, falls es zur aktuellen Kombi passt; sonst eine Leinwand, die paintFabs() bestrickt */
+const fabPic = (p, big) => { if (!S.yarn) return '<span class="fab"></span>'; const s = sigOf(p); return s === p.fsig && img(p.fimg) ? `<img class="fab" src="${img(p.fimg)}" alt="Stoffbild ${esc(p.title)}">` : `<canvas class="fab" role="img" aria-label="Stoffbild ${esc(p.title)}" data-fab="${esc(s)}" data-w="${big ? 920 : 460}" width="${big ? 920 : 460}" height="${big ? 560 : 280}"></canvas>`; };
+async function paintFabs() { // nacheinander, damit die Seite bedienbar bleibt; das offene Projekt zuerst
+  if (fabRun) return; fabRun = true;
+  try { for (let c; (c = document.querySelector('dialog canvas[data-fab]') || document.querySelector('canvas[data-fab]'));) {
+    const s = c.dataset.fab, w = +c.dataset.w, k = w + s; await new Promise(r => setTimeout(r, 40)); if (!c.isConnected) continue;
+    if (!fabs.has(k)) { if (fabs.size > 40) fabs.delete(fabs.keys().next().value); fabs.set(k, FAB(JSON.parse(s), w)); }
+    c.getContext('2d').drawImage(fabs.get(k), 0, 0); delete c.dataset.fab;
+  } } catch (e) { console.error(e); document.querySelectorAll('canvas[data-fab]').forEach(c => delete c.dataset.fab); } fabRun = false;
+}
 function fit(p) { // Reicht der Vorrat? Je Garnstärke, glatt und flauschig getrennt; jede Farbe muss aus einem Posten kommen
+  if (p.mix) return mixFit(p);
   const l = needs(p).filter(y => y.w); if (!l.length || !S.yarn?.length) return null; const miss = {}, fl = y => (y.tex ?? y.texture) === 'flauschig', lots = S.yarn.map(y => ({ w: y.weight, f: fl(y), m: metres(y) }));
   for (const y of [...l].sort((a, b) => b.need - a.need)) {
     const lot = lots.filter(s => s.w === y.w && s.f === fl(y)).sort((a, b) => b.m - a.m)[0], m = y.need - (lot?.m || 0), k = wn(y.w) + (fl(y) ? ' in Flausch' : ''); if (lot) lot.m = Math.max(0, -m); if (m > 0) miss[k] = (miss[k] || 0) + m;
@@ -107,16 +148,16 @@ function drawStash() {
   $('basic').innerHTML = rest.map(([b, i]) => `<button data-i="${i}">${thing({ kind: b[0], color: b[3] })}<span class="cap"><b>${b[1]}</b><span>${b[2]}</span></span></button>`).join(''); $('basic').parentElement.hidden = !rest.length;
 }
 const sortP = l => [...l].sort((a, b) => num(a.ord) - num(b.ord));
-const pimg = (p, c = '') => img(p.img) ? `<img src="${img(p.img)}" alt="${esc(p.alt || p.title)}" ${c}>` : p.craft === 'naehen' ? thing({ kind: 'stoff', color: '#3d4fa8' }) : pile({ balls: 1, color: '#c4122f' });
+const pimg = (p, c = '') => p.mix && !img(p.img) ? fabPic(p) : img(p.img) ? `<img src="${img(p.img)}" alt="${esc(p.alt || p.title)}" ${c}>` : p.craft === 'naehen' ? thing({ kind: 'stoff', color: '#3d4fa8' }) : pile({ balls: 1, color: '#c4122f' });
 function drawProjects() {
   const l = S.projects; if (!l) return $('wallp').innerHTML = wait;
   $('way').innerHTML = sortP(l.filter(p => num(p.way))).sort((a, b) => a.way - b.way).map(p => `<button data-id="${esc(p.id)}" class="${p.status === 'fertig' ? 'done' : ''}">${pimg(p)}<b>${esc(p.short || p.title)}</b><span>${esc(p.learn || '')}</span></button>`).join('');
   $('way').closest('.pink').querySelector('p').hidden = !$('way').innerHTML;
-  const fl = [['', 'Alle ' + l.length], ...STAT.filter(s => l.some(p => p.status === s[0])), ...CRAFT.filter(c => l.some(p => p.craft === c[0]))]; if (!fl.some(x => x[0] === S.f.p)) S.f.p = '';
+  const fl = [['', 'Alle ' + l.length], ...STAT.filter(s => l.some(p => p.status === s[0])), ...(l.some(p => p.mix) ? [['mix', 'Kombis']] : []), ...CRAFT.filter(c => l.some(p => p.craft === c[0]))]; if (!fl.some(x => x[0] === S.f.p)) S.f.p = '';
   seg('pseg', fl, S.f.p);
-  $('wallp').innerHTML = sortP(l).filter(p => !S.f.p || p.status === S.f.p || p.craft === S.f.p).map(p => { const f = fit(p); return `<button class="pc" data-id="${esc(p.id)}"><span class="im">${pimg(p, 'loading="lazy"')}${p.status !== 'wunsch' ? `<span class="st ${p.status === 'arbeit' ? 'a' : ''}">${(STAT.find(s => s[0] === p.status) || [, ''])[1]}</span>` : ''}</span><h3>${esc(p.title)}</h3><span class="sm">${lvl(num(p.level))}${LEVEL[num(p.level)] || ''}</span>${needTxt(p) ? `<span class="sm kn">${needTxt(p)}${f?.ok ? ', <span class="fit">Vorrat reicht</span>' : ''}</span>` : ''}</button>`; }).join('') || `<p class="empty">Noch nichts hier.</p>`;
+  $('wallp').innerHTML = sortP(l).filter(p => !S.f.p || p.status === S.f.p || p.craft === S.f.p || (S.f.p === 'mix' && p.mix)).map(p => { const f = fit(p); return `<button class="pc" data-id="${esc(p.id)}"><span class="im">${pimg(p, 'loading="lazy"')}${p.status !== 'wunsch' ? `<span class="st ${p.status === 'arbeit' ? 'a' : ''}">${(STAT.find(s => s[0] === p.status) || [, ''])[1]}</span>` : ''}</span><h3>${esc(p.title)}</h3><span class="sm">${lvl(num(p.level))}${LEVEL[num(p.level)] || ''}</span>${needTxt(p) ? `<span class="sm kn">${needTxt(p)}${f?.ok ? ', <span class="fit">Vorrat reicht</span>' : ''}</span>` : ''}</button>`; }).join('') || `<p class="empty">Noch nichts hier.</p>`;
   const q = $('q-proj'), v = q.value; q.innerHTML = '<option value="">Egal, zeig mir Gutes</option>' + sortP(l).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join(''); q.value = v;
-  const c = $('f-proj'); c.innerHTML = '<option value="">Nicht umrechnen</option>' + sortP(l).filter(p => needs(p).length).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join(''); if (!l.some(p => p.id === S.f.c)) S.f.c = ''; c.value = S.f.c; drawNeed(); if (S.finds) drawFinds(); drawResults();
+  const c = $('f-proj'); c.innerHTML = '<option value="">Nicht umrechnen</option>' + sortP(l).filter(p => needs(p).length).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join(''); if (!l.some(p => p.id === S.f.c)) S.f.c = ''; c.value = S.f.c; drawNeed(); if (S.finds) drawFinds(); drawResults(); paintFabs();
 }
 const proj = id => S.projects?.find(p => p.id === id);
 function drawNeed() { const p = proj($('q-proj').value), l = p ? needs(p) : [], g = guide(p); $('needinfo').innerHTML = !p || !['wolle', 'stoff'].includes($('q-cat').value) ? '' : g?.sew ? `Dafür brauchst du: ${esc(g.stoff)}.` : l.length ? `<b>Dafür brauchst du${g?.sz ? ` in Größe ${g.sz[zOf(p)]}` : ''}:</b> ${l.map(y => `${de(y.need, 0)} m ${wn(y.w)}${y.role ? ` (${esc(y.role)})` : ''}${y.balls ? `, bei ${de(y.bm, 0)} m je Knäuel ${kn2(y.balls)}` : ''}`).join('. ')}.` : 'Zu diesem Projekt fehlen die Meter. Beim Projekt eintragen, dann rechnet die Suche die Knäuel aus.'; }
@@ -165,13 +206,56 @@ function drawStatic() {
 const draw = { yarn: () => { drawYarn(); drawProjects(); }, projects: drawProjects, stash: drawStash, finds: drawFinds, places: drawPlaces };
 
 /* ---------- Dialoge ---------- */
-const show = h => { $('dc').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; };
+const show = h => { $('dc').innerHTML = h; if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0; paintFabs(); };
 const close = () => { S.open = null; $('dlg').close(); };
 $('dx').onclick = close; $('dlg').addEventListener('close', () => S.open = null);
 $('dlg').addEventListener('click', e => { if (e.target === $('dlg') && !$('dc').querySelector('form')) close(); });
 
+/* ---------- Kombi: ansehen und Garne tauschen ---------- */
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function setMix(p, mix) { p.mix = mix; upd('projects', p.id, { mix }); drawProjects(); mixDlg(p.id); }
+function mixDlg(id) {
+  const p = proj(id); if (!p) return; S.open = null; const l = needs(p), f = fit(p), g = guide(p), r = ratios(p), n = l.reduce((a, x) => a + x.balls, 0);
+  const worst = r.reduce((a, b) => Math.abs(Math.log(b)) > Math.abs(Math.log(a)) ? b : a, 1), pc = Math.round(Math.abs(1 - 1 / worst) * 100);
+  const size = l.some(x => !x.bm) ? '<p class="hint"><b>Dicke unbekannt:</b> Gramm und Meter beim Garn eintragen, dann rechne ich Größe und Knäuel aus.</p>' : worst > 1.1 ? `<p class="hint"><b>Wird dünner:</b> mit der Maschenzahl der Anleitung etwa ${pc} % schmaler. Dickeres Garn nehmen oder einen Faden mehr.</p>` : worst < .9 ? `<p class="hint"><b>Wird dicker:</b> mit der Maschenzahl der Anleitung etwa ${pc} % breiter. Dünneres Garn nehmen oder einen Faden weniger.</p>` : '<p class="hint ok"><b>Dicke passt</b> zur Anleitung. Trotzdem zuerst eine Maschenprobe.</p>';
+  const slot = (x, i) => { const have = num(x.y?.balls), res = planned(x.e.y, id), used = res.reduce((a, q) => a + q[1], 0), clash = x.balls && have >= x.balls && have - used < x.balls;
+    return `<li><button class="ys" data-swap="${i}" aria-label="${esc(x.n)} tauschen">${pile({ balls: x.balls || 1, color: x.c, color2: x.c2, texture: x.tex })}</button><div><b>${esc(x.y ? nm(x.y)[0] : x.n)}</b><span>${esc(x.y ? nm(x.y)[1] || '' : 'Bitte ein anderes wählen')}${x.e.role ? `, ${esc(x.e.role)}` : ''}</span>
+<span>${de(x.need, 0)} m${x.balls ? ` = <b>${kn2(x.balls)}</b>, du hast ${de(have)}` : x.y ? ', Meter auf der Banderole fehlen noch' : ''}</span>${x.y && x.bm && have * x.bm < x.need ? '<span class="miss">Reicht nicht</span>' : clash ? `<span class="miss">Auch verplant für ${esc(res.map(q => q[0].short || q[0].title).join(', '))}</span>` : ''}
+<div class="row"><button class="b" data-swap="${i}">Tauschen</button>${p.mode === 'streifen' ? '' : `<span class="st2"><button data-n="${i}" data-d="-1" aria-label="Ein Faden weniger"${x.e.n < 2 ? ' disabled' : ''}>−</button><span>${x.e.n} ${x.e.n === 1 ? 'Faden' : 'Fäden'}</span><button data-n="${i}" data-d="1" aria-label="Ein Faden mehr"${x.e.n > 3 ? ' disabled' : ''}>+</button></span>`}${l.length > 1 && p.mode !== 'teile' ? `<button class="b" data-rm="${i}">Weglassen</button>` : ''}</div></div></li>`; };
+  show(`<div class="mx">${fabPic(p, true)}<div class="tx"><div><h2>${esc(p.title)}</h2><p class="soft sm" style="margin-top:6px">8 cm Stoff in echter Maschengröße, aus deinen Garnen berechnet. Kein Foto.</p></div>${p.note ? `<p>${esc(p.note)}</p>` : ''}
+<section><h3>Deine Garne${n ? `: ${kn2(n)}` : ''}</h3><p class="soft">${MODE[p.mode]} Knäuel antippen zum Tauschen, das Bild strickt sich neu.</p><ul class="ysl">${l.map(slot).join('')}</ul>
+<div class="row">${p.mode !== 'teile' && l.length < 5 ? '<button class="b" data-swap="add">Garn dazunehmen</button>' : ''}${same(p.mix, p.mix0) ? '' : '<button class="b" id="m-reset">Zurück zur Ur-Kombi</button>'}<button class="b" id="m-copy">Als neue Kombi kopieren</button></div></section>
+${size}${f ? `<p>${f.ok ? '<span class="fit">Dein Vorrat reicht.</span>' : `<span class="miss">Es fehlt: ${esc(f.miss)}.</span>`}</p>` : ''}${g ? `<p><b>${g.craft === 'haekeln' ? 'Häkelnadel' : 'Nadel'}</b> ${esc(g.nd.replace('Häkelnadel ', ''))}</p>` : ''}
+<div class="row">${g ? '<button class="b p" id="p-guide">Eigene Anleitung</button>' : ''}<button class="b" id="p-find">Wolle dafür suchen</button></div>
+<label>Stand<select id="p-stat">${opt(STAT, p.status)}</select></label><div class="row"><button class="b" id="p-edit">Bearbeiten</button><button class="b" id="p-del">Löschen</button></div></div></div>`);
+  dlgBtns(p, g); const mix = () => p.mix.map(e => ({ ...e }));
+  $('dc').querySelectorAll('[data-swap]').forEach(b => b.onclick = () => pickYarn(id, b.dataset.swap === 'add' ? -1 : +b.dataset.swap));
+  $('dc').querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const m = mix(), top = $('dlg').scrollTop, i = +b.dataset.n; m[i].n = Math.min(4, Math.max(1, m[i].n + +b.dataset.d)); setMix(p, m); $('dlg').scrollTop = top; $('dc').querySelector(`[data-n="${i}"][data-d="${b.dataset.d}"]:not(:disabled)`)?.focus({ preventScroll: true }); });
+  $('dc').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => setMix(p, mix().filter((_, i) => i !== +b.dataset.rm)));
+  if ($('m-reset')) $('m-reset').onclick = () => setMix(p, p.mix0.map(e => ({ ...e })));
+  $('m-copy').onclick = async () => { const { id: _, gd, img: _i, ...d } = p; if (await save(() => db.collection('projects').add({ ...d, title: `${p.title}, Variante`, status: 'wunsch', mix: mix(), mix0: p.mix0, ord: num(p.ord) + .5 }))) { close(); toast('Variante liegt bei deinen Projekten'); } };
+}
+function pickYarn(id, i) {
+  const p = proj(id), cur = p.mix[i], cy = cur && yarnOf(cur), L = num(cur?.m) || lenOf(p), n = cur?.n || 1, T = cy ? thick(cy) : 0;
+  const card = y => { const res = planned(y.id, id).reduce((a, q) => a + q[1], 0), own = p.mix.filter((e, k) => e.y === y.id && k !== i).length, need = num(y.m) ? ballsFor(L * n, num(y.m)) : 0, free = Math.max(0, num(y.balls) - res);
+    return `<button data-y="${esc(y.id)}" aria-pressed="${y.id === cur?.y}">${pile(y)}<span class="cap"><b>${esc(nm(y)[0])}</b><span>${esc(nm(y)[1] || wn(y.weight))}</span><span class="${need && num(y.balls) < need ? 'miss' : ''}">${need ? `braucht ${need}, du hast ${de(y.balls)}` : 'Meter unbekannt'}</span>${res ? `<span>${de(free)} noch nicht verplant</span>` : own ? '<span>schon in dieser Kombi</span>' : ''}</span></button>`; };
+  const near = y => T && y.weight !== 'beilauf' && Math.abs(Math.log(thick(y) / T)) < .22, bl = y => y.weight === 'beilauf', A = S.yarn.filter(near), B = S.yarn.filter(y => !near(y) && !bl(y)), C = S.yarn.filter(bl), sec = (t, s, l) => l.length ? `<section><h3>${t}</h3><p class="soft">${s}</p><div class="pick">${l.map(card).join('')}</div></section>` : '';
+  const li = [sec('Gleich dick', 'Passt ohne Umrechnen.', A), sec(T ? 'Dünner oder dicker' : 'Aus deinem Regal', 'Ändert die Größe. Wie viel, steht danach beim Projekt.', B), sec('Glitzer und Pailletten', 'Zum Mitstricken neben einem anderen Garn.', C)];
+  show(`<div class="gd"><button class="b" id="g-back">Zurück</button><h2>${cy ? `${esc(nm(cy)[0])} tauschen gegen` : i < 0 ? 'Garn dazunehmen' : 'Garn wählen'}</h2>${(i < 0 ? [li[2], li[1]] : li).join('') || '<p>Dein Regal ist noch leer.</p>'}</div>`);
+  $('g-back').onclick = () => mixDlg(id);
+  $('dc').querySelectorAll('[data-y]').forEach(b => b.onclick = () => { const m = p.mix.map(e => ({ ...e })); i < 0 ? m.push({ y: b.dataset.y, n: 1 }) : m[i].y = b.dataset.y; setMix(p, m); });
+}
+function dlgBtns(p, g) {
+  const id = p.id;
+  $('p-stat').onchange = e => upd('projects', id, { status: e.target.value });
+  if (g) $('p-guide').onclick = () => guideDlg(id);
+  $('p-edit').onclick = () => form('projects', p);
+  $('p-del').onclick = () => { close(); del('projects', p, p.title); };
+  $('p-find').onclick = () => { close(); location.hash = 'angebote'; $('q-cat').value = p.craft === 'naehen' ? 'stoff' : 'wolle'; $('q-proj').value = id; drawNeed(); $('q-text').focus(); };
+}
+
 function projectDlg(id) {
-  const p = S.projects.find(x => x.id === id); if (!p) return; S.open = null;
+  const p = S.projects.find(x => x.id === id); if (!p) return; if (p.mix) return mixDlg(id); S.open = null;
   const f = fit(p), g = guide(p), own = needs(p), ob = num(p.need) && num(p.ballm) ? Math.ceil(num(p.need) / num(p.ballm)) : 0;
   const need = g?.sew ? `<div class="need">${thing({ kind: 'stoff' })}<div><b>${esc(g.stoff)}</b></div></div>` : own.length ? `<div class="needs">${needRows(own)}<p>${g ? `Für die eigene Anleitung${g.sz ? `, Größe ${g.sz[zOf(p)]}` : ''}, mit Reserve.` : ''}${g && p.need ? ` Original: ${de(p.need, 0)} m${ob ? `, etwa ${kn2(ob)}` : ''}.` : ''}${f ? ` ${f.ok ? '<span class="fit">Dein Vorrat reicht.</span>' : `<span class="miss">Im Regal fehlen ${f.miss}.</span>`}` : ''}</p></div>` : p.yarn ? `<p><b>Garn</b> ${esc(p.yarn)}</p>` : '';
   const T = { anschlag: 'Anschlagen', rechts: 'Rechte Masche', links: 'Linke Masche', muster: 'Muster', zunahme: 'Zunehmen', abketten: 'Abketten' };
@@ -180,11 +264,7 @@ ${p.note ? `<p>${esc(p.note)}</p>` : ''}${need}${p.needle ? `<p><b>${g ? 'Nadel 
 ${(p.tech || []).length ? `<div><b>Das brauchst du</b><div class="tags" style="margin-top:8px">${p.tech.map(t => T[t] ? `<a href="#lernen" data-les="${t}">${S.done[t] ? '✓ ' : ''}${T[t]}</a>` : `<span>${esc(t)}</span>`).join('')}</div></div>` : ''}
 <div class="row">${g ? '<button class="b p" id="p-guide">Eigene Anleitung</button>' : ''}${https(p.url) ? `<a class="b${g ? '' : ' p'}" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.linkt || (g ? 'Original-Anleitung' : 'Zur Anleitung'))}</a>` : ''}<button class="b" id="p-find">${p.craft === 'naehen' ? 'Stoff' : 'Wolle'} dafür suchen</button></div>
 <label>Stand<select id="p-stat">${opt(STAT, p.status)}</select></label><div class="row"><button class="b" id="p-edit">Bearbeiten</button><button class="b" id="p-del">Löschen</button></div></div></div>`);
-  $('p-stat').onchange = e => upd('projects', id, { status: e.target.value });
-  if (g) $('p-guide').onclick = () => guideDlg(id);
-  $('p-edit').onclick = () => form('projects', p);
-  $('p-del').onclick = () => { close(); del('projects', p, p.title); };
-  $('p-find').onclick = () => { close(); location.hash = 'angebote'; $('q-cat').value = p.craft === 'naehen' ? 'stoff' : 'wolle'; $('q-proj').value = id; drawNeed(); $('q-text').focus(); };
+  dlgBtns(p, g);
   $('dc').querySelectorAll('[data-les]').forEach(a => a.onclick = () => { S.f.l = a.dataset.les; drawLessons(); close(); });
 }
 
@@ -222,7 +302,7 @@ function guideDlg(id) {
   const body = g.sew ? `<section><h3>Schnitt, 1 Kästchen = 1 cm</h3><div class="sews">${SCHNITT.teile.map(t => `<figure style="--w:${t.w - (t.off?.[0] || 0) + 1}">${sewPic(t)}<figcaption><b>${t.n}</b><br>${t.x}</figcaption></figure>`).join('')}</div><p class="soft sm">Rosa Fläche = Nahtlinie. 0,7 cm Zugabe rundum dazurechnen. Punkte treffen beim Nähen aufeinander.</p></section><section><h3>Nähen</h3><ol class="steps tx1">${g.steps.map((t, i) => li('s' + i, '', '', t)).join('')}</ol></section>`
     : g.pcs.map((q, i) => { const gg = q.g || g.g, rl = s => { const f = q.m !== 'rund' || (/Reihe/.test(s.t) && !/Runde/.test(s.t)), n = at(s.r, z); return `${n} ${einh || !f ? (n === 1 ? 'Runde' : 'Runden') : n === 1 ? 'Reihe' : 'Reihen'}`; }; return `<section><h3>${q.n}${q.x ? `, ${q.x}-mal stricken` : ''}</h3><ol class="steps">${q.s.map((s, j) => { const a = at(s.s[0], z), b = at(s.s[1], z), r = at(s.r, z); return li(`${i}-${j}`, stepPic(q, z, g, j), `<span>${a === b ? a : `${a} bis ${b}`} Maschen${s.k ? ' je Seite' : ''}</span><span>${rl(s)}</span><span>${de(r / gg[1] * 10, r / gg[1] < 1 ? 1 : 0)} cm</span>`, txt(s.t, z), s.tip && txt(s.tip, z)); }).join('')}</ol></section>`.replace('-mal stricken', einh ? '-mal häkeln' : '-mal stricken'); }).join('') + `<section><h3>Zusammensetzen</h3><div class="zus">${g.lay ? layPic(g, z) : ''}<ol class="steps tx1">${g.fin.map((t, i) => li('f' + i, '', '', txt(t, z))).join('')}</ol></div>${g.chart ? `<div class="chart">${chartPic()}</div>` : ''}</section>`;
   show(`<div class="gd"><button class="b" id="g-back">Zurück</button><div class="gh">${pimg(p)}<div><h2>${esc(p.title)}</h2><p>Eigene Anleitung, ${esc(at(g.meas, z))}</p>${g.sz ? `<div class="seg" id="gsz">${g.sz.map((s, i) => `<button data-v="${i}" aria-pressed="${i === z}">${s}</button>`).join('')}</div>` : ''}<p class="gp"><span style="width:${n / keys.length * 100}%"></span></p><p class="soft sm">${n} von ${keys.length} Schritten geschafft</p></div></div>
-${g.sew ? `<div class="need">${thing({ kind: 'stoff' })}<div><b>${esc(g.stoff)}</b></div></div>` : `<div class="needs">${needRows(calc(g, z))}</div>`}
+${g.sew ? `<div class="need">${thing({ kind: 'stoff' })}<div><b>${esc(g.stoff)}</b></div></div>` : `<div class="needs">${needRows(needs(p))}</div>`}
 <div class="facts"><p><b>${g.craft === 'haekeln' ? 'Häkelnadel' : g.sew ? 'Maschine' : 'Nadel'}</b><br>${esc(g.nd)}</p>${g.g ? `<p><b>Maschenprobe 10 × 10 cm</b><br>${g.g[0]} Maschen, ${g.g[1]} ${einh || 'Reihen'}</p>` : ''}<p><b>Dazu</b><br>${g.ex.map(esc).join('<br>')}</p></div>
 ${g.note ? `<p>${esc(g.note)}</p>` : ''}${g.g ? '<p class="soft">Erst ein Probestück von 12 × 12 cm. Mehr Maschen als angegeben: dickere Nadel. Weniger: dünnere Nadel. Text zwischen zwei Sternchen immer wiederholen.</p>' : ''}
 ${g.gl.length ? `<section><h3>Neue Griffe</h3><dl class="gl">${g.gl.map(k => `<div><dt>${GRIFF[k][0]} <a href="${yt(GRIFF[k][2])}" target="_blank" rel="noopener">Video</a></dt><dd>${GRIFF[k][1]}</dd></div>`).join('')}</dl></section>` : ''}

@@ -67,6 +67,14 @@ nav a{flex-direction:column;gap:1px;font-size:13px;padding:5px 4px;flex:1;border
 .pc{break-inside:avoid;display:block;width:100%;text-align:left;border:0;background:none;padding:0;margin:0 0 24px}
 .pc .im{position:relative;display:block;border-radius:14px;overflow:hidden;background:var(--pink)}
 .pc img{width:100%;display:block}
+/* Kombis */
+.fab{display:block;width:100%;aspect-ratio:23/14;background:var(--pink)}canvas.fab[data-fab]{animation:strick 1s ease-in-out infinite alternate}@keyframes strick{to{opacity:.45}}@media(prefers-reduced-motion:reduce){canvas.fab[data-fab]{animation:none}}
+.mx .tx{padding:26px;display:grid;gap:20px}@media(max-width:680px){.mx .tx{padding:20px}}
+.ysl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:14px;margin:14px 0}.ysl li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;background:var(--pink2);border-radius:14px;padding:12px 14px}
+.ysl .ys{border:0;background:none;padding:0}.ysl .pile{height:auto;width:104px}.ysl li>div>b{display:block;font-size:18px}.ysl li>div>span{display:block;font-size:15px}.ysl .row{margin-top:8px;gap:8px}.ysl .b{padding:7px 14px;font-size:15px}
+.st2{display:inline-flex;align-items:center;gap:2px;border:2px solid var(--line);border-radius:99px;font-size:15px}.st2 button{width:44px;height:42px;border:0;background:none;font-size:22px;line-height:1}.st2 button:disabled{opacity:.3}.st2 span{min-width:52px;text-align:center}
+.hint{border-left:5px solid var(--red);padding:4px 0 4px 14px}.hint.ok{border-color:var(--link)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}.pick button{border:2px solid transparent;border-radius:14px;background:var(--pink2);padding:10px 6px 12px;text-align:center}.pick button:hover{border-color:var(--ink)}.pick [aria-pressed=true]{border-color:var(--red)}.pick .cap .miss{color:var(--redt)}.pick .pile{height:96px;margin:auto}.pick .cap{margin-top:6px;display:block}
 .pc .im>.pile{margin:18px auto}
 .st{position:absolute;left:10px;top:10px;background:var(--bg);color:var(--ink);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
 .st.a{background:var(--red);color:#fff}
@@ -114,8 +122,8 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 .needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.needs>p{grid-column:1/-1}
 .buy{background:var(--pink2);border-radius:14px;padding:10px 14px;grid-column:1/-1;margin-top:6px}div.buy{display:flex;gap:12px;align-items:center}.deal .buy .pile{height:60px;width:70px;flex:none}.onb .buy{color:var(--ink)}.pink2 .buy{background:var(--bg)}
 .gd{padding:22px clamp(18px,4vw,34px) 34px;display:grid;gap:24px}.gd>.b{justify-self:start}
-.gh{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.gh img,.gh .pile{width:150px;height:170px;object-fit:cover;border-radius:14px}.gh .seg{margin:10px -4px 4px}
-@media(max-width:560px){.gh{grid-template-columns:96px 1fr;gap:14px}.gh img,.gh .pile{width:96px;height:120px}}
+.gh{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}.gh img,.gh .pile,.gh .fab{width:150px;height:170px;object-fit:cover;border-radius:14px}.gh .seg{margin:10px -4px 4px}
+@media(max-width:560px){.gh{grid-template-columns:96px 1fr;gap:14px}.gh img,.gh .pile,.gh .fab{width:96px;height:120px}}
 .gp{height:12px;border-radius:9px;background:var(--pink);overflow:hidden;margin:10px 0 4px}.gp span{display:block;height:100%;background:var(--red);transition:width .3s}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;border-block:2px solid var(--line);padding-block:16px}
 .gl{margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 26px}.gl dt{font-weight:700}.gl dt a{font-weight:500;margin-left:8px;display:inline-block;padding:4px 0}.gl dd{margin:2px 0 0}
@@ -196,7 +204,7 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <dialog id="dlg"><button class="x" id="dx" aria-label="Schließen">×</button><div id="dc"></div></dialog>
 <input type="file" id="scanfile" accept="image/*" hidden>
 <div id="toast" role="status" hidden></div>
-<script src="draw.js"></script>
+<script src="draw.js"></script><script src="stoff.js"></script>
 <script src="orte.js"></script><script src="guides.js"></script><script src="app.js"></script>
 </body>
 </html>
