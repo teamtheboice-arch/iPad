@@ -14,7 +14,7 @@ const wn = w => (YW.find(x => x[0] === w) || [, ''])[1];
 // Glitzer- und Paillettenfaden zählt nicht als Strickgarn: eigene Gruppe, damit er nie einen Projektbedarf deckt
 const YW = [...WEIGHTS, ['beilauf', 'Beilaufgarn', 'zum Mitstricken']];
 const TEX = [['glatt', 'Glatt'], ['flauschig', 'Flauschig (Mohair, Alpaka)'], ['tweed', 'Tweed, meliert'], ['fein', 'Fein, dünner Faden'], ['dick', 'Dick, wenig Windungen'], ['glitzer', 'Glitzer'], ['pailletten', 'Pailletten']];
-const KINDS = [['stoff', 'Stoff'], ['stricknadel', 'Stricknadeln'], ['rundnadel', 'Rundnadel'], ['haekelnadel', 'Häkelnadel'], ['perlen', 'Perlen'], ['band', 'Band, Borte'], ['knopf', 'Knöpfe'], ['naehgarn', 'Nähgarn'], ['marker', 'Maschenmarkierer'], ['filz', 'Filzwolle'], ['sonst', 'Sonstiges']];
+const KINDS = [['stoff', 'Stoff'], ['stricknadel', 'Stricknadeln'], ['rundnadel', 'Rundnadel'], ['haekelnadel', 'Häkelnadel'], ['perlen', 'Perlen'], ['band', 'Band, Borte'], ['knopf', 'Knöpfe'], ['naehgarn', 'Nähgarn'], ['marker', 'Maschenmarkierer'], ['filz', 'Filzwolle'], ['filznadel', 'Filznadel'], ['wollnadel', 'Wollnadel, Nähnadel'], ['schere', 'Schere'], ['massband', 'Maßband'], ['sonst', 'Sonstiges']];
 const kn = k => (KINDS.find(x => x[0] === k) || [, 'Material'])[1];
 const STAT = [['wunsch', 'Wunsch'], ['next', 'Als Nächstes'], ['arbeit', 'In Arbeit'], ['fertig', 'Fertig']];
 const CRAFT = [['stricken', 'Stricken'], ['haekeln', 'Häkeln'], ['naehen', 'Nähen']];
@@ -251,7 +251,7 @@ function mixDlg(id) {
   const worst = dense(p).map(v => v * muF(p, 1)).reduce((a, b) => Math.abs(Math.log(b)) > Math.abs(Math.log(a)) ? b : a, 1), pc = Math.round(Math.abs(1 - 1 / worst) * 100), hk = muBase(p) === 'haekeln', mu = muOf(p), nd = ndOf(p), nf = ndFit(p), tight = nd / (nd0(p) / r[0]);
   const size = l.some(x => !x.bm) ? '<p class="hint"><b>Dicke unbekannt:</b> Gramm und Meter beim Garn eintragen, dann rechne ich Größe und Knäuel aus.</p>' : worst > 1.1 ? `<p class="hint"><b>Wird schmaler:</b> mit der Maschenzahl der Anleitung etwa ${pc} %. Ausgleichen: dickere Nadel, dickeres Garn oder ein Faden mehr.</p>` : worst < .9 ? `<p class="hint"><b>Wird breiter:</b> mit der Maschenzahl der Anleitung etwa ${pc} %. Ausgleichen: dünnere Nadel, dünneres Garn oder ein Faden weniger.</p>` : '<p class="hint ok"><b>Größe passt</b> zur Anleitung. Trotzdem zuerst eine Maschenprobe.</p>';
   const T = hk ? HMUS : MUSTER, mb = hk ? hBase(p) : mu && muBase(p), mk = hk && mu === 'haekeln' ? mb : mu, ks = Object.keys(T).filter(k => !hk || k === mb || etappen(gid(p), G[gid(p)], zOf(p), { must: k, base: mb, h: HMUS[k][2] / HMUS[mb][2] }).some(e => e.must)), spec = fabSpec(p), mini = k => { const z = fabSpec({ ...p, mu: k === mb ? '' : k }); return `<button data-mu="${k}" aria-pressed="${k === mk}"><canvas class="fab" data-fab="${esc(JSON.stringify({ ...z, mode: z.mode === 'teile' ? 'zusammen' : z.mode, y: z.mode === 'teile' ? z.y.slice(0, 1) : z.y, g: z.g.map(v => v.map(n => +(n / 1.8).toFixed(1))) }))}" data-w="230" width="230" height="140"></canvas><b>${T[k][0]}</b></button>`; };
-  const has = (S.stash || []).some(m => /nadel/.test(m.kind) && [...`${m.name} ${m.size}`.matchAll(/([\d,.]+) ?mm/g)].some(x => num(x[1].replace(',', '.')) === nd));
+  const has = hatMm(nd, hk);
   const masche = `<section><h3>Masche und Muster</h3>${hk && !hmOk(p) ? `<p class="soft">${/nordic|snuggle/.test(oid(p)) ? 'Nach dem Filzen sieht man kein Muster. Hier bleiben es feste Maschen.' : 'Tiere immer in festen Maschen: Sie sind dicht, so kommt keine Watte durch.'}</p>` : `<div class="mus">${ks.map(mini).join('')}</div><p><b>${T[mk][0]}:</b> ${T[mk][5]}${mk !== mb && more(p) > 1.05 ? ` Braucht etwa ${Math.round((more(p) - 1) * 100)} % mehr Garn, schon eingerechnet.` : ''}${hk && mk === mb ? ' So steht es in der Anleitung.' : ''}</p>${hk ? '<p><a href="#lernen" data-les="h-muster">Alle Häkelmuster zum Üben</a></p>' : ''}${mu !== muBase(p) && MWARN[gid(p)] ? `<p class="miss">${MWARN[gid(p)]}</p>` : ''}`}
 <div class="ndl"><div><b>${hk ? 'Häkelnadel' : 'Nadel'}</b><span class="soft">dicker = größere, lockere Maschen</span></div><span class="st2"><button data-nd="-0.5" aria-label="Dünnere Nadel"${nd <= 2 ? ' disabled' : ''}>−</button><span>${de(nd, 1)} mm</span><button data-nd="0.5" aria-label="Dickere Nadel"${nd >= 15 ? ' disabled' : ''}>+</button></span><span>${nd === nf ? 'passt zum Garn' : `zum Garn passt ${de(nf, 1)} mm`}${has ? ', <span class="fit">hast du</span>' : ', nicht in deinem Material'}</span></div>
 <p class="soft">Etwa ${Math.round(spec.g[0][0])} Maschen und ${Math.round(spec.g[0][1])} Reihen auf 10 cm.${tight > 1.22 ? ' <b>Locker:</b> fällt weich, wird etwas durchsichtig.' : tight < .82 ? ` <b>Sehr fest:</b> steif und mühsam zu ${hk ? 'häkeln' : 'stricken'}.` : ''}</p></section>`;
@@ -417,17 +417,6 @@ function drawResults() {
 }
 $('res').onclick = async e => { const b = e.target.closest('[data-keep]'); if (!b) return; const d = S.results[b.dataset.keep]; b.disabled = true; const { kept, ...x } = d; if (await save(() => db.collection('finds').add({ ...x, checked: today().split('-').reverse().join('.'), ord: -Date.now() }))) { d.kept = true; toast('Gemerkt'); } drawResults(); };
 $('q-proj').onchange = $('q-cat').onchange = drawNeed; $('f-proj').onchange = e => { S.f.c = e.target.value; drawFinds(); };
-$('scan').onclick = () => $('scanfile').click();
-$('scanfile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const b = $('scan'); b.disabled = true; b.textContent = 'Liest die Banderole …';
-  try {
-    const r = await sample.json(`Das Foto zeigt ein Garnknäuel oder seine Banderole. Lies ab, was dort steht, und rate nichts dazu: Unbekanntes bleibt "". Farbe als Hex aus dem Foto schätzen. Antworte nur mit JSON: {"name":"Marke und Garn","g":50,"m":75,"weight":"lace|sock|sport|dk|aran|dick|superdick","texture":"glatt|flauschig|tweed|fein|dick","color":"#rrggbb","fiber":"Zusammensetzung","needle":"5 mm","note":"Farbnummer, Partie"}`, { images: await shrink(f) });
-    const v = {}; for (const k of ['name', 'fiber', 'needle', 'note']) if (typeof r?.[k] === 'string') v[k] = r[k].slice(0, 200); for (const k of ['g', 'm']) if (num(r?.[k])) v[k] = num(r[k]);
-    if (WEIGHTS.some(w => w[0] === r?.weight)) v.weight = r.weight; if (TEX.some(t => t[0] === r?.texture)) v.texture = r.texture; if (/^#[0-9a-f]{6}$/i.test(r?.color)) v.color = r.color;
-    form('yarn', null, v); toast('Bitte kurz prüfen und speichern');
-  } catch (x) { toast(WHY(x)); }
-  b.disabled = false; b.textContent = 'Banderole fotografieren';
-};
 
 /* ---------- Klicks ---------- */
 const on = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) fn(b.dataset); });
@@ -454,7 +443,7 @@ async function start(st) {
   drawStatic(); drawLessons(); Object.values(draw).forEach(f => f()); route();
   const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
   use('assets').then(a => assets = a);
-  use('sample').then(async s => { sample = s; const lim = await s?.limits().catch(() => null); $('scan').hidden = !lim?.images; if (!lim?.webSearch) { sample = lim?.images ? s : null; $('go').disabled = true; $('findinfo').textContent = 'Die Live-Suche braucht die Claude-App mit Websuche. Die gemerkten Angebote unten gehen trotzdem.'; } });
+  use('sample').then(async s => { sample = s; const lim = await s?.limits().catch(() => null); $('scan').hidden = $('scanM').hidden = !lim?.images; if (!lim?.webSearch) { sample = lim?.images ? s : null; $('go').disabled = true; $('findinfo').textContent = 'Die Live-Suche braucht die Claude-App mit Websuche. Die gemerkten Angebote unten gehen trotzdem.'; } });
   const slow = setTimeout(() => toast('Deine Daten sind gerade nicht erreichbar. Sobald sie da sind, erscheinen sie.'), 10000);
   db = await use('db');
   if (!db) { clearTimeout(slow); for (const k in draw) S[k] ??= []; Object.values(draw).forEach(f => f()); return toast('Zum Speichern bitte in Claude anmelden.'); }
