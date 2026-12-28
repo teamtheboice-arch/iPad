@@ -81,6 +81,8 @@ function zeigeMenge(m, e, einkauf) {
   return zeigeZahl(m) + ' ' + (m > 1 && { Dose: 'Dosen', Zehe: 'Zehen', Prise: 'Prisen', Glas: 'Gläser', Scheibe: 'Scheiben' }[e] || e);
 }
 
+// Die genaue Sorte für den Einkauf ("edelsüß", "Type 550"), ohne Hinweise zum Kochen ("weich", "zum Fetten").
+const sorte = n => String(n || '').replace(/\s+(zum|zur|für|nach)\s.*$/i, '').replace(/\s*\((?![^)]*(type|mager|%|fett|süß|scharf|saft))[^)]*\)/gi, '').trim();
 // ---------- Zusammenrechnen ----------
 // eintraege: [{rezept, portionen}] -> sortierte Einkaufsposten
 function rechneZusammen(eintraege, vorrat = new Set()) {
@@ -94,6 +96,7 @@ function rechneZusammen(eintraege, vorrat = new Set()) {
       if (!m.has(id)) m.set(id, { id, key: k, name: kat ? kat.name : z.name, gang: kat ? kat.gang : GAENGE[z.gang] ? z.gang : 'sonst', teile: {}, von: [], da: vorrat.has(id) || !!kat?.vorrat, done: false });
       const p = m.get(id), [n, e] = grund(zahl(z.menge), z.einheit);
       p.teile[e] = (p.teile[e] || 0) + (n ? n * f : 0);
+      const art = kat && sorte(z.name); if (art && !kat.name.toLowerCase().includes(art.toLowerCase()) && (art.includes('(') || stamm(art) !== stamm(kat.name)) && !(p.arten ||= []).includes(art)) p.arten.push(art);
       if (!p.von.includes(rezept.titel)) p.von.push(rezept.titel);
     }
   }
