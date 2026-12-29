@@ -37,13 +37,60 @@ const stamm = s => norm(s).replace(/(en|n|e|s)$/, '');
 async function ladeKatalog() {
   const j = await (await fetch('zutaten.json')).json();
   Object.assign(KAT, { kachel: j.kachel, spalten: j.spalten, zeilen: j.zeilen });
-  for (const [id, name, gang, vorrat, bild, code] of j.zutaten) {
-    KAT.map[id] = { id, name, gang, vorrat: !!vorrat, bild, code };
+  for (const [id, name, gang, vorrat, bild] of j.zutaten) {
+    KAT.map[id] = { id, name, gang, vorrat: !!vorrat, bild };
     KAT.nachName[stamm(name)] = id;
   }
   for (const [id, w] of Object.entries(ALIAS)) if (KAT.map[id]) for (const a of w.split(' ').filter(Boolean)) KAT.nachName[stamm(a)] ??= id;
 }
 const findeKey = name => KAT.nachName[stamm(name)] || null;
+
+// ---------- Produktfotos je Laden (nur für die Einkaufsliste) ----------
+const REGALE = [['rewe', /\brewe\b/i, 'ja!, REWE Bio, REWE Beste Wahl'], ['edeka', /\bedeka\b|\be-?center\b/i, 'GUT&GÜNSTIG, EDEKA Bio'], ['lidl', /\blidl\b/i, 'Milbona, Combino, Vemondo'], ['aldi', /\baldi\b/i, 'GUT BIO, Milsani'], ['kaufland', /\bkaufland\b/i, 'K-Classic, K-Bio'], ['penny', /\bpenny\b/i, 'PENNY, Naturgut'], ['netto', /\bnetto\b/i, 'BioBio, Gut Ponholz'], ['dm', /\bdm\b/i, 'dmBio'], ['alnatura', /\balnatura\b/i, 'Alnatura'], ['', /\brossmann\b/i, 'enerBiO']];
+const regalFuer = laden => REGALE.find(r => r[1].test(laden || '')) || null;
+const REGAL = {};
+// Lädt das Regal beim ersten Bedarf nach und meldet sich, wenn es da ist.
+function produkt(key, laden, fertig) {
+  const id = regalFuer(laden)?.[0]; if (!id || !key) return null;
+  if (!(id in REGAL)) { REGAL[id] = null; fetch(`laeden/${id}.json`).then(r => r.json()).then(j => { REGAL[id] = j; fertig?.(); }).catch(() => {}); }
+  const r = REGAL[id], p = r?.p?.[key]; if (!p) return null;
+  const marke = p[1].replace(/^gut ?& ?günstig$/i, 'GUT&GÜNSTIG').replace(/^(rewe|edeka)\b/i, m => m.toUpperCase()).replace(/^dm ?bio$/i, 'dmBio').replace(/^gut bio$/i, 'GUT BIO');
+  const menge = p[3].replace(/\.0\b/, '').replace(/^(\d+) ?pcs$/i, (_, n) => +n > 1 ? n + ' Stück' : '').replace(/gramm/i, 'g').replace(/(\d)(g|kg|ml|cl|l)\b/gi, '$1 $2').replace(/^\d+$|pkg/i, '');
+  return { i: p[0], datei: `laeden/${id}.webp`, spalten: r.spalten, zeilen: r.zeilen, name: p[2].toLowerCase().startsWith(marke.toLowerCase()) ? p[2] : `${marke} ${p[2]}`.trim(), menge, code: p[4] };
+}
+
+// ---------- Zeiten ----------
+const RUHE = /\bruh|\brast|abkühl|auskühl|erkalt|kalt stell|kühl|zieh(en|t)? lassen|durchzieh|gehen lassen|aufgeh|einweich|quell|marinier|fest werden|gefrier|stehen lassen|über nacht/i;
+const NEBENHER = /^\s*(während|inzwischen|in der zwischenzeit|nebenbei|parallel)|\bnach (etwa |ca\.? |rund )?[\d½¼¾]|nach der hälfte|\balle [\d½]|\bdie letzten /i;
+function minuten(s) { // bei "8 bis 10 Minuten" der längere Wert
+  const m = s.match(/(\d+(?:[.,]\d+)?\s*[½¼¾]?|[½¼¾])(?:\s*(?:-|–|bis)\s*(\d+(?:[.,]\d+)?\s*[½¼¾]?))?\s*(Min|Std|Stunde)(?:\S*\s+(?:und\s+)?(\d+)\s*Min)?/i);
+  return m ? Math.min(1440, Math.round(zahl(m[2] || m[1]) * (/min/i.test(m[3]) ? 1 : 60) + (/min/i.test(m[3]) ? 0 : +m[4] || 0))) : 0;
+}
+// Summe und längste Einzelzeit für Hitze und Warten, gelesen aus den Schritten.
+function schrittZeiten(schritte) {
+  const a = { garen: 0, ruhen: 0, maxGaren: 0, maxRuhen: 0 };
+  for (const s of schritte) for (const t of s.split(/(?<!\b(?:Min|Std|Stk|ca|etwa))[.;!]\s+|,?\s+(?:und )?(?:dann|danach|anschließend)\s+/i)) {
+    if (!t || NEBENHER.test(t)) continue;
+    const m = minuten(t) || (/über nacht/i.test(t) ? 480 : 0), k = RUHE.test(t) ? 'uhen' : 'aren';
+    if (k === 'uhen') { a.ruhen += m; a.maxRuhen = Math.max(a.maxRuhen, m); } else { a.garen += m; a.maxGaren = Math.max(a.maxGaren, m); }
+  }
+  return a;
+}
+// Rausstellen, abwiegen, schneiden: grob geschätzt nach Zahl der Zutaten.
+const schaetzeVor = r => Math.max(r.schritte.some(s => /vorheiz/i.test(s)) ? 15 : 10, Math.min(40, Math.ceil((5 + r.zutaten.length * 1.2) / 5) * 5));
+function zeiten(r) {
+  const z = r.zeiten; if (z && z.vor + z.garen + z.ruhen > 0) return z;
+  if (!r.schritte.length) return r.zeit ? { vor: 0, garen: r.zeit, ruhen: 0 } : null;
+  const a = schrittZeiten(r.schritte), rest = (r.zeit || 0) - a.garen - a.ruhen, v = schaetzeVor(r);
+  if (!a.garen && !a.ruhen) return r.zeit ? { vor: Math.min(v, r.zeit), garen: Math.max(0, r.zeit - v), ruhen: 0 } : null;
+  return { vor: rest >= 5 ? rest : v, garen: a.garen, ruhen: a.ruhen };
+}
+const gesamt = r => { const z = zeiten(r); return z ? z.vor + z.garen + z.ruhen : r.zeit || 0; };
+function dauer(m) {
+  m = Math.round(m); if (m < 60) return m + ' Min';
+  const t = Math.floor(m / 1440), s = Math.floor(m % 1440 / 60), r = m % 60;
+  return [t && (t > 1 ? t + ' Tage' : '1 Tag'), s && s + ' Std', r && r + ' Min'].filter(Boolean).join(' ');
+}
 
 // ---------- Einheiten ----------
 const EINHEIT = { gramm: 'g', kilogramm: 'kg', milliliter: 'ml', liter: 'l', esslöffel: 'EL', el: 'EL', teelöffel: 'TL', tl: 'TL', stk: '', 'stk.': '', stück: '', stücke: '', zehen: 'Zehe', zehe: 'Zehe', bund: 'Bund', dosen: 'Dose', dose: 'Dose', prisen: 'Prise', prise: 'Prise', packung: 'Pck.', päckchen: 'Pck.', pck: 'Pck.', 'pck.': 'Pck.', pkg: 'Pck.', becher: 'Becher', glas: 'Glas', gläser: 'Glas', scheiben: 'Scheibe', scheibe: 'Scheibe' };
@@ -90,7 +137,7 @@ function rechneZusammen(eintraege, vorrat = new Set()) {
   for (const { rezept, portionen } of eintraege) {
     const f = portionen / (rezept.portionen || portionen || 1);
     for (const z of rezept.zutaten || []) {
-      if (!z.name || /^(leitungs)?wasser$/i.test(norm(z.name))) continue;
+      if (!z.name || /^(leitungs)?wasser$|(nudel|koch|einweich)wasser|flüssigkeit/i.test(norm(z.name))) continue;
       const k = KAT.map[z.key] ? z.key : findeKey(z.name), kat = KAT.map[k];
       const id = k || 'x-' + stamm(z.name).replace(/[^a-z0-9äöüß]+/g, '-');
       if (!m.has(id)) m.set(id, { id, key: k, name: kat ? kat.name : z.name, gang: kat ? kat.gang : GAENGE[z.gang] ? z.gang : 'sonst', teile: {}, von: [], da: vorrat.has(id) || !!kat?.vorrat, done: false });

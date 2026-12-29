@@ -21,20 +21,35 @@ const imTopf = () => Object.entries(topf()).map(([id, portionen]) => ({ rezept: 
 const kaufen = () => liste().filter(p => !p.da);
 
 // ---------- Bausteine ----------
+const ausschnitt = (i, { spalten: s, zeilen: z }) => `background-size:${s * 100}% ${z * 100}%;background-position:${i % s / (s - 1) * 100}% ${Math.floor(i / s) / (z - 1) * 100}%`;
+// Kochbuch: immer die schöne Zutat. Produktfotos gibt es nur in der Einkaufsliste (produktFoto).
 function kachel(key, gang = 'sonst') {
   const k = KAT.map[key];
-  if (k && k.bild >= 0) return `<span class="kachel" style="background-size:${KAT.spalten * 100}% ${KAT.zeilen * 100}%;background-position:${k.bild % KAT.spalten / (KAT.spalten - 1) * 100}% ${Math.floor(k.bild / KAT.spalten) / (KAT.zeilen - 1) * 100}%"></span>`;
+  if (k && k.bild >= 0) return `<span class="kachel" style="${ausschnitt(k.bild, KAT)}"></span>`;
   const g = GAENGE[k?.gang || gang] || GAENGE.sonst;
   return `<span class="ersatz" style="background:${g[2]}">${ic(g[1])}</span>`;
 }
+const imRegal = p => produkt(p.key, einst().laden, () => { zeichne(); if (V.blatt?.art === 'posten') blattNeu(); });
+const produktFoto = p => { const x = imRegal(p); return x ? `<span class="kachel" style="background-image:url(${x.datei});${ausschnitt(x.i, x)}"></span>` : kachel(p.key, p.gang); };
+const produktName = p => { const x = imRegal(p); return x ? `<span class="such">z. B. <b>${esc(x.name)}</b>${x.menge ? ' · ' + esc(x.menge) : ''}</span>` : ''; };
+const vorlage = r => /^start-[123]$/.test(r.id) && !r.bild;
+const kiMarke = r => r.ki || vorlage(r) ? '<small class="ki">KI-Bild</small>' : '';
 function bild(r, n = 4) {
   if (r.bild) return `<img src="/_blob/${encodeURIComponent(r.bild)}" alt="" loading="lazy">`;
+  if (vorlage(r)) return `<img src="${r.id}.webp" alt="" loading="lazy">`;
   const zs = [...r.zutaten].sort((a, b) => ((KAT.map[b.key]?.bild ?? -1) >= 0 && !KAT.map[b.key].vorrat) - ((KAT.map[a.key]?.bild ?? -1) >= 0 && !KAT.map[a.key].vorrat)).slice(0, n);
   while (zs.length < n) zs.push({});
   const f = [...r.id + r.titel].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 5;
   return `<span class="collage" style="--f:${['#FFD24A', '#2F56CF', '#E8593F', '#3C9A4C', '#8A5CC2'][f]}">${zs.map(z => kachel(z.key, z.gang)).join('')}</span>`;
 }
-const fakten = r => `<div class="fakten">${r.zeit ? `<span>${ic('clock')}${r.zeit} Min</span>` : ''}<span title="${ENERGIE[r.energie]?.[0] || ''}">${ic(ENERGIE[r.energie]?.[1] || 'battery-medium')}${ENERGIE[r.energie]?.[0] || ''}</span></div>`;
+const fakten = r => `<div class="fakten">${gesamt(r) ? `<span>${ic('clock')}${dauer(gesamt(r))}</span>` : ''}<span title="${ENERGIE[r.energie]?.[0] || ''}">${ic(ENERGIE[r.energie]?.[1] || 'battery-medium')}${ENERGIE[r.energie]?.[0] || ''}</span></div>`;
+// Ehrliche Zeit: was du tust, was der Herd tut, was von allein passiert.
+const PHASEN = [['vor', 'fork-knife', 'Vorbereiten'], ['garen', 'cooking-pot', 'Herd oder Ofen'], ['ruhen', 'pause', 'Ruhen, Abkühlen']];
+function zeitBalken(r, start) {
+  const z = zeiten(r); if (!z) return '';
+  const g = gesamt(r), da = PHASEN.filter(([k]) => z[k]);
+  return `<section class="zeiten" aria-label="Zeit"><h3>${dauer(g)} <small>bis zum Essen</small></h3><div class="zb">${da.map(([k]) => `<i class="${k}" style="flex:${z[k]}"></i>`).join('')}</div><ul>${da.map(([k, i, t]) => `<li class="${k}">${ic(i)}<span><b>${dauer(z[k])}</b> ${t}</span></li>`).join('')}</ul>${start ? `<p class="klein leise">Fängst du jetzt an, gibt es gegen <b>${new Date(Date.now() + g * 6e4).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</b> Essen.${r.zeiten ? '' : ' Vorbereiten ist geschätzt.'}</p>` : ''}</section>`;
+}
 function karte(r) {
   const drin = topf()[r.id];
   return `<article class="karte ${drin ? 'drin' : ''}" data-r="${esc(r.id)}"><button class="auf" data-a="rezept:${esc(r.id)}"><span class="bild">${bild(r)}</span><h3>${esc(r.titel)}</h3>${fakten(r)}</button>
@@ -89,7 +104,7 @@ const Seiten = {
       <div style="margin-top:22px">${plusForm()}</div>
       ${da.length ? `<details class="da" id="da" ${V.daAuf ? 'open' : ''}><summary>Hast du bestimmt schon (${da.length})</summary>${da.map(p => `<div class="item"><span class="foto">${kachel(p.key, p.gang)}</span><div><span class="name">${esc(p.name)}</span><span class="menge">${esc(mengeText(p))}</span></div><button class="btn" data-a="brauch:${esc(p.id)}">Fehlt mir</button></div>`).join('')}</details>` : ''}
       <button class="btn ${e.widget ? '' : 'blau'} breit" style="margin-top:22px" data-a="widget" ${V.trello.startsWith('…') ? 'disabled' : ''}>${ic('device-mobile')}${esc(V.trello || (e.widget ? 'Mit Widget verbunden. Jetzt abgleichen' : 'Liste ans Widget schicken (über Trello)'))}</button>
-      <p class="klein leise" style="margin-top:20px">Die Fotos zeigen echte Beispielprodukte zum Wiedererkennen. Was der Laden führt, kommt aus der Live-Suche und ist keine Bestandsgarantie. Fotos: Open Food Facts, CC BY-SA.</p></div>`;
+      <p class="klein leise" style="margin-top:20px">Mit „z. B.“: echtes Beispielprodukt${regalFuer(e.laden)?.[0] ? ` von ${esc(e.laden)}` : ''} zum Wiedererkennen. Ohne „z. B.“: Bild der Zutat (KI). Was der Laden gerade führt, kommt aus der Live-Suche, ohne Bestandsgarantie. Produktfotos: Open Food Facts, CC BY-SA.</p></div>`;
   },
   woche() {
     const w = S.stand.woche?.tage || {}, tage = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
@@ -108,7 +123,7 @@ function chips(rs) {
 }
 function gefiltert() {
   const q = V.suche.toLowerCase().trim().split(/\s+/).filter(Boolean), f = V.filter;
-  return alle().filter(r => (!f || (f === 'e1' ? r.energie === 1 : f === 'schnell' ? r.zeit && r.zeit <= 25 : f === 'fav' ? r.fav : (r.tags || []).includes(f.slice(1))))
+  return alle().filter(r => (!f || (f === 'e1' ? r.energie === 1 : f === 'schnell' ? gesamt(r) && gesamt(r) <= 25 : f === 'fav' ? r.fav : (r.tags || []).includes(f.slice(1))))
     && q.every(w => (r.titel + ' ' + (r.tags || []).join(' ') + ' ' + r.zutaten.map(z => z.name).join(' ')).toLowerCase().includes(w)));
 }
 const treffer = () => { const t = gefiltert(); return t.length ? `<div class="gitter">${t.map(karte).join('')}</div>` : `<p class="leise" style="padding:30px 0">Nichts gefunden. <button class="btn" data-a="filterweg">Alle zeigen</button></p>`; };
@@ -120,12 +135,12 @@ function liveZeile(p) {
   return `<div class="live ja">${ic('check-circle.voll')}<span><a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.produkt)}</a>${[t.groesse, t.preis].filter(Boolean).map(x => ' · ' + esc(x)).join('')}</span></div>`;
 }
 const arten = p => p.arten?.length ? `<span class="leise klein" style="display:block">${esc(p.arten.join(' + '))}</span>` : '';
-const zeile = p => `<div class="item ${p.done ? 'done' : ''}"><button class="foto" data-a="posten:${esc(p.id)}" aria-label="Mehr zu ${esc(p.name)}">${kachel(p.key, p.gang)}</button><div><button class="name" data-a="posten:${esc(p.id)}">${esc(p.name)}</button><span class="menge">${esc(mengeText(p))}</span>${arten(p)}${liveZeile(p)}</div><button class="haken" data-a="haken:${esc(p.id)}" role="checkbox" aria-checked="${!!p.done}" aria-label="${esc(p.name)}">${ic('check')}</button></div>`;
+const zeile = p => `<div class="item ${p.done ? 'done' : ''}"><button class="foto" data-a="posten:${esc(p.id)}" aria-label="Mehr zu ${esc(p.name)}">${produktFoto(p)}</button><div><button class="name" data-a="posten:${esc(p.id)}">${esc(p.name)}</button><span class="menge">${esc(mengeText(p))}</span>${arten(p)}${produktName(p)}${liveZeile(p)}</div><button class="haken" data-a="haken:${esc(p.id)}" role="checkbox" aria-checked="${!!p.done}" aria-label="${esc(p.name)}">${ic('check')}</button></div>`;
 function fokusSeite(k, fertig) {
   const offen = k.filter(p => !p.done), p = offen.find(x => !V.spaeter?.includes(x.id)) || offen[0];
   if (!p) return `<div class="seite"><div class="fokus">${topfBild(k.slice(0, 5), 'Alles im Korb', false)}<h2>Geschafft</h2><button class="btn haupt gross" data-a="fokusaus">Zur Liste</button></div></div>`;
   return `<div class="seite"><div class="kopf"><h3>${GAENGE[p.gang][0]}</h3><button class="btn" data-a="fokusaus">Ganze Liste</button></div><div class="balken"><i style="width:${fertig / k.length * 100}%"></i></div>
-    <div class="fokus"><span class="foto">${kachel(p.key, p.gang)}</span><h2>${esc(p.name)}</h2><span class="menge">${esc(mengeText(p))}</span>${arten(p)}${liveZeile(p)}
+    <div class="fokus"><span class="foto">${produktFoto(p)}</span><h2>${esc(p.name)}</h2><span class="menge">${esc(mengeText(p))}</span>${arten(p)}${produktName(p)}${liveZeile(p)}
     <button class="btn haupt gross breit" data-a="haken:${esc(p.id)}">${ic('check')}Im Korb</button><div class="reihe"><button class="btn" data-a="spaeter:${esc(p.id)}">Später</button><button class="btn" data-a="hab:${esc(p.id)}">Hab ich schon</button></div><p class="leise">Noch ${offen.length}</p></div></div>`;
 }
 
@@ -139,9 +154,10 @@ const Blaetter = {
   pruefen(b) {
     const d = b.d;
     return [d.id ? 'Rezept bearbeiten' : 'Passt das so?', `${pruefKarte(b)}
-      ${b.url || d.bild ? `<div class="held"><img src="${b.url || '/_blob/' + encodeURIComponent(d.bild)}" alt="Foto zum Rezept"></div>` : ''}<button class="btn" data-a="rezeptfoto">${ic('image')}${b.url || d.bild ? 'Anderes Foto' : 'Foto vom Gericht dazu'}</button>
+      ${titelFoto(b)}
       <label>Name<input id="d-titel" data-d="titel" value="${esc(d.titel)}" placeholder="Wie heißt es?"></label>
-      <div class="zwei"><label>Portionen<input id="d-port" data-d="portionen" inputmode="numeric" value="${esc(d.portionen)}"></label><label>Minuten<input id="d-zeit" data-d="zeit" inputmode="numeric" value="${esc(d.zeit ?? '')}"></label></div>
+      <label style="max-width:180px">Portionen<input id="d-port" data-d="portionen" inputmode="numeric" value="${esc(d.portionen)}"></label>
+      <div><b>Zeit in Minuten, zusammen <span id="d-gesamt">${dauer(summeVon(d.zeiten))}</span></b><div class="drei">${PHASEN.map(([k, i, t]) => `<label>${ic(i)}${t}<input id="d-${k}" data-d="zeiten.${k}" inputmode="numeric" value="${esc(d.zeiten?.[k] || '')}" placeholder="0"></label>`).join('')}</div></div>
       <div><b>Geht auch bei welchem Akkustand?</b><div class="reihe" style="margin-top:6px">${[1, 2, 3].map(n => `<button class="chip" data-a="energie:${n}" aria-pressed="${d.energie === n}">${ic(ENERGIE[n][1])}${ENERGIE[n][0]}</button>`).join('')}</div></div>
       <div><h3 style="margin-bottom:8px">Zutaten</h3>${d.zutaten.map((z, i) => `${z.teil && z.teil !== d.zutaten[i - 1]?.teil ? `<h4 class="teil">${esc(z.teil)}</h4>` : ''}<div class="zz"><input id="z${i}m" data-d="zutaten.${i}.menge" inputmode="decimal" value="${z.menge ? esc(typeof z.menge === 'number' ? zeigeZahl(z.menge) : z.menge) : ''}" aria-label="Menge ${i + 1}" placeholder="Menge"><input id="z${i}e" data-d="zutaten.${i}.einheit" value="${esc(z.einheit)}" aria-label="Einheit ${i + 1}" placeholder="g, EL"><input id="z${i}n" data-d="zutaten.${i}.name" value="${esc(z.name)}" aria-label="Zutat ${i + 1}" placeholder="Zutat"><button data-a="zweg:${i}" aria-label="Zutat ${i + 1} entfernen">${ic('x')}</button></div>`).join('')}<button class="btn" data-a="zplus">${ic('plus')}Zutat</button></div>
       <label>Schritte, jeder in einer eigenen Zeile<textarea id="d-schritte" data-d="schritte" rows="14">${esc(d.schritte.join('\n'))}</textarea></label>
@@ -151,12 +167,12 @@ const Blaetter = {
   rezept(b) {
     const r = S.rezepte.get(b.id); if (!r) return ['Rezept', '<p>Dieses Rezept gibt es nicht mehr.</p>', 1];
     const n = b.portionen || topf()[r.id] || r.portionen, f = n / r.portionen, drin = topf()[r.id];
-    return [r.titel, `<div class="held">${bild(r)}</div>${fakten(r)}${r.geschaetzt ? `<p class="klein leise">Von Claude geschätzt. Du kannst es jederzeit bearbeiten.</p>` : ''}
+    return [r.titel, `<div class="held">${bild(r)}${kiMarke(r)}</div>${fakten(r)}${zeitBalken(r, true)}${r.geschaetzt ? `<p class="klein leise">Von Claude geschätzt. Du kannst es jederzeit bearbeiten.</p>` : ''}
       <button class="btn haupt gross" data-a="kochen:${esc(r.id)}">${ic('play')}Jetzt kochen</button>
       <div class="reihe"><button class="btn" style="flex:1" data-a="topf:${esc(r.id)}">${ic(drin ? 'check' : 'cooking-pot')}${drin ? 'Im Topf' : 'In den Topf'}</button><button class="btn" style="flex:1" data-a="fav:${esc(r.id)}" aria-pressed="${!!r.fav}">${ic(r.fav ? 'heart.voll' : 'heart')}Liebling</button></div>
       <div class="kopf" style="margin:0"><h3>Zutaten</h3><div class="stepper"><button class="rund" data-a="rp:-1" aria-label="Weniger Portionen" ${n < 2 ? 'disabled' : ''}>${ic('minus')}</button><b>${n}</b>${ic('users')}<button class="rund" data-a="rp:1" aria-label="Mehr Portionen">${ic('plus')}</button></div></div>
       <div class="zl">${r.zutaten.map((z, i) => `${z.teil && z.teil !== r.zutaten[i - 1]?.teil ? `<h4 class="teil">${esc(z.teil)}</h4>` : ''}<div>${kachel(z.key, z.gang)}<span><b>${esc(zeigeMenge(zahl(z.menge) && zahl(z.menge) * f, einheit(z.einheit)))}</b> ${esc(z.name)}</span></div>`).join('')}</div>
-      <h3>So geht’s</h3><ol class="schritte">${r.schritte.map(s => `<li><span>${esc(s)}${brauch(r, s, f)}</span></li>`).join('') || '<p class="leise">Noch keine Schritte.</p>'}</ol>
+      <h3>So geht’s</h3><ol class="schritte">${r.schritte.length ? `<li class="vorab"><span><b>Alles bereitstellen.</b> Zutaten rausstellen, abwiegen und so sortieren, wie sie zusammen reinkommen.<button class="btn" data-a="kochen:${esc(r.id)}">${ic('check')}Checkliste mit Bildern</button></span></li>` : ''}${r.schritte.map(s => `<li><span>${esc(s)}${brauch(r, s, f)}</span></li>`).join('') || '<p class="leise">Noch keine Schritte.</p>'}</ol>
       ${r.tipps?.length ? `<h3>Tipps</h3><ul class="tipps">${r.tipps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${original(r.original)}
       <label>Meine Notiz<textarea id="notiz" data-notiz="${esc(r.id)}" rows="3" placeholder="Nächstes Mal mehr Knoblauch …">${esc(r.notiz)}</textarea></label>
       ${r.gekocht ? `<p class="leise">Schon ${r.gekocht}× gekocht</p>` : ''}${/^https:\/\//.test(r.quelle || '') ? `<p><a href="${esc(r.quelle)}" target="_blank" rel="noopener">Zur Quelle</a></p>` : ''}
@@ -164,31 +180,51 @@ const Blaetter = {
   },
   kochen(b) {
     const r = S.rezepte.get(b.id); if (!r) return ['', '', 1];
-    const s = r.schritte, i = b.i, f = (topf()[r.id] || r.portionen) / r.portionen;
+    const f = (topf()[r.id] || r.portionen) / r.portionen, punkte = n => `<div class="punkte" aria-label="Schritt ${n + 1} von ${r.schritte.length + 1}">${[0, ...r.schritte].map((_, x) => `<i class="${x <= n ? 'an' : ''}"></i>`).join('')}</div>`;
+    if (!b.i) return [r.titel, bereitSeite(r, b, f, punkte(0))];
+    const s = r.schritte, i = b.i - 1; // Schritt 1 ist immer das Bereitstellen
     if (i >= s.length) return [r.titel, `<div class="koch"><div class="text" style="text-align:center;justify-items:center">${topfBild(r.zutaten.slice(0, 5), 'Guten Appetit', false)}</div><button class="btn haupt gross" data-a="gekocht:${esc(r.id)}">${ic('check')}Gekocht</button><button class="btn" data-a="schritt:-1">Zurück</button></div>`];
-    const dauer = minuten(s[i]);
-    return [r.titel, `<div class="koch"><div class="punkte" aria-label="Schritt ${i + 1} von ${s.length}">${s.map((_, n) => `<i class="${n <= i ? 'an' : ''}"></i>`).join('')}</div>
+    const min = minuten(s[i]);
+    return [r.titel, `<div class="koch">${punkte(b.i)}
       <div class="text"><span>${esc(s[i])}</span>${brauch(r, s[i], f)}
-      ${dauer ? `<button class="btn blau gross" style="justify-self:start" data-a="uhr:${dauer}">${ic('timer')}Timer ${dauer} Min</button>` : ''}</div>
-      <div class="reihe" style="flex-wrap:nowrap"><button class="btn gross" data-a="schritt:-1" aria-label="Schritt zurück" ${i ? '' : 'disabled'}>${ic('caret-left')}</button><button class="btn haupt gross breit" data-a="schritt:1">${i + 1 < s.length ? 'Erledigt, weiter' : 'Letzter Schritt erledigt'}</button></div></div>`];
+      ${min ? `<button class="btn blau gross" style="justify-self:start" data-a="uhr:${min}">${ic('timer')}Timer ${dauer(min)}</button>` : ''}</div>
+      <div class="reihe" style="flex-wrap:nowrap"><button class="btn gross" data-a="schritt:-1" aria-label="Schritt zurück">${ic('caret-left')}</button><button class="btn haupt gross breit" data-a="schritt:1">${i + 1 < s.length ? 'Erledigt, weiter' : 'Letzter Schritt erledigt'}</button></div></div>`];
   },
   zufall(b) {
     const r = S.rezepte.get(b.id);
-    return ['Heute gibt es', r ? `<div class="held">${bild(r)}</div><h2>${esc(r.titel)}</h2>${fakten(r)}<button class="btn haupt gross" data-a="zufallja:${esc(r.id)}">${ic('check')}Ja, das wird’s</button><button class="btn" data-a="zufall">${ic('shuffle')}Was anderes</button>` : '<p>Dazu passt gerade kein Rezept. Nimm den Filter raus.</p>', 1];
+    return ['Heute gibt es', r ? `<div class="held">${bild(r)}${kiMarke(r)}</div><h2>${esc(r.titel)}</h2>${fakten(r)}<button class="btn haupt gross" data-a="zufallja:${esc(r.id)}">${ic('check')}Ja, das wird’s</button><button class="btn" data-a="zufall">${ic('shuffle')}Was anderes</button>` : '<p>Dazu passt gerade kein Rezept. Nimm den Filter raus.</p>', 1];
   },
   laden: () => ['Wo kaufst du ein?', `<div class="reihe">${LAEDEN.map(l => `<button class="btn ${einst().laden === l ? 'blau' : ''}" data-a="ladenwahl:${esc(l)}">${esc(l)}</button>`).join('')}</div><form data-f="laden" class="reihe" style="flex-wrap:nowrap"><input id="ladenfrei" name="t" aria-label="Anderer Laden" placeholder="Anderer Laden, gern mit Stadt" value="${LAEDEN.includes(einst().laden) ? '' : esc(einst().laden)}"><button class="btn">Nehmen</button></form>`, 1],
   posten(b) {
-    const p = liste().find(x => x.id === b.id); if (!p) return ['', '', 1]; const k = KAT.map[p.key];
-    return [p.name, `<div style="width:min(100%,230px);margin:auto">${kachel(p.key, p.gang)}</div><p style="text-align:center"><b>${esc(mengeText(p))}</b>${p.von?.length ? `<br><span class="leise">für ${esc(p.von.join(', '))}</span>` : ''}</p>${liveZeile(p)}
+    const p = liste().find(x => x.id === b.id); if (!p) return ['', '', 1]; const k = imRegal(p);
+    return [p.name, `<div style="width:min(100%,230px);margin:auto">${produktFoto(p)}</div><p style="text-align:center"><b>${esc(mengeText(p))}</b>${p.von?.length ? `<br><span class="leise">für ${esc(p.von.join(', '))}</span>` : ''}${k ? `<br>${produktName(p)}` : ''}</p>${liveZeile(p)}
       <button class="btn" data-a="liveeins:${esc(p.id)}">${ic('globe')}Bei ${esc(einst().laden)} neu suchen</button><button class="btn" data-a="hab:${esc(p.id)}">${ic('house')}Hab ich schon</button><button class="btn" data-a="immer:${esc(p.id)}">Hab ich immer da, nicht mehr fragen</button><button class="btn" data-a="postenweg:${esc(p.id)}">${ic('trash')}Von der Liste nehmen</button>
       ${k?.code ? `<p class="klein leise">Beispielfoto: <a href="https://world.openfoodfacts.org/product/${esc(k.code)}" target="_blank" rel="noopener">Open Food Facts</a>, CC BY-SA</p>` : ''}`, 1];
   },
   listemehr: () => ['Einkaufsliste', `<button class="btn" data-a="kopieren">${ic('copy')}Als Text kopieren</button><button class="btn" data-a="aufraeumen">${ic('check')}Erledigtes entfernen</button><button class="btn" data-a="listeleer">${ic('trash')}Liste leeren</button>`, 1],
   planen: b => ['Was gibt es dann?', `<div class="gitter" style="margin:0">${alle().map(r => `<button data-a="einplanen:${b.tag}:${esc(r.id)}" class="karte" style="text-align:left"><span class="bild">${bild(r)}</span><h3>${esc(r.titel)}</h3>${fakten(r)}</button>`).join('') || '<p>Dein Kochbuch ist noch leer.</p>'}</div>`],
   mehr: () => ['Einstellungen', `<div><h3>Immer im Haus</h3><p class="klein leise">Landet nie auf der Einkaufsliste.</p><div class="reihe" style="margin-top:8px">${einst().vorrat.filter(v => v[0] !== '-').map(v => `<button class="chip" data-a="vorratweg:${esc(v)}" aria-label="${esc(KAT.map[v]?.name || v)} nicht mehr immer da">${esc(KAT.map[v]?.name || v.replace(/^x-/, ''))}${ic('x')}</button>`).join('') || '<span class="leise">Noch nichts gemerkt. Tippe in der Liste auf ein Produkt.</span>'}</div></div>
-      <div><h3>Sicherung</h3><div class="reihe" style="margin-top:8px"><button class="btn" data-a="sichern">${ic('download-simple')}Kochbuch sichern</button><button class="btn" data-a="einspielen">${ic('upload-simple')}Sicherung einspielen</button></div><p class="klein leise" style="margin-top:8px">Rezepte als Datei, ohne die Bilder.</p></div>
+      <div><h3>Sicherung</h3><div class="reihe" style="margin-top:8px"><button class="btn" data-a="sichern">${ic('download-simple')}Kochbuch sichern</button><button class="btn" data-a="einspielen">${ic('upload-simple')}Sicherung einspielen</button></div><p class="klein leise" style="margin-top:8px">Rezepte als Datei, ohne deine Fotos.</p></div>
       <p class="leise klein">${S.modus === 'db' ? 'Alles wird privat in dieser App gespeichert und ist auf all deinen Geräten gleich.' : 'Gespeichert wird gerade nur in diesem Browser.'}</p>`, 1],
 };
+// Vor jedem Kochen und Backen: alles abgewogen und sortiert hinstellen.
+function bereitSeite(r, b, f, punkte) {
+  const da = b.da || {}, g = geraete(r), gr = schalen(r), n = r.zutaten.length + g.length, fertig = Object.values(da).filter(Boolean).length;
+  const knopf = (k, h) => `<button id="b-${k}" data-a="da:${k}" role="checkbox" aria-checked="${!!da[k]}">${h}<i class="ok">${ic('check')}</i></button>`;
+  return `<div class="koch bereit">${punkte}<div><h2>Erst alles bereitstellen</h2><p class="leise">Abwiegen, sortieren, antippen. Danach wirfst du nur noch zusammen.</p></div>
+    ${g.length ? `<div class="reihe geraete">${g.map((t, i) => knopf('g' + i, `<span>${esc(t)}</span>`)).join('')}</div>` : ''}
+    ${gr.map(([s, l]) => `<section class="schale"><h3>${s === 999 ? 'Außerdem' : l.length > 1 ? `Kommt zusammen in Schritt ${s + 2}` : `Für Schritt ${s + 2}`}</h3><div class="mg">${l.map(i => { const z = r.zutaten[i], e = einheit(z.einheit), m = zeigeMenge(zahl(z.menge) && zahl(z.menge) * f, e); return knopf('z' + i, `${kachel(z.key, z.gang)}<span>${m ? `<b>${esc(m)}</b>` : ''}${esc(z.name)}<small>${m ? handgriff(e) : 'bereitstellen'}</small></span>`); }).join('')}</div></section>`).join('')}
+    <div class="unten"><button class="btn haupt gross breit" data-a="schritt:1">${fertig >= n ? 'Alles bereit, los geht’s' : `${fertig} von ${n} bereit, weiter`}</button></div></div>`;
+}
+// Titelbild im Prüf-Fenster: aus dem Rezeptfoto geschnitten, eigenes Foto oder KI.
+function titelFoto(b) {
+  const d = b.d, src = b.url || (d.bild ? '/_blob/' + encodeURIComponent(d.bild) : '');
+  if (b.schneiden) { const [x0, y0, x1, y1] = b.box; return `<div class="schnitt" id="schnitt"><img src="${esc(b.urls[b.nr])}" alt="Dein Foto"><div class="rahmen" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%"><i data-e="00"></i><i data-e="10"></i><i data-e="01"></i><i data-e="11"></i></div></div>
+    <p class="klein leise">Zieh den Rahmen genau um das Gericht.</p>${b.urls.length > 1 ? `<button class="btn" data-a="schnittbild">Nächstes Foto (${b.nr + 1} von ${b.urls.length})</button>` : ''}<button class="btn blau" data-a="schnittfertig">${ic('check')}So übernehmen</button>`; }
+  return `${src ? `<div class="held"><img src="${esc(src)}" alt="Foto zum Rezept">${d.ki ? '<small class="ki">KI-Bild</small>' : ''}</div>` : ''}${b.klein ? '<p class="klein leise">Das Bild im Original ist klein. Ich habe es vergrößert und nachgeschärft.</p>' : ''}
+    ${b.kiStand ? `<div class="hinweis">${ic('image')}<div role="status">${esc(b.kiStand)} …</div><button class="btn" data-a="kistopp">Stopp</button></div>` : b.kiFrage ? `<div class="hinweis">${ic('image')}<div>${src ? 'Dein Foto wird sauber nachgebaut.' : 'Ich lasse ein Foto vom Gericht entstehen.'} Kostet etwa 1 Higgsfield-Credit. Dorthin geht nur eine Beschreibung.</div></div><div class="reihe"><button class="btn blau" data-a="kija">Ja, machen</button><button class="btn" data-a="kinein">Lieber nicht</button></div>` : `<div class="reihe">${b.urls ? `<button class="btn" data-a="schneiden">${ic('image')}${b.url ? 'Ausschnitt ändern' : 'Aus dem Foto ausschneiden'}</button>` : ''}<button class="btn" data-a="rezeptfoto">${ic('camera')}${src ? 'Anderes Foto' : 'Foto vom Gericht'}</button><button class="btn" data-a="kibild">${ic('image')}${src ? 'Mit KI nachbauen' : 'KI-Bild machen'}</button>${src ? `<button class="btn" data-a="ohnefoto">Ohne Foto</button>` : ''}</div>`}`;
+}
+const summeVon = z => PHASEN.reduce((n, [k]) => n + (zahl(z?.[k]) || 0), 0);
 // Mengen zu einem Schritt, passend zu den Portionen. Kommt eine Zutat öfter vor, ist es die Gesamtmenge.
 function brauch(r, s, f) {
   const z = zutatenFuer(r, s), oft = x => r.schritte.filter(t => zutatenFuer(r, t).includes(x)).length > 1;
@@ -203,13 +239,9 @@ function pruefKarte(b) {
   const gut = !p.frei && !p.abgeschnitten && !p.fragen.length;
   return `<section class="pruef"><h3>${gut ? 'Alles übernommen' : 'Bitte kurz ansehen'}</h3><ul>
     ${d.nurGericht ? zeile(0, '<b>Geschätzt.</b> Auf dem Foto ist nur das Gericht. Mengen und Schritte hat Claude abgeleitet.') : zeile(1, `<b>${p.z} von ${p.z}</b> Zutatenzeilen übernommen`) + (p.s ? zeile(1, `<b>${p.s} von ${p.s}</b> Sätzen übernommen, jetzt ${mz(d.schritte.length, 'kleiner Schritt', 'kleine Schritte')}`) : zeile(0, '<b>Zubereitung geschätzt.</b> Im Original war keine zu finden.'))}
-    ${p.abgeschnitten ? zeile(0, p.link ? '<b>Der Link war nicht ganz lesbar.</b> Kopiere den Rezepttext rein, dann ist es vollständig.' : '<b>Da fehlt wohl ein Stück.</b> Das Original sieht abgeschnitten aus.') : ''}${p.fragen.map(t => zeile(0, esc(t))).join('')}</ul>
+    ${p.zeit ? zeile(1, p.zeit) : ''}${p.abgeschnitten ? zeile(0, p.link ? '<b>Der Link war nicht ganz lesbar.</b> Kopiere den Rezepttext rein, dann ist es vollständig.' : '<b>Da fehlt wohl ein Stück.</b> Das Original sieht abgeschnitten aus.') : ''}${p.fragen.map(t => zeile(0, esc(t))).join('')}</ul>
     ${p.abgeschnitten ? (p.link ? `<button class="btn" data-a="neu:text">${ic('article')}Text einfügen</button>` : b.urls ? `<button class="btn" data-a="mehrfotos">${ic('plus')}Foto vom Rest dazu</button>` : '') : ''}
     ${p.weitere.length ? `<p class="klein">Hier steht noch mehr. Stattdessen lesen:</p><div class="reihe">${p.weitere.map((t, i) => `<button class="chip" data-a="anderes:${i}">${esc(t)}</button>`).join('')}</div>` : ''}${original(d.original, b.urls)}</section>`;
-}
-function minuten(s) { // bei "8 bis 10 Minuten" der längere Wert
-  const m = s.match(/(\d+(?:[.,]\d+)?\s*[½¼¾]?|[½¼¾])(?:\s*(?:-|–|bis)\s*(\d+(?:[.,]\d+)?\s*[½¼¾]?))?\s*(Min|Std|Stunde)(?:\S*\s+(?:und\s+)?(\d+)\s*Min)?/i);
-  return m ? Math.min(1440, Math.round(zahl(m[2] || m[1]) * (/min/i.test(m[3]) ? 1 : 60) + (/min/i.test(m[3]) ? 0 : +m[4] || 0))) : 0;
 }
 
 // ---------- Zeichnen ----------
@@ -253,19 +285,31 @@ async function auslesen(ziel, wunsch = '') {
   abbruch?.abort(); const lauf = abbruch = new AbortController(), foto = quelle.bilder[0];
   zeigeBlatt({ art: 'warte', n: 1, text: foto ? 'Claude schaut sich dein Foto an' : 'Claude liest das Rezept' });
   try {
-    const { d, pruef } = await rezeptLesen({ ...quelle, wunsch, signal: lauf.signal, stufe: n => { if (!lauf.signal.aborted && V.blatt?.art === 'warte') { V.blatt.n = n; blattNeu(); } } });
+    const { d, pruef, foto: stelle } = await rezeptLesen({ ...quelle, wunsch, signal: lauf.signal, stufe: n => { if (!lauf.signal.aborted && V.blatt?.art === 'warte') { V.blatt.n = n; blattNeu(); } } });
     if (lauf.signal.aborted) return;
-    // Das Foto wird nur beim Gericht zum Titelbild, nicht bei einer abfotografierten Textseite.
-    const alsBild = foto && d.nurGericht;
-    zeigeBlatt({ art: 'pruefen', d, pruef, ziel, urls: foto ? quelle.bilder.map(b => URL.createObjectURL(b)) : null, blob: alsBild ? foto : null, url: alsBild ? URL.createObjectURL(foto) : null });
+    // Titelbild: das Gericht selbst oder das Bild, das auf der Rezeptseite abgedruckt ist.
+    const b = { art: 'pruefen', d, pruef, ziel, urls: foto ? quelle.bilder.map(b => URL.createObjectURL(b)) : null, bilder: quelle.bilder, nr: stelle?.n || 0, box: stelle?.box || [0, 0, 1, 1] };
+    if (foto && (d.nurGericht || stelle)) try { await schnittNehmen(b); } catch { /* dann ohne Bild */ }
+    if (!lauf.signal.aborted) zeigeBlatt(b);
   } catch (e) { if (!lauf.signal.aborted) zeigeBlatt({ art: 'fehler', text: fehlerText(e), nochmal: true, ziel }); }
+}
+async function schnittNehmen(b) { const x = await ausschneiden(b.bilder[b.nr], b.box); Object.assign(b, { blob: x.blob, url: URL.createObjectURL(x.blob), klein: x.klein, schneiden: false }); b.d.ki = false; }
+async function kiLauf(b) {
+  const halt = b.halt = new AbortController(), zeig = () => V.blatt === b && blattNeu();
+  b.kiFrage = false; b.kiStand = 'Einen Moment'; zeig();
+  try {
+    const alt = b.blob || (b.d.bild ? await (await fetch('/_blob/' + encodeURIComponent(b.d.bild))).blob().catch(() => null) : null);
+    const neu = await kiBild(b.d, alt, t => { b.kiStand = t; zeig(); }, halt.signal);
+    if (!halt.signal.aborted) { Object.assign(b, { blob: neu, url: URL.createObjectURL(neu), klein: false }); b.d.ki = true; }
+  } catch (e) { if (!halt.signal.aborted && V.blatt === b) meldung(fehlerText(e)); }
+  b.kiStand = ''; zeig();
 }
 async function nimmBilder(dateien, ziel) {
   const bs = [...dateien].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name)).slice(0, 6);
   if (!bs.length) return meldung('Das ist kein Bild.');
   try {
     const neu = await Promise.all(bs.map(b => verkleinere(b)));
-    if (dateiZiel === 'titel' && V.blatt?.art === 'pruefen') { V.blatt.blob = neu[0]; V.blatt.url = URL.createObjectURL(neu[0]); return blattNeu(); }
+    if (dateiZiel === 'titel' && V.blatt?.art === 'pruefen') { V.blatt.blob = neu[0]; V.blatt.url = URL.createObjectURL(neu[0]); V.blatt.klein = V.blatt.schneiden = false; V.blatt.d.ki = false; return blattNeu(); }
     quelle = { bilder: [...(dateiZiel === 'dazu' ? quelle.bilder : []), ...neu].slice(0, 6), text: '' };
     zeigeBlatt({ art: 'bilder', ziel, urls: quelle.bilder.map(b => URL.createObjectURL(b)) });
   } catch (e) { meldung(e.message); }
@@ -276,7 +320,8 @@ async function speichern(b, knopf) {
   if (!d.zutaten.length) return meldung('Mindestens eine Zutat fehlt noch.');
   knopf.disabled = true;
   const alt = S.rezepte.get(d.id), r = { notiz: '', gekocht: 0, fav: false, bild: null, ...alt, ...saeubern(d), geschaetzt: !!d.geschaetzt, id: d.id || neuId(), erstellt: alt?.erstellt || Date.now() };
-  if (b.blob) r.bild = await fotoSpeichern(b.blob) || r.bild;
+  b.halt?.abort(); r.bild = d.bild || null;
+  if (b.blob) { const neu = await fotoSpeichern(b.blob); if (neu) r.bild = neu; else r.ki = !!alt?.ki; }
   rezeptSpeichern(r);
   if (b.ziel === 'topf') { setTopf({ ...topf(), [r.id]: r.portionen }); V.ansicht = 'topf'; }
   zeigeBlatt(null); quelle = { bilder: [], text: '' }; V.rohtext = ''; zeichne(); meldung(b.ziel === 'topf' ? 'Gespeichert und im Topf.' : 'Ins Kochbuch gelegt.');
@@ -360,6 +405,12 @@ const Tun = {
     zeigeBlatt({ art: 'pruefen', ziel, d: { titel: '', portionen: 2, zeit: null, energie: 2, tags: [], zutaten: [...Array(3)].map(() => ({ menge: '', einheit: '', name: '', key: null })), schritte: [], geschaetzt: false } });
   },
   mehrfotos() { V.ziel = V.blatt.ziel; dateiZiel = 'dazu'; $('#datei').click(); },
+  schneiden() { V.blatt.schneiden = true; if (V.blatt.box.join() === '0,0,1,1') V.blatt.box = [.08, .08, .92, .92]; blattNeu(); },
+  schnittbild() { V.blatt.nr = (V.blatt.nr + 1) % V.blatt.urls.length; blattNeu(); },
+  async schnittfertig(_, __, e) { e.disabled = true; try { await schnittNehmen(V.blatt); } catch { meldung('Dieser Ausschnitt geht nicht.'); } blattNeu(); },
+  ohnefoto() { Object.assign(V.blatt, { blob: null, url: null, klein: false }); V.blatt.d.bild = null; V.blatt.d.ki = false; blattNeu(); },
+  kibild() { V.blatt.kiFrage = true; blattNeu(); }, kinein() { V.blatt.kiFrage = false; blattNeu(); }, kija() { kiLauf(V.blatt); }, kistopp() { V.blatt.halt?.abort(); V.blatt.kiStand = ''; blattNeu(); },
+  da(k) { V.blatt.da = { ...V.blatt.da, [k]: !V.blatt.da?.[k] }; blattNeu(); merke(); },
   rezeptfoto() { dateiZiel = 'titel'; $('#datei').click(); },
   lesen() { auslesen(V.blatt?.ziel); }, anderes(i) { auslesen(V.blatt.ziel, V.blatt.pruef.weitere[i]); },
   abbruch() { abbruch?.abort(); zeigeBlatt(null); },
@@ -373,7 +424,7 @@ const Tun = {
   port(id, d) { setTopf({ ...topf(), [id]: Math.min(100, Math.max(1, topf()[id] + +d)) }); zeichne(); },
   rp(d) { const r = S.rezepte.get(V.blatt.id), n = Math.min(100, Math.max(1, (V.blatt.portionen || topf()[r.id] || r.portionen) + +d)); V.blatt.portionen = n; if (topf()[r.id]) { setTopf({ ...topf(), [r.id]: n }); zeichne(); } blattNeu(); },
   fav(id) { const r = S.rezepte.get(id); rezeptSpeichern({ ...r, fav: !r.fav }); blattNeu(); zeichne(); },
-  bearbeiten(id) { zeigeBlatt({ art: 'pruefen', d: JSON.parse(JSON.stringify(S.rezepte.get(id))) }); },
+  bearbeiten(id) { const d = JSON.parse(JSON.stringify(S.rezepte.get(id))); d.zeiten = { ...zeiten(d) }; zeigeBlatt({ art: 'pruefen', d }); },
   loeschen(id) { const r = S.rezepte.get(id); if (topf()[id]) inTopf(id, false); rezeptSpeichernWeg(id); zeigeBlatt(null); zeichne(); meldung('Rezept gelöscht.', 'Zurückholen', () => { rezeptSpeichern(r); zeichne(); }); },
   energie(n) { V.blatt.d.energie = +n; blattNeu(); }, zplus() { V.blatt.d.zutaten.push({ menge: '', einheit: '', name: '', key: null }); blattNeu(); $(`#z${V.blatt.d.zutaten.length - 1}m`)?.focus(); }, zweg(i) { V.blatt.d.zutaten.splice(+i, 1); blattNeu(); },
   speichern(_, __, e) { speichern(V.blatt, e); },
@@ -422,7 +473,8 @@ document.addEventListener('input', e => {
   if (t.id === 'rohtext') V.rohtext = t.value;
   if (t.dataset.d && V.blatt?.d) {
     const d = V.blatt.d, [k, i, f] = t.dataset.d.split('.');
-    if (f) { const vor = zKey(d.zutaten[i]); d.zutaten[i][f] = t.value; if (f === 'name') for (const b of d.bezuege || []) b.z = b.z.map(x => x === vor ? zKey(d.zutaten[i]) : x); if (f === 'name') d.zutaten[i].key = findeKey(t.value); }
+    if (k === 'zeiten') { d.zeiten = { ...d.zeiten, [i]: t.value }; $('#d-gesamt').textContent = dauer(summeVon(d.zeiten)); }
+    else if (f) { const vor = zKey(d.zutaten[i]); d.zutaten[i][f] = t.value; if (f === 'name') for (const b of d.bezuege || []) b.z = b.z.map(x => x === vor ? zKey(d.zutaten[i]) : x); if (f === 'name') d.zutaten[i].key = findeKey(t.value); }
     else d[k] = k === 'schritte' ? t.value.split('\n').map(s => s.trim()).filter(Boolean) : k === 'tags' ? t.value.split(',').map(s => s.trim()).filter(Boolean) : t.value;
   }
   if (t.dataset.notiz) { clearTimeout(notizZeit); const id = t.dataset.notiz, v = t.value.slice(0, 2000); notizZeit = setTimeout(() => S.rezepte.has(id) && rezeptSpeichern({ ...S.rezepte.get(id), notiz: v }), 600); }
@@ -437,6 +489,19 @@ $('#sicherung').onchange = async e => {
 $('#blatt').addEventListener('cancel', e => { e.preventDefault(); Tun.zu(); });
 $('#blatt').addEventListener('close', () => { V.blatt = null; document.body.append($('#toast')); if ($('#uhren')) document.body.append($('#uhren')); });
 
+// Rahmen um das Gericht ziehen: an den Ecken die Größe, in der Mitte die Lage
+document.addEventListener('pointerdown', e => {
+  const r = e.target.closest('.rahmen'); if (!r || !V.blatt?.box) return;
+  e.preventDefault(); const b = V.blatt, f = $('#schnitt').getBoundingClientRect(), a = [...b.box], x = e.clientX, y = e.clientY, ecke = e.target.dataset.e, g = (v, u, o) => Math.min(o, Math.max(u, v));
+  const weiter = v => {
+    const dx = (v.clientX - x) / f.width, dy = (v.clientY - y) / f.height, n = [...a];
+    if (ecke) { const i = +ecke[0] * 2, j = +ecke[1] * 2 + 1; n[i] = i ? g(a[2] + dx, a[0] + .08, 1) : g(a[0] + dx, 0, a[2] - .08); n[j] = j > 1 ? g(a[3] + dy, a[1] + .08, 1) : g(a[1] + dy, 0, a[3] - .08); }
+    else { const mx = g(dx, -a[0], 1 - a[2]), my = g(dy, -a[1], 1 - a[3]); n[0] += mx; n[2] += mx; n[1] += my; n[3] += my; }
+    b.box = n; r.style.cssText = `left:${n[0] * 100}%;top:${n[1] * 100}%;width:${(n[2] - n[0]) * 100}%;height:${(n[3] - n[1]) * 100}%`;
+  };
+  const ende = () => { removeEventListener('pointermove', weiter); removeEventListener('pointerup', ende); removeEventListener('pointercancel', ende); };
+  addEventListener('pointermove', weiter); addEventListener('pointerup', ende); addEventListener('pointercancel', ende);
+});
 // Karte aus dem Regal in den Topf ziehen (Finger, Stift, Maus)
 document.addEventListener('pointerdown', e => {
   gezogen = false;

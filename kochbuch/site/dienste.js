@@ -79,6 +79,50 @@ async function fotoSpeichern(blob) {
   try { return (await a.upload(await verkleinere(blob, 1400))).id; } catch { meldung('Foto konnte nicht gespeichert werden. Das Rezept bleibt erhalten.'); return null; }
 }
 
+// Schneidet das Gericht aus dem Foto. Kleine Ausschnitte werden hochgerechnet und nachgeschärft.
+async function ausschneiden(blob, [x0, y0, x1, y1]) {
+  const b = await createImageBitmap(blob), w = Math.max(1, (x1 - x0) * b.width), h = Math.max(1, (y1 - y0) * b.height);
+  const f = Math.min(3, 1400 / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * f); c.height = Math.round(h * f);
+  const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(b, x0 * b.width, y0 * b.height, w, h, 0, 0, c.width, c.height); b.close();
+  if (f > 1.15) {
+    const W = c.width, H = c.height, bild = x.getImageData(0, 0, W, H), z = bild.data, q = new Uint8ClampedArray(z), k = Math.min(.9, .35 * f);
+    for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) for (let p = (j * W + i) * 4, e = p + 3; p < e; p++) z[p] = q[p] * (1 + k) - (q[p - 4] + q[p + 4] + q[p - W * 4] + q[p + W * 4]) * k / 4;
+    x.putImageData(bild, 0, 0);
+  }
+  return { blob: await new Promise((ok, nein) => c.toBlob(v => v ? ok(v) : nein(new Error('Bild nicht lesbar.')), 'image/jpeg', .9)), klein: Math.max(w, h) < 800 };
+}
+// Baut ein Gericht-Foto neu: Claude beschreibt es, Higgsfield malt es, die Werkbank dort reicht es als JPG zurück.
+async function kiBild(d, vorlage, stand, signal) {
+  const [mcp, sample] = [await nutze('mcp'), await nutze('sample')];
+  if (!mcp || !sample) throw new Error('KI-Bilder gehen nur, wenn du die App in Claude öffnest.');
+  const ruf = async (tool, input) => {
+    let r; try { r = await mcp.callTool('Higgsfield', tool, input); }
+    catch (e) { throw new Error(/connect|auth|grant|denied/.test(e?.code || '') ? 'Higgsfield ist nicht verbunden oder nicht erlaubt.' : 'Higgsfield antwortet gerade nicht. Versuch es später noch mal.'); }
+    if (signal.aborted) throw new Error('abgebrochen');
+    const t = (r?.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n');
+    let j = r?.payload; if (!j || typeof j === 'string') { try { j = JSON.parse(t); } catch { j = null; } }
+    return { j, r };
+  };
+  stand('Claude beschreibt das Gericht');
+  const p = await sample.json(`Schreibe auf Englisch einen Prompt für einen Bildgenerator: ein appetitliches, realistisches Kochbuch-Foto von diesem fertigen Gericht, weiches Tageslicht, schlichtes Geschirr, ohne Text, ohne Menschen, ohne Logos.${vorlage ? ' Das Bild zeigt das Original. Beschreibe Anrichtung, Farben, Geschirr, Untergrund und Blickwinkel so genau, dass es fast gleich aussieht.' : ''}
+Antworte nur mit JSON: {"prompt":string}
+Gericht: ${JSON.stringify({ titel: d.titel, zutaten: d.zutaten.map(z => z.name).slice(0, 30), schritte: d.schritte.slice(-4) })}`, { ...(vorlage ? { images: [vorlage] } : {}), modelTier: 'default', signal });
+  if (!p?.prompt) throw new Error('Das hat nicht geklappt. Versuch es noch mal.');
+  stand('Das Foto entsteht, etwa 1 Minute');
+  const a = (await ruf('generate_image_batch', { requests: [{ index: 0, params: { model: 'auto', use_case: 'product', aspect_ratio: '4:3', prompt: kurz(p.prompt, 1800) } }] })).j?.jobs?.[0];
+  if (!/^[0-9a-f-]{36}$/i.test(a?.job_id || '')) throw new Error(/limit/i.test(a?.error || '') ? 'Dein Tageslimit bei Higgsfield ist erreicht. Morgen geht es wieder.' : 'Higgsfield hat das Bild nicht angenommen. Vielleicht fehlen Credits.');
+  let url = ''; for (let i = 0; i < 16 && !url; i++) {
+    const j = (await ruf('jobs_wait', { jobs: [{ index: 0, job_id: a.job_id }], timeout_seconds: 15 })).j?.jobs?.[0];
+    if (j?.status === 'completed') url = j.result_url || '-'; else if (/fail|nsfw|ip_|cancel/.test(j?.status || '')) throw new Error('Higgsfield konnte das Bild nicht machen.');
+    else await new Promise(r => setTimeout(r, 1500));
+  }
+  if (!/^https:\/\/[\w./-]+$/.test(url)) throw new Error('Das Bild dauert zu lange. Es liegt später in deinem Higgsfield.');
+  stand('Foto wird geholt');
+  const { r } = await ruf('sandbox_exec', { command: `curl -sfo kochbuch.src '${url}' && convert kochbuch.src -resize 1400x1400 -quality 84 -define jpeg:extent=460kb kochbuch.jpg`, image_paths: ['kochbuch.jpg'], timeout_seconds: 60 });
+  const b = (r?.content || []).find(c => c.type === 'image' && c.data); if (!b) throw new Error('Das Bild ist fertig, kam aber nicht hier an. Es liegt in deinem Higgsfield.');
+  return new Blob([Uint8Array.from(atob(b.data), c => c.charCodeAt(0))], { type: b.mimeType || 'image/jpeg' });
+}
+
 // ---------- Claude ----------
 const FEHLER = { not_granted: 'Claude darf hier noch nicht helfen. Tippe noch mal und erlaube es.', rate_limited: 'Claude braucht kurz Pause. Versuch es in ein paar Minuten noch mal.', image_rejected: 'Dieses Bild konnte Claude nicht lesen. Versuch einen Screenshot.', invalid_json: 'Die Antwort war unvollständig. Versuch es noch mal.' };
 const fehlerText = e => FEHLER[e?.code] || (e instanceof Error && !e.code ? e.message : 'Das hat nicht geklappt. Versuch es noch mal.');
@@ -87,8 +131,8 @@ const fehlerText = e => FEHLER[e?.code] || (e instanceof Error && !e.code ? e.me
 async function sucheImLaden(posten, laden, signal) {
   const sample = await nutze('sample');
   if (!sample || !(await sample.limits().catch(() => ({}))).webSearch) throw new Error('Die Live-Suche ist in dieser Ansicht nicht verfügbar. Deine Liste funktioniert trotzdem.');
-  const j = await sample.json(`Suche im Web nach dem aktuellen Sortiment von "${laden}" (Supermarkt). Finde zu jeder Zutat EIN passendes Produkt, das dieser Laden führt. Bevorzuge die Seite des Ladens selbst, sonst Prospekt- oder Preisseiten.
-Zutaten: ${JSON.stringify(posten.map((p, i) => ({ nr: i, zutat: p.name, ...(p.arten?.length ? { genau: p.arten.join(' + ') } : {}), menge: mengeText(p) })))}
+  const j = await sample.json(`Suche im Web nach dem aktuellen Sortiment von "${laden}" (Supermarkt). Finde zu jeder Zutat EIN passendes Produkt, das dieser Laden führt. Bevorzuge die Seite des Ladens selbst, sonst Prospekt- oder Preisseiten.${regalFuer(laden) ? ` Nimm am liebsten die günstige Eigenmarke des Ladens (zum Beispiel ${regalFuer(laden)[2]}).` : ''} "beispiel" ist ein Produkt, das es dort schon gab: prüfe es zuerst.
+Zutaten: ${JSON.stringify(posten.map((p, i) => ({ nr: i, zutat: p.name, ...(p.arten?.length ? { genau: p.arten.join(' + ') } : {}), ...(produkt(p.key, laden) ? { beispiel: produkt(p.key, laden).name } : {}), menge: mengeText(p) })))}
 Antworte nur mit JSON: {"treffer":[{"nr":number,"gefunden":boolean,"produkt":string|null,"groesse":string|null,"preis":string|null,"url":string|null}]}
 Regeln: gefunden=true nur, wenn ein Suchergebnis dieses Produkt bei genau diesem Laden zeigt, und url ist genau dieses Ergebnis. Nichts raten. Preis nur, wenn er dort steht, sonst null.`, { webSearch: true, modelTier: 'default', cache: false, signal });
   const heute = Date.now(), aus = {};
