@@ -180,13 +180,19 @@ function drawStash() {
 }
 const sortP = l => [...l].sort((a, b) => num(a.ord) - num(b.ord));
 const pimg = (p, c = '') => p.mix && !img(p.img) ? fabPic(p) : img(p.img) ? `<img src="${img(p.img)}" alt="${esc(p.alt || p.title)}" ${c}>` : cr(p) === 'naehen' ? thing({ kind: 'stoff', color: '#3d4fa8' }) : pile({ balls: 1, color: '#c4122f' });
+// Kacheln: freigestelltes Stück auf einer Farbe je Schwierigkeit, alle im gleichen Format
+const FREI = new Set('bonnet dumpling faeustlinge flauschbonnet halstuch hase huendchen hundepulli kapuze katze-beige katze-grau lamm mohairtop mohairtuch nordic ombre patchwork pfeilraupe snuggle sweater'.split(' '));
+const frei = p => { const n = /^img\/([a-z-]+)\.jpg$/.exec(p.img || '')?.[1]; return FREI.has(n) ? `img/t-${n}.webp` : ''; };
+const kimg = (p, c = '') => { const f = frei(p); return f ? `<img class="frei" src="${f}" alt="${esc(p.alt || p.title)}" ${c}>` : p.mix && !img(p.img) ? `<span class="probe">${fabPic(p)}</span>` : pimg(p, c); };
+const lvn = p => Math.min(4, Math.max(1, num(p.level) || 2));
 function drawProjects() {
   const l = S.projects; if (!l) return $('wallp').innerHTML = wait;
-  $('way').innerHTML = sortP(l.filter(p => num(p.way))).sort((a, b) => a.way - b.way).map(p => `<button data-id="${esc(p.id)}" class="${p.status === 'fertig' ? 'done' : ''}">${pimg(p)}<b>${esc(p.short || p.title)}</b><span>${esc(p.learn || '')}</span></button>`).join('');
+  $('way').innerHTML = sortP(l.filter(p => num(p.way))).sort((a, b) => a.way - b.way).map(p => `<button data-id="${esc(p.id)}" class="${p.status === 'fertig' ? 'done' : ''}"><span class="im l${lvn(p)}">${kimg(p)}</span><b>${esc(p.short || p.title)}</b><span>${esc(p.learn || '')}</span></button>`).join('');
   $('way').closest('.pink').querySelector('p').hidden = !$('way').innerHTML;
   const fl = [['', 'Alle ' + l.length], ...STAT.filter(s => l.some(p => p.status === s[0])), ...(l.some(p => p.base) ? [['mix', 'Kombis']] : []), ...(l.some(p => p.zs) ? [['zs', 'Aus Heften']] : []), ...CRAFT.filter(c => l.some(p => p.craft === c[0]))]; if (!fl.some(x => x[0] === S.f.p)) S.f.p = '';
   seg('pseg', fl, S.f.p);
-  $('wallp').innerHTML = sortP(l).filter(p => !S.f.p || p.status === S.f.p || cr(p) === S.f.p || (S.f.p === 'mix' && p.base) || (S.f.p === 'zs' && p.zs)).map(p => { const f = fit(p); return `<button class="pc" data-id="${esc(p.id)}"><span class="im">${pimg(p, 'loading="lazy"')}${p.status !== 'wunsch' ? `<span class="st ${p.status === 'arbeit' ? 'a' : ''}">${(STAT.find(s => s[0] === p.status) || [, ''])[1]}</span>` : ''}</span><h3>${esc(p.title)}</h3><span class="sm">${lvl(num(p.level))}${LEVEL[num(p.level)] || ''}</span>${needTxt(p) ? `<span class="sm kn">${needTxt(p)}${f?.ok ? ', <span class="fit">Vorrat reicht</span>' : ''}</span>` : ''}${p.lz ? '<span class="sm kn">Anleitung noch nicht gelesen</span>' : ''}</button>`; }).join('') || `<p class="empty">Noch nichts hier.</p>`;
+  const karten = sortP(l).filter(p => !S.f.p || p.status === S.f.p || cr(p) === S.f.p || (S.f.p === 'mix' && p.base) || (S.f.p === 'zs' && p.zs)).map(p => { const f = fit(p); return [lvn(p), `<button class="pc" data-id="${esc(p.id)}"><span class="im l${lvn(p)}">${kimg(p, 'loading="lazy"')}${p.status !== 'wunsch' ? `<span class="st ${p.status === 'arbeit' ? 'a' : ''}">${(STAT.find(s => s[0] === p.status) || [, ''])[1]}</span>` : ''}</span><h3>${esc(p.title)}</h3>${needTxt(p) ? `<span class="sm kn">${needTxt(p)}${f?.ok ? ', <span class="fit">Vorrat reicht</span>' : ''}</span>` : ''}${p.lz ? '<span class="sm kn">Anleitung noch nicht gelesen</span>' : ''}</button>`]; });
+  $('wallp').innerHTML = [1, 2, 3, 4].map(n => [n, karten.filter(k => k[0] === n)]).filter(g => g[1].length).map(([n, g]) => `<section class="stufe"><h2><i class="l${n}"></i>${LEVEL[n]}<small>${g.length}</small></h2><div class="kgrid">${g.map(k => k[1]).join('')}</div></section>`).join('') || `<p class="empty">Noch nichts hier.</p>`;
   const q = $('q-proj'), v = q.value; q.innerHTML = '<option value="">Egal, zeig mir Gutes</option>' + sortP(l).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join(''); q.value = v;
   const c = $('f-proj'); c.innerHTML = '<option value="">Nicht umrechnen</option>' + sortP(l).filter(p => needs(p).length).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join(''); if (!l.some(p => p.id === S.f.c)) S.f.c = ''; c.value = S.f.c; drawNeed(); if (S.finds) drawFinds(); drawResults(); paintFabs(); hfBar();
 }
@@ -227,7 +233,7 @@ function drawLessons() {
   const l = LES.find(x => x.id === S.f.l) || LES[0];
   $('lessons').innerHTML = `<h2>${l.t}</h2>${l.heft ? heftBild() : l.bp || l.s ? kino(l.bp || l.id, !!l.h) : `<p style="margin:10px 0 16px">V heißt rechte Masche, Knötchen heißt linke Masche. Mehr steckt in keinem dieser Muster.</p><div class="sws">${l.sw.map(([a, b, fn, c]) => `<div>${swatch(fn, c)}<h3 style="margin-top:10px">${a}</h3><p class="soft">${b}</p></div>`).join('')}</div>`}
 <div class="row" style="margin-top:18px;gap:12px 24px"><label class="chk"><input type="checkbox" id="lesdone"${S.done[l.id] ? ' checked' : ''}>Sitzt</label>${l.q && !l.s ? `<a href="${yt(l.q)}" target="_blank" rel="noopener">Video dazu</a>` : ''}${l.book ? `<span class="soft">Im DK-Buch: ${l.book}</span>` : ''}</div>`;
-  $('lesdone').onchange = e => { S.done = { ...S.done, [l.id]: e.target.checked }; const d = S.done; save(() => db.doc('lernen/fortschritt').set({ done: d })); drawLessons(); }; paintFabs();
+  $('lesdone').onchange = e => { if (e.target.checked) plopp(e.target, '🎉🧶✨🙌', 12); S.done = { ...S.done, [l.id]: e.target.checked }; const d = S.done; save(() => db.doc('lernen/fortschritt').set({ done: d })); drawLessons(); }; paintFabs();
 }
 function drawStatic() {
   $('vids').innerHTML = VIDS.map(([i, t, by, why, q]) => `<a class="vid" style="text-decoration:none;color:inherit" href="${yt(q)}" target="_blank" rel="noopener"><span class="im"><img src="img/${i}.jpg" alt="" loading="lazy"></span><h3>${t}</h3><span class="soft">${by}</span><br><span>${why}</span></a>`).join('');
@@ -391,7 +397,7 @@ function form(col, item, vals) {
     if (file) try { o.img = (await assets.upload(await shrink(file))).id; } catch { btn.disabled = false; return err('Das Bild ließ sich nicht hochladen. Ohne Bild speichern oder ein anderes wählen.'); }
     const { id: _, ...old } = item || {};
     const ok = await save(() => id ? db.doc(`${col}/${id}`).update(o) : db.collection(col).add({ ...old, ...o, ord: Date.now() }));
-    btn.disabled = false; if (ok) { close(); toast(id ? 'Gespeichert' : 'Liegt jetzt im ' + (col === 'projects' ? 'Projektplan' : 'Regal')); }
+    btn.disabled = false; if (ok) { if (!id) plopp(btn, col === 'yarn' ? '🧶✨' : col === 'stash' ? '🪡🧵✂️' : '🧶💡✨', 10); close(); toast(id ? 'Gespeichert' : 'Liegt jetzt im ' + (col === 'projects' ? 'Projektplan' : 'Regal')); }
   };
 }
 const shrink = f => new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(f); i.onerror = no; i.onload = () => { const k = Math.min(1, 1200 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = i.width * k; c.height = i.height * k; c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? ok(b) : no(), 'image/jpeg', .84); }; i.src = u; });

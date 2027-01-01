@@ -72,7 +72,7 @@ ${F.busy ? '<p role="status">Kann eine Minute dauern. Beim ersten Mal fragt Clau
     q('[data-weg]').onclick = () => { T.splice(+el.dataset.i, 1); again(); }; if (q('[data-nah]')) q('[data-nah]').onclick = () => { F.ziel = o; $('scanfile').multiple = false; $('scanfile').click(); }; });
   $('fo-f').onsubmit = async e => { e.preventDefault(); const b = $('fo-f').querySelector('.fend .p'), l = T.filter(o => !o.ok); if (!l.length || b.type === 'button') return; b.disabled = true; let n = 0;
     for (const o of l) { const c = o.art === 'garn' ? 'yarn' : 'stash', a = fotoAlt(o), d = fotoSatz(o), ok = await save(() => a && o.how !== 'neu' ? db.doc(`${c}/${a.id}`).update(d) : db.collection(c).add({ ...d, ord: Date.now() + n })); if (!ok) { F.err = `${n} gespeichert, der Rest noch nicht. Bitte noch einmal tippen.`; return FT === F && again(); } o.ok = 1; n++; }
-    if (FT === F) close(); toast(n > 1 ? `${n} Sachen eingetragen` : 'Eingetragen'); };
+    if (n) plopp(b, '🧶🪡📸✨', 14); if (FT === F) close(); toast(n > 1 ? `${n} Sachen eingetragen` : 'Eingetragen'); };
 }
 async function fotoLos(files) {
   const F = FT; if (!F || F.busy || !files.length) return; const ziel = F.ziel; F.ziel = null; F.err = files.length > 4 ? 'Es gehen 4 Fotos auf einmal. Die ersten 4 sind gelesen.' : ''; files = files.slice(0, 4); F.busy = 1; const ctl = F.ctl = new AbortController(); fotoDlg();

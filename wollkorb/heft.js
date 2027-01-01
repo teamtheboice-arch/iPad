@@ -100,7 +100,7 @@ async function hfAblegen() {
       if (!ok) throw 0; o.ok = o.weg = 1; LQ.push(id); n++; F.i = n; hfDraw(); }
     catch { F.ph = 'pruef'; F.err = `${n ? `${n} abgelegt, der Rest noch nicht.` : 'Das Hochladen hat nicht geklappt.'} Bitte noch einmal tippen.`; hfDraw(); hfLos(); return; }
   }
-  hfWeg(); if ($('hf')) close(); S.f.p = 'zs'; location.hash = 'projekte'; drawProjects(); toast(`${n} ${n === 1 ? 'Projekt' : 'Projekte'} abgelegt`); hfLos();
+  plopp($('hf')?.querySelector('.b.p'), '📖🧶✨', 14); hfWeg(); if ($('hf')) close(); S.f.p = 'zs'; location.hash = 'projekte'; drawProjects(); toast(`${n} ${n === 1 ? 'Projekt' : 'Projekte'} abgelegt`); hfLos();
 }
 async function hfErgaenzen(F) {
   const p = proj(F.ziel); if (!p) return hfWeg(); F.ph = 'ablegen'; F.n = F.pg.length; F.i = 0; hfDraw();
@@ -179,7 +179,7 @@ ${(p.bg || []).length ? `<details><summary>Wörter erklärt</summary><dl class="
 }
 function hfBind(p) {
   if (!p.zs) return; const id = p.id, D = $('dc'), zurueck = d => { const y = $('dlg').scrollTop, x = proj(id); Object.assign(x, d); upd('projects', id, d); projectDlg(id); $('dlg').scrollTop = y; }, b = (i, f) => { if ($(i)) $(i).onclick = f; }, n = (p.st || []).length, zu = k => zurueck({ zi: k, ...(k >= n ? { status: 'fertig' } : k && /wunsch|next|fertig/.test(p.status) ? { status: 'arbeit' } : {}) });
-  b('hf-vor', () => { zu(num(p.zi) + 1); $('hf-vor')?.focus({ preventScroll: true }); }); b('hf-zur', () => { zu(Math.min(n, num(p.zi)) - 1); $('hf-vor')?.focus({ preventScroll: true }); });
+  b('hf-vor', () => { const z = num(p.zi) + 1; z >= n ? regen(themaVon(p)) : plopp($('hf-vor'), themaVon(p), 7); zu(z); $('hf-vor')?.focus({ preventScroll: true }); }); b('hf-zur', () => { zu(Math.min(n, num(p.zi)) - 1); $('hf-vor')?.focus({ preventScroll: true }); });
   b('hf-lies', () => { if (!sample) return toast('Lesen geht nur in der Claude-App, angemeldet.'); if (!LQ.includes(id)) LQ.push(id); p.lz = 1; upd('projects', id, { lz: 1 }); hfLos(); hfNeu(id); }); b('hf-mehr', () => { if (HF && HF.ph !== 'start') return hfDlg(); HF = { ph: 'start', pg: [], pj: [], err: '', ziel: id }; hfDlg(); });
   D.querySelectorAll('[data-zu]').forEach(e => e.onclick = () => zu(+e.dataset.zu)); D.querySelectorAll('[data-seite]').forEach(e => e.onclick = () => hfSeite(id, +e.dataset.seite));
   $('hf-sz')?.addEventListener('click', e => { const q = e.target.closest('button'); if (q) { zurueck({ gs: +q.dataset.v }); drawProjects(); } });
