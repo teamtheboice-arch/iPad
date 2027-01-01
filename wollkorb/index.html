@@ -180,6 +180,11 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 .heft{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:38px 28px;margin-top:24px}.heft article{display:grid;gap:10px;align-content:start}.heft .fab{width:100%;height:auto;border-radius:14px}.heft ol{margin:0;padding-left:20px;display:grid;gap:6px}
 .hsch{background:light-dark(#e9ecfb,#2c2450);border-radius:12px;padding:10px;display:grid;place-items:center}.hsch svg{width:100%;max-height:230px}.hleg{display:flex;flex-wrap:wrap;gap:8px 22px}.hleg span{display:flex;align-items:center;gap:6px}.hleg svg{width:30px;height:36px}
 /* Fotografieren */
+.hfbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:var(--pink2);border-radius:14px;padding:12px 16px;margin-bottom:18px;font-weight:600}.hfbar[hidden]{display:none}
+.hfs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.hfs img{height:104px;max-width:150px;object-fit:cover;border-radius:8px;border:1.5px solid var(--line);display:block}.hfs span{position:relative}.hfs span button{position:absolute;top:-8px;right:-8px;width:44px;height:44px;border:0;background:none;padding:0;font:700 20px/1 Figtree,sans-serif;color:#fff}.hfs span button{background:radial-gradient(circle,#1c2250 14px,transparent 15px)}.hfs>button{border:0;background:none;padding:0}
+.fob img{width:100%;max-height:200px;object-fit:cover;border-radius:12px;display:block}.hfx{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:12px}.hfx img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.fw summary,.hfb summary{font-weight:700;cursor:pointer;min-height:44px;display:list-item;padding:10px 0}.hfb{display:grid;gap:16px}.hfb .seg{margin:8px 0 0}.fw>.b{justify-self:start}.dl:has(.hfb) .pic{align-content:start}.dl:has(.hfb) .pic img{height:auto;position:sticky;top:0}.hfl{background:var(--pink2);border-radius:14px;padding:14px 16px;display:grid;gap:10px;justify-items:start}.hfj{border:2.5px solid var(--red);border-radius:16px;padding:14px 18px 18px;display:grid;gap:10px}.hfj .gp{margin:4px 0 0}.hfg{font-size:20px;line-height:1.5}.hfa{list-style:none;padding:0;margin:0;display:grid;gap:4px}.hfa button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 12px;border-radius:10px}.hfa button>*{display:block}.hfa [aria-current] button{background:var(--pink2)}.hfa .ok button{opacity:.55}.hft{display:block;margin-top:14px;font:400 20px var(--pf)}
+.hfv{padding:20px;display:grid;gap:14px}.hfv .row{padding-right:50px}.hfvb{overflow:auto;border-radius:10px}.hfvb img{display:block;max-width:none}
 .fw{padding:26px;display:grid;gap:18px}.fw h2{padding-right:50px}.fph{display:flex;gap:10px;flex-wrap:wrap}.fph img{height:110px;border-radius:12px}
 .ftips{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px}.ftips svg{width:100%;display:block}.ftips p{margin-top:8px}
 .fo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:2px solid var(--pink2);padding-top:18px}.fob{display:grid;gap:10px;align-content:start}.fob .pile{width:100%;height:auto}.fob .b{padding-inline:8px;justify-content:center;text-align:center}
@@ -211,7 +216,7 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 
 <section class="view" id="v-projekte">
 <div class="pink"><div class="w band"><div class="top"><div><h1>Dein Weg</h1><p>Vom leichtesten zum kniffligsten. Jedes Projekt bringt etwas Neues dazu.</p></div><button class="b p" id="addP">Projekt anlegen</button></div><div class="way" id="way"></div></div></div>
-<div class="w band"><div class="seg" id="pseg"></div><div class="wallp" id="wallp"></div></div></section>
+<div class="w band"><div class="hfbar" id="hfbar" hidden></div><div class="seg" id="pseg"></div><div class="wallp" id="wallp"></div></div></section>
 
 <section class="view" id="v-material"><div class="pink"><div class="w band">
 <div class="top"><div><h1>Stoff und Zubehör</h1><p>Stoffe, Nadeln, Perlen, Bänder, Knöpfe, Filzwolle.</p></div><div class="row"><button class="b" id="scanM" hidden>Fotografieren</button><button class="b p" id="addM">Material dazulegen</button></div></div>
@@ -239,11 +244,12 @@ input[type=color]{padding:4px;height:46px}input[type=file]{padding:8px}textarea{
 <div><h2>Dein DK-Buch daneben legen</h2><p style="margin:10px 0">Bei jeder Stricktechnik oben steht ein Stichwort. Damit im Register nachschlagen, Zeichnung und Foto vergleichen, dann erst das Video.</p><a href="https://www.dorlingkindersley.de/9783831052578.pdf">Leseprobe beim Verlag</a></div></div></div></section>
 </main>
 <dialog id="dlg"><button class="x" id="dx" aria-label="Schließen">×</button><div id="dc"></div></dialog>
+<input type="file" id="heftfile" accept="image/*,application/pdf,.pdf" multiple hidden>
 <input type="file" id="scanfile" accept="image/*" multiple hidden>
 <div id="toast" role="status" hidden></div>
 <script src="draw.js"></script><script src="stoff.js"></script>
 <script src="orte.js"></script><script src="guides.js"></script><script src="schritte.js"></script>
-<script src="haekel.js"></script><script src="app.js"></script><script src="griffe.js"></script><script src="kino.js"></script><script src="deko.js"></script><script src="foto.js"></script>
+<script src="haekel.js"></script><script src="app.js"></script><script src="griffe.js"></script><script src="kino.js"></script><script src="deko.js"></script><script src="foto.js"></script><script src="heft.js"></script>
 <script src="mit.js"></script>
 </body>
 </html>
