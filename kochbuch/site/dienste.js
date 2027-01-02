@@ -1,20 +1,19 @@
 // Alles, was nach draußen geht: Speicher, Fotos, Claude, Trello. Jeder Dienst darf fehlen.
 const nutze = n => Promise.resolve(window.claude?.use?.(n)).catch(() => null);
-const TRELLO = {
-  einkauf: 'ari:cloud:trello::checklist/workspace/6a7c2327aea7e355fa96d7e9/6b328f6ed1886d43f00da044',
-  ablage: 'ari:cloud:trello::checklist/workspace/6a7c2327aea7e355fa96d7e9/6b328f6f173224df2285be41',
-};
+const TRELLO = KONFIG.trello || {};
 
 // ---------- Speicher ----------
-// S.rezepte: Map id->Rezept, S.stand: {topf, liste, woche, einst, live}
-const S = { rezepte: new Map(), stand: {}, bereit: false, modus: 'laedt' };
+// S.rezepte, S.profile, S.mahl (gekocht und gegessen), S.sterne: Map id->Dokument. S.stand: {topf, liste, woche, einst, live, kuehl}
+const S = { rezepte: new Map(), profile: new Map(), mahl: new Map(), sterne: new Map(), stand: {}, bereit: false, modus: 'laedt', uid: null, besitzer: null };
+const KARTEN = { recipes: 'rezepte', profile: 'profile', mahl: 'mahl', sterne: 'sterne' };
 const Speicher = {
   db: null, offen: new Map(), laeuft: new Set(),
   async start(neu) {
     this.neu = neu;
     this.db = await nutze('db');
     if (!this.db) { this.lokalLesen(); S.bereit = true; S.modus = 'lokal'; return neu(); }
-    let warte = 2;
+    let warte = 5;
+    nutze('user').then(async u => { if (!u) return; [S.uid, S.besitzer] = [await u.id(), await u.isOwner()]; if (S.bereit) neu(); });
     const da = () => { if (warte && !--warte) { S.bereit = true; S.modus = 'db'; } neu(); };
     const abo = (name, setze) => {
       let erst = true;
@@ -26,20 +25,20 @@ const Speicher = {
         if (erst) { erst = false; da(); } else neu();
       }, () => { S.fehler = 'Das Kochbuch konnte nicht geladen werden. Lade die Seite neu.'; neu(); });
     };
-    abo('recipes', (d, eigen) => {
-      const alt = S.rezepte; S.rezepte = d;
+    for (const [name, feld] of Object.entries(KARTEN)) abo(name, (d, eigen) => {
+      const alt = S[feld]; S[feld] = d;
       for (const id of new Set([...alt.keys(), ...d.keys()])) if (eigen('' + id)) alt.has(id) ? d.set(id, alt.get(id)) : d.delete(id);
     });
     abo('state', (d, eigen) => { for (const [id, v] of d) if (!eigen(id)) S.stand[id] = v; });
   },
   lokalLesen() {
-    try { const j = JSON.parse(localStorage.getItem('kochbuch') || '{}'); S.rezepte = new Map(j.rezepte || []); S.stand = j.stand || {}; } catch { /* leer starten */ }
+    try { const j = JSON.parse(localStorage.getItem('kochbuch') || '{}'); for (const f of Object.values(KARTEN)) S[f] = new Map(j[f] || []); S.stand = j.stand || {}; } catch { /* leer starten */ }
   },
   schreibe(pfad, daten) { // daten === null löscht
     const [k, id] = pfad.split('/');
-    if (k === 'recipes') daten ? S.rezepte.set(id, daten) : S.rezepte.delete(id); else S.stand[id] = daten;
+    if (KARTEN[k]) daten ? S[KARTEN[k]].set(id, daten) : S[KARTEN[k]].delete(id); else S.stand[id] = daten;
     if (!this.db) {
-      try { localStorage.setItem('kochbuch', JSON.stringify({ rezepte: [...S.rezepte], stand: S.stand })); } catch { meldung('Speicher im Browser ist voll oder gesperrt.'); }
+      try { localStorage.setItem('kochbuch', JSON.stringify({ ...Object.fromEntries(Object.values(KARTEN).map(f => [f, [...S[f]]])), stand: S.stand })); } catch { meldung('Speicher im Browser ist voll oder gesperrt.'); }
       return;
     }
     this.offen.set(pfad, daten === null ? null : JSON.parse(JSON.stringify(daten)));
@@ -54,7 +53,7 @@ const Speicher = {
         const doc = this.db.doc(pfad);
         await (d === null ? doc.delete() : doc.set(d));
       }
-    } catch { meldung('Nicht gespeichert. Prüf deine Verbindung und versuch es noch mal.'); }
+    } catch (e) { meldung(/denied|permission|forbidden|not_granted/i.test(e?.code || '') ? 'Hier darfst du nur lesen. Lass dich als Bearbeiter einladen.' : 'Nicht gespeichert. Prüf deine Verbindung und versuch es noch mal.'); }
     this.laeuft.delete(pfad);
   },
 };

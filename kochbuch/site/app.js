@@ -7,8 +7,8 @@ const neuId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 const tagIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const mz = (n, e, m) => `${n} ${n === 1 ? e : m}`;
 
-const V = { ansicht: 'kochbuch', suche: '', filter: '', fokus: false, blatt: null, live: null, trello: '' };
-const ANSICHTEN = { kochbuch: ['Kochbuch', 'books'], topf: ['Topf', 'cooking-pot'], einkauf: ['Einkauf', 'shopping-cart'], woche: ['Woche', 'calendar-dots'] };
+const V = { ansicht: 'kochbuch', sort: 'neu', wahl: null, suche: '', filter: '', fokus: false, blatt: null, live: null, trello: '' };
+const ANSICHTEN = { kochbuch: ['Kochbuch', 'books'], topf: ['Topf', 'cooking-pot'], einkauf: ['Einkauf', 'shopping-cart'], woche: ['Woche', 'calendar-dots'], wir: ['Wir', 'users-three'] };
 
 const einst = () => ({ laden: 'REWE', vorrat: [], widget: false, ...S.stand.einst });
 const topf = () => S.stand.topf?.r || {};
@@ -50,10 +50,15 @@ function zeitBalken(r, start) {
   const g = gesamt(r), da = PHASEN.filter(([k]) => z[k]);
   return `<section class="zeiten" aria-label="Zeit"><h3>${dauer(g)} <small>bis zum Essen</small></h3><div class="zb">${da.map(([k]) => `<i class="${k}" style="flex:${z[k]}"></i>`).join('')}</div><ul>${da.map(([k, i, t]) => `<li class="${k}">${ic(i)}<span><b>${dauer(z[k])}</b> ${t}</span></li>`).join('')}</ul>${start ? `<p class="klein leise">Fängst du jetzt an, gibt es gegen <b>${new Date(Date.now() + g * 6e4).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</b> Essen.${r.zeiten ? '' : ' Vorbereiten ist geschätzt.'}</p>` : ''}</section>`;
 }
+function zahlen(r) { // Sterne, wie oft gekocht, kcal
+  const s = schnitt(r.id), n = naehr(r), x = passtHeute(r), t = [s ? `<span class="st">${ic('star.voll')}${s.s.toLocaleString('de-DE', { maximumFractionDigits: 1 })}</span>` : '', r.gekocht ? `<span>${r.gekocht}× gekocht</span>` : '', n ? `<span class="${x ? 'pk ' + x.art : ''}" ${x ? `title="${esc(x.kurz)}"` : ''}>${zK(n.kcal)} kcal</span>` : ''].filter(Boolean);
+  return t.length ? `<div class="fakten zwo">${t.join('')}</div>` : '';
+}
 function karte(r) {
-  const drin = topf()[r.id];
-  return `<article class="karte ${drin ? 'drin' : ''}" data-r="${esc(r.id)}"><button class="auf" data-a="rezept:${esc(r.id)}"><span class="bild">${bild(r)}</span><h3>${esc(r.titel)}</h3>${fakten(r)}</button>
-  ${r.fav ? `<span class="herz" title="Liebling">${ic('heart.voll')}</span>` : ''}<button class="topfplus ${drin ? 'drin' : ''}" data-a="topf:${esc(r.id)}" aria-label="${esc(r.titel)} ${drin ? 'aus dem Topf nehmen' : 'in den Topf'}">${ic(drin ? 'check' : 'cooking-pot')}</button></article>`;
+  const drin = topf()[r.id], an = V.wahl?.has(r.id), von = S.profile.size > 1 && vonWem(r);
+  if (V.wahl && V.ansicht === 'kochbuch' && !V.blatt) return `<article class="karte wahl ${an ? 'an' : ''}"><button class="auf" data-a="wahl:${esc(r.id)}" role="checkbox" aria-checked="${!!an}"><span class="bild">${bild(r)}</span><h3>${esc(r.titel)}</h3><i class="ok2">${ic('check')}</i></button></article>`;
+  return `<article class="karte ${drin ? 'drin' : ''}" data-r="${esc(r.id)}"><button class="auf" data-a="rezept:${esc(r.id)}"><span class="bild">${bild(r)}${von ? kopf(von, 'ecke') : ''}</span><h3>${esc(r.titel)}</h3>${fakten(r)}${zahlen(r)}</button>
+  ${istFav(r) ? `<span class="herz" title="Liebling">${ic('heart.voll')}</span>` : ''}<button class="topfplus ${drin ? 'drin' : ''}" data-a="topf:${esc(r.id)}" aria-label="${esc(r.titel)} ${drin ? 'aus dem Topf nehmen' : 'in den Topf'}">${ic(drin ? 'check' : 'cooking-pot')}</button></article>`;
 }
 function topfBild(teile, schrift, ziel = true) {
   return `<div class="topf" ${ziel ? 'id="topf"' : ''}><svg viewBox="0 0 430 330" aria-hidden="true"><ellipse cx="215" cy="142" rx="158" ry="26" fill="#0c1a52"/></svg>
@@ -63,8 +68,8 @@ function topfBild(teile, schrift, ziel = true) {
   <path d="M84 214l4 62c1 11 6 17 14 19" fill="none" stroke="#7f9bf2" stroke-width="9" stroke-linecap="round"/></svg>
   <div class="schrift">${schrift}</div></div>`;
 }
-const WEGE = [['foto', 'camera', 'Foto vom Rezept', 'Buchseite, Screenshot, Zettel'], ['foto', 'fork-knife', 'Foto nur vom Gericht', 'Claude erkennt es und schreibt das Rezept'], ['text', 'article', 'Artikel oder Link', 'Text einfügen oder Adresse'], ['hand', 'pencil-simple', 'Selbst eintragen', 'Ohne Claude']];
-const wege = () => `<div class="wege">${WEGE.map(([a, i, t, u], n) => `<button class="weg ${n ? '' : 'gelb'}" data-a="neu:${a}">${ic(i)}<span><b>${t}</b><span class="leise klein">${u}</span></span></button>`).join('')}</div>`;
+const WEGE = [['stapel', 'images', 'Viele auf einmal', 'Ganzen Stapel Fotos oder Screenshots wählen'], ['foto', 'camera', 'Foto vom Rezept', 'Buchseite, Screenshot, Zettel'], ['foto', 'fork-knife', 'Foto nur vom Gericht', 'Claude erkennt es und schreibt das Rezept'], ['text', 'article', 'Artikel oder Link', 'Text einfügen oder Adresse'], ['hand', 'pencil-simple', 'Selbst eintragen', 'Ohne Claude']];
+const wege = () => `<div class="wege">${WEGE.map(([a, i, t, u], n) => `<button class="weg ${n ? '' : 'gelb'}" data-a="${a === 'stapel' ? 'neustapel' : 'neu:' + a}">${ic(i)}<span><b>${t}</b><span class="leise klein">${u}</span></span></button>`).join('')}</div>`;
 
 // ---------- Ansichten ----------
 const Seiten = {
@@ -73,9 +78,13 @@ const Seiten = {
     if (!rs.length) return `<div class="seite"><div class="kopf"><h1>Mein Kochbuch</h1><button class="rund" data-a="mehr" aria-label="Einstellungen">${ic('gear')}</button></div>
       <div class="leer"><div>${topfBild(['tomate', 'karotte', 'spaghetti', 'brokkoli'].map(key => ({ key })), 'Wirf dein erstes<br>Rezept rein', false)}</div>${wege()}</div>
       <p style="margin-top:22px"><button class="btn breit" data-a="starter">${ic('books')}Mit 3 Beispielrezepten starten</button></p></div>`;
-    return `<div class="seite"><div class="kopf"><h1>Mein Kochbuch</h1><div class="reihe" style="flex-wrap:nowrap"><button class="btn haupt" data-a="neu">${ic('plus')}Rezept</button><button class="rund" data-a="mehr" aria-label="Einstellungen">${ic('gear')}</button></div></div>
+    return `<div class="seite"><div class="kopf"><h1>${esser().length > 1 ? 'Unser' : 'Mein'} Kochbuch</h1><div class="reihe" style="flex-wrap:nowrap"><button class="btn haupt" data-a="neu">${ic('plus')}Rezept</button><button class="rund" data-a="mehr" aria-label="Einstellungen">${ic('gear')}</button></div></div>
+      <div id="stapelstand">${stapelStand()}</div>${!ich() && !LS.get('kochbuch-ohne') ? `<div class="hinweis">${ic('users-three')}<div><b>Wer kocht hier?</b> Mit Profil zählen Sterne, Lieblinge und Ziele.</div><button class="btn blau" data-a="geh:wir">Los</button><button class="rund" data-a="ohneprofil" aria-label="Nicht mehr zeigen">${ic('x')}</button></div>` : ''}
+      <div class="schnell"><button data-a="kuehl">${ic('snowflake')}Was ist da?</button><button data-a="zufall">${ic('shuffle')}Entscheide für mich</button><button data-a="${V.wahl ? 'wahlaus' : 'waehlen'}" aria-pressed="${!!V.wahl}">${ic('check-square')}Auswählen</button></div>
       <div class="suche">${ic('magnifying-glass')}<input id="suche" type="search" placeholder="Gericht oder Zutat suchen" aria-label="Suchen" value="${esc(V.suche)}"></div>
-      <div class="chips" id="chips">${chips(rs)}</div><div id="treffer">${treffer()}</div></div>`;
+      <div class="chips" id="chips">${chips(rs)}</div>
+      <label class="sort">${ic('sort-ascending')}<select id="sort" aria-label="Sortieren">${Object.entries(SORT).filter(([k]) => k !== 'passt' || hatZiel(ich())).map(([k, x]) => `<option value="${k}" ${V.sort === k ? 'selected' : ''}>${x[0]}</option>`).join('')}</select></label>
+      <div id="treffer">${treffer()}</div>${V.wahl ? `<div class="wahlleiste"><button class="rund" data-a="wahlaus" aria-label="Auswahl beenden">${ic('x')}</button><b>${V.wahl.size} gewählt</b><button class="btn" data-a="wahlalle">Alle</button><button class="btn" data-a="wahltopf" ${V.wahl.size ? '' : 'disabled'}>${ic('cooking-pot')}Topf</button><button class="btn haupt" data-a="teilen" ${V.wahl.size ? '' : 'disabled'}>${ic('share-network')}Teilen</button></div>` : ''}</div>`;
   },
   topf() {
     const drin = imTopf(), posten = rechneZusammen(drin, new Set(einst().vorrat)), kauf = posten.filter(p => !p.da), rs = alle();
@@ -103,29 +112,28 @@ const Seiten = {
       <div class="liste2">${gaenge.map(([g, ps]) => `<section class="gang" style="--g:${GAENGE[g][2]}"><h2>${ic(GAENGE[g][1])}${GAENGE[g][0]}<span>${ps.filter(p => !p.done).length || ic('check')}</span></h2>${ps.map(zeile).join('')}</section>`).join('')}</div>
       <div style="margin-top:22px">${plusForm()}</div>
       ${da.length ? `<details class="da" id="da" ${V.daAuf ? 'open' : ''}><summary>Hast du bestimmt schon (${da.length})</summary>${da.map(p => `<div class="item"><span class="foto">${kachel(keyVon(p), p.gang)}</span><div><span class="name">${esc(p.name)}</span><span class="menge">${esc(mengeText(p))}</span></div><button class="btn" data-a="brauch:${esc(p.id)}">Fehlt mir</button></div>`).join('')}</details>` : ''}
-      <button class="btn ${e.widget ? '' : 'blau'} breit" style="margin-top:22px" data-a="widget" ${V.trello.startsWith('…') ? 'disabled' : ''}>${ic('device-mobile')}${esc(V.trello || (e.widget ? 'Mit Widget verbunden. Jetzt abgleichen' : 'Liste ans Widget schicken (über Trello)'))}</button>
+      ${KONFIG.trello ? `<button class="btn ${e.widget ? '' : 'blau'} breit" style="margin-top:22px" data-a="widget" ${V.trello.startsWith('…') ? 'disabled' : ''}>${ic('device-mobile')}${esc(V.trello || (e.widget ? 'Mit Widget verbunden. Jetzt abgleichen' : 'Liste ans Widget schicken (über Trello)'))}</button>` : ''}
       <p class="klein leise" style="margin-top:20px">Mit „z. B.“: echtes Beispielprodukt${regalFuer(e.laden)?.[0] ? ` von ${esc(e.laden)}` : ''} zum Wiedererkennen. Ohne „z. B.“: Bild der Zutat (KI). Was der Laden gerade führt, kommt aus der Live-Suche, ohne Bestandsgarantie. Produktfotos: Open Food Facts, CC BY-SA.</p></div>`;
   },
-  woche() {
-    const w = S.stand.woche?.tage || {}, tage = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; });
-    const n = tage.reduce((s, d) => s + (w[tagIso(d)] || []).filter(id => S.rezepte.has(id)).length, 0);
-    return `<div class="seite"><div class="kopf"><h1>Meine Woche</h1></div><div class="tage">${tage.map((d, i) => { const t = tagIso(d); return `<div class="tag ${i ? '' : 'heute'}"><time datetime="${t}"><small>${i ? d.toLocaleDateString('de-DE', { weekday: 'short' }) : 'Heute'}</small>${d.getDate()}.</time><div class="plaetze">
-      ${(w[t] || []).map(id => S.rezepte.get(id)).filter(Boolean).map(r => `<div class="platz"><button class="auf" data-a="rezept:${esc(r.id)}"><span class="bild">${bild(r)}</span>${esc(r.titel)}</button><button class="weg-x" data-a="ausplanen:${t}:${esc(r.id)}" aria-label="${esc(r.titel)} entfernen">${ic('x')}</button></div>`).join('')}
-      <button class="platz neu" data-a="planen:${t}" aria-label="Rezept für ${d.toLocaleDateString('de-DE', { weekday: 'long' })} wählen">${ic('plus')}</button></div></div>`; }).join('')}</div>
-      <button class="btn haupt gross breit" style="margin-top:18px" data-a="wochetopf" ${n ? '' : 'disabled'}>${ic('cooking-pot')}${n ? `${mz(n, 'Gericht', 'Gerichte')} in den Topf` : 'Tippe auf ein Plus und plane los'}</button></div>`;
-  },
+  woche: () => wocheSeite(),
+  wir: () => wirSeite(),
 };
 const plusForm = () => `<form class="reihe" data-f="plus" style="flex-wrap:nowrap"><input id="plus" name="t" placeholder="Noch was? z. B. 2 l Milch" aria-label="Selbst etwas hinzufügen" autocomplete="off"><button class="btn" aria-label="Hinzufügen">${ic('plus')}</button></form>`;
 function chips(rs) {
   const zahlen = new Map(); // "Schnell" und "schnell" sind dasselbe, Häufiges zuerst
   for (const r of rs) for (const k of new Set((r.tags || []).map(t => t.toLowerCase()))) zahlen.set(k, (zahlen.get(k) || 0) + 1);
   const tags = [...zahlen].sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]), gross = t => rs.flatMap(r => r.tags || []).filter(x => x.toLowerCase() === t).sort()[0];
+  const wer = profile().filter(p => rs.some(r => vonWem(r)?.id === p.id));
   const c = (f, i, t) => `<button class="chip" data-a="filter:${esc(f)}" aria-pressed="${V.filter === f}">${i ? ic(i) : ''}${esc(t)}</button>`;
-  return `<button class="chip" data-a="zufall" style="background:var(--dotter);color:#14235a">${ic('shuffle')}Entscheide für mich</button>` + c('e1', 'battery-low', 'Akku leer') + c('schnell', 'clock', 'Bis 25 Min') + (rs.some(r => r.fav) ? c('fav', 'heart', 'Lieblinge') : '') + tags.map(t => c('#' + t, '', gross(t)[0].toUpperCase() + gross(t).slice(1))).join('');
+  return c('e1', 'battery-low', 'Akku leer') + c('schnell', 'clock', 'Bis 25 Min') + (rs.some(r => istFav(r)) ? c('fav', 'heart', 'Lieblinge') : '') + (wer.length > 1 ? wer.map(p => c('v-' + p.id, '', 'Von ' + p.name)).join('') : '') + tags.map(t => c('#' + t, '', gross(t)[0].toUpperCase() + gross(t).slice(1))).join('');
 }
+const SORT = { neu: ['Neueste zuerst'], stern: ['Beste Sterne', r => schnitt(r.id)?.s || 0], oft: ['Am meisten gekocht', r => r.gekocht || 0], lang: ['Lange nicht gekocht', r => r.gekocht ? -new Date(letztes(r.id) || 0) : -9e15], eiweiss: ['Viel Eiweiß', r => naehr(r)?.eiweiss || 0], leicht: ['Wenig kcal', r => -(naehr(r)?.kcal || 9e9)], passt: ['Passt heute', r => ({ ja: 2, halb: 1 })[passtHeute(r)?.art] || 0], az: ['A bis Z'] };
 function gefiltert() {
+  const s = SORT[V.sort], l = gefiltertRoh(); return V.sort === 'az' ? l.sort((a, b) => a.titel.localeCompare(b.titel, 'de')) : s?.[1] ? l.sort((a, b) => s[1](b) - s[1](a)) : l;
+}
+function gefiltertRoh() {
   const q = V.suche.toLowerCase().trim().split(/\s+/).filter(Boolean), f = V.filter;
-  return alle().filter(r => (!f || (f === 'e1' ? r.energie === 1 : f === 'schnell' ? gesamt(r) && gesamt(r) <= 25 : f === 'fav' ? r.fav : (r.tags || []).some(t => t.toLowerCase() === f.slice(1))))
+  return alle().filter(r => (!f || (f === 'e1' ? r.energie === 1 : f === 'schnell' ? gesamt(r) && gesamt(r) <= 25 : f === 'fav' ? istFav(r) : f.startsWith('v-') ? vonWem(r)?.id === f.slice(2) : (r.tags || []).some(t => t.toLowerCase() === f.slice(1))))
     && q.every(w => (r.titel + ' ' + (r.tags || []).join(' ') + ' ' + r.zutaten.map(z => z.name).join(' ')).toLowerCase().includes(w)));
 }
 const treffer = () => { const t = gefiltert(); return t.length ? `<div class="gitter">${t.map(karte).join('')}</div>` : `<p class="leise" style="padding:30px 0">Nichts gefunden. <button class="btn" data-a="filterweg">Alle zeigen</button></p>`; };
@@ -149,8 +157,8 @@ function fokusSeite(k, fertig) {
 // ---------- Fenster ----------
 const Blaetter = {
   neu: () => ['Neues Rezept', wege(), 1],
-  text: b => ['Artikel oder Link', `<form data-f="text" class="fi" style="padding:0"><label>Rezepttext, Artikel oder Adresse einfügen<textarea id="rohtext" name="t" rows="9" required placeholder="https://… oder den ganzen Text">${esc(V.rohtext)}</textarea></label><p class="klein leise">Ganzer Text klappt am genauesten. Bei einem Link sucht Claude das Rezept im Netz.</p><button class="btn haupt gross">${ic('article')}Rezept auslesen</button></form>`, 1],
-  bilder: b => ['Fotos', `<div class="vorschau">${b.urls.map(u => `<img src="${u}" alt="Ausgewähltes Foto">`).join('')}</div><p>Gehören mehrere Fotos zu einem Rezept, liest Claude sie zusammen.</p><button class="btn haupt gross" data-a="lesen">Rezept auslesen</button><button class="btn" data-a="mehrfotos">${ic('plus')}Noch ein Foto</button><p class="klein leise">Alles drauf? Zutaten, jeder Schritt und auch die Rückseite.</p>`, 1],
+  text: b => ['Artikel oder Link', `<form data-f="text" class="fi" style="padding:0"><label>Rezepttext, Artikel oder Adresse einfügen<textarea id="rohtext" name="t" rows="9" required placeholder="https://… oder den ganzen Text">${esc(V.rohtext)}</textarea></label><p class="klein leise">Ganzer Text klappt am genauesten. Bei einem Link sucht Claude das Rezept im Netz.</p><button class="btn haupt gross">${ic('article')}Rezept auslesen</button></form><button class="btn" data-a="stapeltext">${ic('images')}Mehrere Links oder Texte</button>`, 1],
+  bilder: b => ['Fotos', `<div class="vorschau">${b.urls.map(u => `<img src="${u}" alt="Ausgewähltes Foto">`).join('')}</div><p>Gehören mehrere Fotos zu einem Rezept, liest Claude sie zusammen.</p><button class="btn haupt gross" data-a="lesen">${b.urls.length > 1 ? 'Zusammen ein Rezept' : 'Rezept auslesen'}</button>${b.urls.length > 1 ? `<button class="btn blau gross" data-a="ausbilder">${ic('images')}Verschiedene Rezepte</button>` : ''}<button class="btn" data-a="mehrfotos">${ic('plus')}Noch ein Foto</button><p class="klein leise">Alles drauf? Zutaten, jeder Schritt und auch die Rückseite.</p>`, 1],
   warte: b => ['', `<div class="warte">${topfBild(['tomate', 'zwiebel', 'karotte'].map(key => ({ key })), '', false)}<h2>${esc(b.text)}</h2><ol class="stufen">${['Wort für Wort abschreiben', 'Mit dem Original vergleichen, Schritte ordnen', 'Lücken schließen, falls nötig'].map((t, i) => `<li class="${i + 1 < b.n ? 'fertig' : i + 1 === b.n ? 'jetzt' : ''}">${i + 1 < b.n ? ic('check') : ''}<span>${t}</span></li>`).join('')}</ol><p class="leise">Gründlich dauert es etwa 1 bis 3 Minuten.</p><button class="btn" data-a="abbruch">Abbrechen</button></div>`, 1],
   fehler: b => ['Das ging nicht', `<div class="hinweis">${ic('warning')}<div>${esc(b.text)}</div></div><button class="btn haupt gross" data-a="${b.nochmal ? 'lesen' : 'neu:text'}">Noch mal versuchen</button><button class="btn" data-a="neu:hand">Selbst eintragen</button>`, 1],
   pruefen(b) {
@@ -164,20 +172,21 @@ const Blaetter = {
       <div><h3 style="margin-bottom:8px">Zutaten</h3>${d.zutaten.map((z, i) => `${z.teil && z.teil !== d.zutaten[i - 1]?.teil ? `<h4 class="teil">${esc(z.teil)}</h4>` : ''}<div class="zz"><input id="z${i}m" data-d="zutaten.${i}.menge" inputmode="decimal" value="${z.menge ? esc(typeof z.menge === 'number' ? zeigeZahl(z.menge) : z.menge) : ''}" aria-label="Menge ${i + 1}" placeholder="Menge"><input id="z${i}e" data-d="zutaten.${i}.einheit" value="${esc(z.einheit)}" aria-label="Einheit ${i + 1}" placeholder="g, EL"><input id="z${i}n" data-d="zutaten.${i}.name" value="${esc(z.name)}" aria-label="Zutat ${i + 1}" placeholder="Zutat"><button data-a="zweg:${i}" aria-label="Zutat ${i + 1} entfernen">${ic('x')}</button></div>`).join('')}<button class="btn" data-a="zplus">${ic('plus')}Zutat</button></div>
       <label>Schritte, jeder in einer eigenen Zeile<textarea id="d-schritte" data-d="schritte" rows="14">${esc(d.schritte.join('\n'))}</textarea></label>
       <label>Schlagworte, mit Komma getrennt<input id="d-tags" data-d="tags" value="${esc(d.tags.join(', '))}" placeholder="schnell, Ofen, Lieblingsessen"></label>
-      <button class="btn haupt gross" data-a="speichern">${ic('check')}Ins Kochbuch${b.ziel === 'topf' ? ' und in den Topf' : ''}</button>`];
+      ${b.stapel ? `<button class="btn haupt gross" data-a="zu">${ic('check')}Passt, zurück zum Stapel</button>` : `<button class="btn haupt gross" data-a="speichern">${ic('check')}${d.id ? 'Speichern' : 'Ins Kochbuch'}${b.ziel === 'topf' ? ' und in den Topf' : ''}</button>`}`];
   },
   rezept(b) {
     const r = S.rezepte.get(b.id); if (!r) return ['Rezept', '<p>Dieses Rezept gibt es nicht mehr.</p>', 1];
     const n = b.portionen || topf()[r.id] || r.portionen, f = n / r.portionen, drin = topf()[r.id];
-    return [r.titel, `<div class="held">${bild(r)}${kiMarke(r)}</div>${fakten(r)}${zeitBalken(r, true)}${r.notiz ? `<p class="merk">${ic('pencil-simple')}<span>${esc(r.notiz)}</span></p>` : ''}${r.geschaetzt ? `<p class="klein leise">Von Claude geschätzt. Du kannst es jederzeit bearbeiten.</p>` : ''}
+    return [r.titel, `<div class="held">${bild(r)}${kiMarke(r)}</div>${fakten(r)}<div class="rsterne">${sterne(ich() ? note(ich().id, r.id) : 0, 'stern:' + r.id)}<div><b>${schnitt(r.id) ? `Schnitt ${schnitt(r.id).s.toLocaleString('de-DE', { maximumFractionDigits: 1 })} aus ${mz(schnitt(r.id).n, 'Bewertung', 'Bewertungen')}` : 'Noch keine Sterne'}</b><small>${r.gekocht ? `${r.gekocht}× gekocht${letztes(r.id) ? ', zuletzt ' + tagName(letztes(r.id)).toLowerCase() : ''}` : 'Noch nie gekocht'}${vonWem(r) && S.profile.size > 1 ? `, von ${esc(vonWem(r).name)}` : ''}</small></div></div>${naehrKarte(r)}${zeitBalken(r, true)}${r.notiz ? `<p class="merk">${ic('pencil-simple')}<span>${esc(r.notiz)}</span></p>` : ''}${r.geschaetzt ? `<p class="klein leise">Von Claude geschätzt. Du kannst es jederzeit bearbeiten.</p>` : ''}
       <button class="btn haupt gross" data-a="kochen:${esc(r.id)}">${ic('play')}Jetzt kochen</button>
-      <div class="reihe"><button class="btn" style="flex:1" data-a="topf:${esc(r.id)}">${ic(drin ? 'check' : 'cooking-pot')}${drin ? 'Im Topf' : 'In den Topf'}</button><button class="btn" style="flex:1" data-a="fav:${esc(r.id)}" aria-pressed="${!!r.fav}">${ic(r.fav ? 'heart.voll' : 'heart')}Liebling</button></div>
+      <div class="reihe"><button class="btn" style="flex:1" data-a="topf:${esc(r.id)}">${ic(drin ? 'check' : 'cooking-pot')}${drin ? 'Im Topf' : 'In den Topf'}</button><button class="btn" style="flex:1" data-a="fav:${esc(r.id)}" aria-pressed="${istFav(r)}">${ic(istFav(r) ? 'heart.voll' : 'heart')}Liebling</button></div>
+      <div class="reihe"><button class="btn" style="flex:1" data-a="anpassen:${esc(r.id)}">${ic('sparkle')}Anpassen</button><button class="btn" style="flex:1" data-a="teilen:${esc(r.id)}">${ic('share-network')}Teilen</button></div>
       <div class="kopf" style="margin:0"><h3>Zutaten</h3><div class="stepper"><button class="rund" data-a="rp:-1" aria-label="Weniger Portionen" ${n < 2 ? 'disabled' : ''}>${ic('minus')}</button><b>${n}</b>${ic('users')}<button class="rund" data-a="rp:1" aria-label="Mehr Portionen">${ic('plus')}</button></div></div>
       <div class="zl">${r.zutaten.map((z, i) => `${z.teil && z.teil !== r.zutaten[i - 1]?.teil ? `<h4 class="teil">${esc(z.teil)}</h4>` : ''}<div>${kachel(keyVon(z), z.gang)}<span><b>${esc(zeigeMenge(zahl(z.menge) && zahl(z.menge) * f, einheit(z.einheit)))}</b> ${esc(z.name)}</span></div>`).join('')}</div>
       <h3>So geht’s</h3><ol class="schritte">${r.schritte.length ? `<li class="vorab"><span><b>Alles bereitstellen.</b> Zutaten rausstellen, abwiegen und so sortieren, wie sie zusammen reinkommen.<button class="btn" data-a="kochen:${esc(r.id)}">${ic('check')}Checkliste mit Bildern</button></span></li>` : ''}${r.schritte.map(s => `<li><span>${esc(s)}${brauch(r, s, f)}</span></li>`).join('') || '<p class="leise">Noch keine Schritte.</p>'}</ol>
       ${r.tipps?.length ? `<h3>Tipps</h3><ul class="tipps">${r.tipps.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${original(r.original)}
       <label>Meine Notiz<textarea id="notiz" data-notiz="${esc(r.id)}" rows="3" placeholder="Nächstes Mal mehr Knoblauch …">${esc(r.notiz)}</textarea></label>
-      ${r.gekocht ? `<p class="leise">Schon ${r.gekocht}× gekocht</p>` : ''}${/^https:\/\//.test(r.quelle || '') ? `<p><a href="${esc(r.quelle)}" target="_blank" rel="noopener">Zur Quelle</a></p>` : ''}
+      ${/^https:\/\//.test(r.quelle || '') ? `<p><a href="${esc(r.quelle)}" target="_blank" rel="noopener">Zur Quelle</a></p>` : ''}
       <div class="reihe"><button class="btn" data-a="bearbeiten:${esc(r.id)}">${ic('pencil-simple')}Bearbeiten</button><button class="btn" data-a="loeschen:${esc(r.id)}">${ic('trash')}Löschen</button></div>`];
   },
   kochen(b) {
@@ -185,7 +194,7 @@ const Blaetter = {
     const f = (topf()[r.id] || r.portionen) / r.portionen, punkte = n => `<div class="punkte" aria-label="Schritt ${n + 1} von ${r.schritte.length + 1}">${[0, ...r.schritte].map((_, x) => `<i class="${x <= n ? 'an' : ''}"></i>`).join('')}</div>`;
     if (!b.i) return [r.titel, bereitSeite(r, b, f, punkte(0))];
     const s = r.schritte, i = b.i - 1; // Schritt 1 ist immer das Bereitstellen
-    if (i >= s.length) return [r.titel, `<div class="koch"><div class="text" style="text-align:center;justify-items:center">${topfBild(r.zutaten.slice(0, 5), 'Guten Appetit', false)}</div><button class="btn haupt gross" data-a="gekocht:${esc(r.id)}">${ic('check')}Gekocht</button><button class="btn" data-a="schritt:-1">Zurück</button></div>`];
+    if (i >= s.length) return [r.titel, `<div class="koch"><div class="text" style="text-align:center;justify-items:center">${topfBild(r.zutaten.slice(0, 5), 'Guten Appetit', false)}</div><button class="btn haupt gross" data-a="gekocht:${esc(r.id)}">${ic('star')}Gekocht, jetzt bewerten</button><button class="btn" data-a="schritt:-1">Zurück</button></div>`];
     const min = minuten(s[i]);
     return [r.titel, `<div class="koch">${punkte(b.i)}
       <div class="text"><span>${esc(s[i])}</span>${brauch(r, s[i], f)}
@@ -206,8 +215,8 @@ const Blaetter = {
   listemehr: () => ['Einkaufsliste', `<button class="btn" data-a="kopieren">${ic('copy')}Als Text kopieren</button><button class="btn" data-a="aufraeumen">${ic('check')}Erledigtes entfernen</button><button class="btn" data-a="listeleer">${ic('trash')}Liste leeren</button>`, 1],
   planen: b => ['Was gibt es dann?', `<div class="gitter" style="margin:0">${alle().map(r => `<button data-a="einplanen:${b.tag}:${esc(r.id)}" class="karte" style="text-align:left"><span class="bild">${bild(r)}</span><h3>${esc(r.titel)}</h3>${fakten(r)}</button>`).join('') || '<p>Dein Kochbuch ist noch leer.</p>'}</div>`],
   mehr: () => ['Einstellungen', `<div><h3>Immer im Haus</h3><p class="klein leise">Landet nie auf der Einkaufsliste.</p><div class="reihe" style="margin-top:8px">${einst().vorrat.filter(v => v[0] !== '-').map(v => `<button class="chip" data-a="vorratweg:${esc(v)}" aria-label="${esc(KAT.map[v]?.name || v)} nicht mehr immer da">${esc(KAT.map[v]?.name || v.replace(/^x-/, ''))}${ic('x')}</button>`).join('') || '<span class="leise">Noch nichts gemerkt. Tippe in der Liste auf ein Produkt.</span>'}</div></div>
-      <div><h3>Sicherung</h3><div class="reihe" style="margin-top:8px"><button class="btn" data-a="sichern">${ic('download-simple')}Kochbuch sichern</button><button class="btn" data-a="einspielen">${ic('upload-simple')}Sicherung einspielen</button></div><p class="klein leise" style="margin-top:8px">Rezepte als Datei, ohne deine Fotos.</p></div>
-      <p class="leise klein">${S.modus === 'db' ? 'Alles wird privat in dieser App gespeichert und ist auf all deinen Geräten gleich.' : 'Gespeichert wird gerade nur in diesem Browser.'}</p>`, 1],
+      <div><h3>Sicherung</h3><div class="reihe" style="margin-top:8px"><button class="btn" data-a="sichern">${ic('download-simple')}Kochbuch sichern</button><button class="btn" data-a="einspielen">${ic('upload-simple')}Sicherung einspielen</button></div><p class="klein leise" style="margin-top:8px">Rezepte, Profile, Sterne und Mahlzeiten als Datei, ohne deine Fotos.</p></div>
+      <p class="leise klein">${S.modus === 'db' ? 'Gespeichert in dieser App, auf all deinen Geräten gleich. Wen du einlädst, sieht alles: Rezepte, Profile, Ziele und was gegessen wurde.' : 'Gespeichert wird gerade nur in diesem Browser.'}</p>`, 1],
 };
 // Vor jedem Kochen und Backen: alles abgewogen und sortiert hinstellen.
 function bereitSeite(r, b, f, punkte) {
@@ -224,7 +233,7 @@ function titelFoto(b) {
   if (b.schneiden) { const [x0, y0, x1, y1] = b.box; return `<div class="schnitt" id="schnitt"><img src="${esc(b.urls[b.nr])}" alt="Dein Foto"><div class="rahmen" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%"><i data-e="00"></i><i data-e="10"></i><i data-e="01"></i><i data-e="11"></i></div></div>
     <p class="klein leise">Zieh den Rahmen genau um das Gericht.</p>${b.urls.length > 1 ? `<button class="btn" data-a="schnittbild">Nächstes Foto (${b.nr + 1} von ${b.urls.length})</button>` : ''}<button class="btn blau" data-a="schnittfertig">${ic('check')}So übernehmen</button>`; }
   return `${src ? `<div class="held"><img src="${esc(src)}" alt="Foto zum Rezept">${d.ki ? '<small class="ki">KI-Bild</small>' : ''}</div>` : ''}${b.klein ? '<p class="klein leise">Das Bild im Original ist klein. Ich habe es vergrößert und nachgeschärft.</p>' : ''}
-    ${b.kiStand ? `<div class="hinweis">${ic('image')}<div role="status">${esc(b.kiStand)} …</div><button class="btn" data-a="kistopp">Stopp</button></div>` : b.kiFrage ? `<div class="hinweis">${ic('image')}<div>${src ? 'Dein Foto wird sauber nachgebaut.' : 'Ich lasse ein Foto vom Gericht entstehen.'} Kostet etwa 1 Higgsfield-Credit. Dorthin geht nur eine Beschreibung.</div></div><div class="reihe"><button class="btn blau" data-a="kija">Ja, machen</button><button class="btn" data-a="kinein">Lieber nicht</button></div>` : `<div class="reihe">${b.urls ? `<button class="btn" data-a="schneiden">${ic('image')}${b.url ? 'Ausschnitt ändern' : 'Aus dem Foto ausschneiden'}</button>` : ''}<button class="btn" data-a="rezeptfoto">${ic('camera')}${src ? 'Anderes Foto' : 'Foto vom Gericht'}</button><button class="btn" data-a="kibild">${ic('image')}${src ? 'Mit KI nachbauen' : 'KI-Bild machen'}</button>${src ? `<button class="btn" data-a="ohnefoto">Ohne Foto</button>` : ''}</div>`}`;
+    ${b.kiStand ? `<div class="hinweis">${ic('image')}<div role="status">${esc(b.kiStand)} …</div><button class="btn" data-a="kistopp">Stopp</button></div>` : b.kiFrage ? `<div class="hinweis">${ic('image')}<div>${src ? 'Dein Foto wird sauber nachgebaut.' : 'Ich lasse ein Foto vom Gericht entstehen.'} Kostet etwa 1 Higgsfield-Credit. Dorthin geht nur eine Beschreibung.</div></div><div class="reihe"><button class="btn blau" data-a="kija">Ja, machen</button><button class="btn" data-a="kinein">Lieber nicht</button></div>` : `<div class="reihe">${b.urls ? `<button class="btn" data-a="schneiden">${ic('image')}${b.url ? 'Ausschnitt ändern' : 'Aus dem Foto ausschneiden'}</button>` : ''}<button class="btn" data-a="rezeptfoto">${ic('camera')}${src ? 'Anderes Foto' : 'Foto vom Gericht'}</button>${KONFIG.kiBild ? `<button class="btn" data-a="kibild">${ic('image')}${src ? 'Mit KI nachbauen' : 'KI-Bild machen'}</button>` : ''}${src ? `<button class="btn" data-a="ohnefoto">Ohne Foto</button>` : ''}</div>`}`;
 }
 const summeVon = z => PHASEN.reduce((n, [k]) => n + (zahl(z?.[k]) || 0), 0);
 // Mengen zu einem Schritt, passend zu den Portionen. Kommt eine Zutat öfter vor, ist es die Gesamtmenge.
@@ -242,9 +251,11 @@ function pruefKarte(b) {
   return `<section class="pruef"><h3>${gut ? 'Alles übernommen' : 'Bitte kurz ansehen'}</h3><ul>
     ${d.nurGericht ? zeile(0, '<b>Geschätzt.</b> Auf dem Foto ist nur das Gericht. Mengen und Schritte hat Claude abgeleitet.') : zeile(1, `<b>${p.z} von ${p.z}</b> Zutatenzeilen übernommen`) + (p.s ? zeile(1, `<b>${p.s} von ${p.s}</b> Sätzen übernommen, jetzt ${mz(d.schritte.length, 'kleiner Schritt', 'kleine Schritte')}`) : zeile(0, '<b>Zubereitung geschätzt.</b> Im Original war keine zu finden.'))}
     ${p.zeit ? zeile(1, p.zeit) : ''}${p.abgeschnitten ? zeile(0, p.link ? '<b>Der Link war nicht ganz lesbar.</b> Kopiere den Rezepttext rein, dann ist es vollständig.' : '<b>Da fehlt wohl ein Stück.</b> Das Original sieht abgeschnitten aus.') : ''}${p.fragen.map(t => zeile(0, esc(t))).join('')}</ul>
-    ${p.abgeschnitten ? (p.link ? `<button class="btn" data-a="neu:text">${ic('article')}Text einfügen</button>` : b.urls ? `<button class="btn" data-a="mehrfotos">${ic('plus')}Foto vom Rest dazu</button>` : '') : ''}
+    ${p.abgeschnitten && !b.stapel ? (p.link ? `<button class="btn" data-a="neu:text">${ic('article')}Text einfügen</button>` : b.urls ? `<button class="btn" data-a="mehrfotos">${ic('plus')}Foto vom Rest dazu</button>` : '') : ''}
     ${p.weitere.length ? `<p class="klein">Hier steht noch mehr. Stattdessen lesen:</p><div class="reihe">${p.weitere.map((t, i) => `<button class="chip" data-a="anderes:${i}">${esc(t)}</button>`).join('')}</div>` : ''}${original(d.original, b.urls)}</section>`;
 }
+
+Object.assign(Blaetter, FamBlatt, WoBlatt, StBlatt, TeilBlatt);
 
 // ---------- Zeichnen ----------
 let letzteAnsicht = '';
@@ -266,8 +277,10 @@ function zeigeBlatt(b, behalten) {
   if (!b) { if (d.open) d.close(); return; }
   const [t, h, kurzes] = Blaetter[b.art](b);
   d.className = kurzes ? 'kurz' : ''; d.setAttribute('aria-label', t || 'Fenster');
+  const to = $('#toast'), imBlatt = to && d.contains(to); if (imBlatt) document.body.append(to); // sonst ginge die Meldung beim Neuzeichnen verloren
   d.innerHTML = `<div class="fk"><h2>${esc(t)}</h2><button class="rund" data-a="zu" aria-label="Schließen">${ic('x')}</button></div>${b.art === 'kochen' ? h : `<div class="fi">${h}</div>`}`;
   if (!d.open) d.showModal();
+  if (to?.classList.contains('an')) d.append(to);
   d.scrollTop = behalten ? oben : 0;
   if (behalten && a) document.getElementById(a)?.focus({ preventScroll: true });
 }
@@ -307,8 +320,11 @@ async function kiLauf(b) {
   b.kiStand = ''; zeig();
 }
 async function nimmBilder(dateien, ziel) {
-  const bs = [...dateien].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name)).slice(0, 6);
+  const alleB = [...dateien].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name)), viele = dateiZiel === 'stapel' || (dateiZiel === 'lesen' && alleB.length > 6), bs = alleB.slice(0, viele ? 40 : dateiZiel === 'qr' ? 30 : dateiZiel === 'kuehl' ? 12 : 6);
   if (!bs.length) return meldung('Das ist kein Bild.');
+  if (viele) { let weg = 0; for (const f of bs) try { const blob = await verkleinere(f); St.fotos.push({ blob, url: URL.createObjectURL(blob) }); if (V.blatt?.art !== 'stapelfotos') zeigeBlatt({ art: 'stapelfotos' }); else blattNeu(); } catch { weg++; } if (!St.fotos.length) return meldung('Diese Bilder lassen sich nicht öffnen.'); if (weg || alleB.length > 40) meldung(weg ? `${mz(weg, 'Foto ging', 'Fotos gingen')} nicht auf.` : 'Ich nehme die ersten 40 Fotos.'); return gruppiere(); }
+  if (dateiZiel === 'qr') { let n = 0; for (const f of bs) try { const c = await qrLesen(f); for (const t of c) if (await nimmCode(t)) n++; } catch (e) { meldung(fehlerText(e)); } if (V.blatt?.art === 'empfangen') blattNeu(); return n ? undefined : meldung('Kein Code erkannt. Näher ran, gerade halten, ohne Spiegelung.'); }
+  if (dateiZiel === 'kuehl') { try { return kuehlLesen(await Promise.all(bs.map(b => verkleinere(b, 1800)))); } catch (e) { return meldung(e.message); } }
   try {
     const neu = await Promise.all(bs.map(b => verkleinere(b)));
     if (dateiZiel === 'titel' && V.blatt?.art === 'pruefen') { V.blatt.blob = neu[0]; V.blatt.url = URL.createObjectURL(neu[0]); V.blatt.klein = V.blatt.schneiden = false; V.blatt.d.ki = false; return blattNeu(); }
@@ -316,20 +332,26 @@ async function nimmBilder(dateien, ziel) {
     zeigeBlatt({ art: 'bilder', ziel, urls: quelle.bilder.map(b => URL.createObjectURL(b)) });
   } catch (e) { meldung(e.message); }
 }
+// Aus dem Prüf-Fenster oder dem Stapel ins Kochbuch.
+async function rezeptSichern(b, wer = ich()) {
+  const d = b.d; d.zutaten = d.zutaten.filter(z => z.name.trim());
+  const alt = S.rezepte.get(d.id), r = { notiz: '', gekocht: 0, fav: false, bild: null, von: wer?.id || null, ...alt, ...saeubern(d), geschaetzt: !!d.geschaetzt, id: d.id || neuId() + Math.random().toString(36).slice(2, 4), erstellt: alt?.erstellt || Date.now() };
+  b.halt?.abort(); r.bild = d.bild || (b.stapel && alt?.bild) || null;
+  if (b.blob) { const neu = await fotoSpeichern(b.blob); if (neu) r.bild = neu; else r.ki = !!alt?.ki; }
+  rezeptSpeichern(r); return r;
+}
 async function speichern(b, knopf) {
   const d = b.d; d.zutaten = d.zutaten.filter(z => z.name.trim());
   if (!d.titel.trim()) { $('#d-titel').focus(); return meldung('Gib dem Rezept noch einen Namen.'); }
   if (!d.zutaten.length) return meldung('Mindestens eine Zutat fehlt noch.');
   knopf.disabled = true;
-  const alt = S.rezepte.get(d.id), r = { notiz: '', gekocht: 0, fav: false, bild: null, ...alt, ...saeubern(d), geschaetzt: !!d.geschaetzt, id: d.id || neuId(), erstellt: alt?.erstellt || Date.now() };
-  b.halt?.abort(); r.bild = d.bild || null;
-  if (b.blob) { const neu = await fotoSpeichern(b.blob); if (neu) r.bild = neu; else r.ki = !!alt?.ki; }
-  rezeptSpeichern(r);
+  const r = await rezeptSichern(b);
   if (b.ziel === 'topf') { setTopf({ ...topf(), [r.id]: r.portionen }); V.ansicht = 'topf'; }
-  zeigeBlatt(null); quelle = { bilder: [], text: '' }; V.rohtext = ''; zeichne(); meldung(b.ziel === 'topf' ? 'Gespeichert und im Topf.' : 'Ins Kochbuch gelegt.');
+  zeigeBlatt(null); quelle = { bilder: [], text: '' }; V.rohtext = ''; zeichne(); meldung(b.ziel === 'topf' ? 'Gespeichert und im Topf.' : d.id ? 'Gespeichert.' : 'Ins Kochbuch gelegt.');
 }
 function listeMachen() {
-  const neu = rechneZusammen(imTopf(), new Set(einst().vorrat)), alt = new Map(liste().map(p => [p.id, p]));
+  const da = S.stand.kuehl?.am > Date.now() - 4 * 864e5 ? kuehl().map(x => x.key).filter(Boolean) : []; // was im Kühlschrank fotografiert wurde
+  const neu = rechneZusammen(imTopf(), new Set([...einst().vorrat, ...da])), alt = new Map(liste().map(p => [p.id, p]));
   for (const p of neu) { const a = alt.get(p.id) || [...alt.values()].find(x => !x.manuell && keyVon(x) === p.id); if (a && !a.manuell && a.menge === undefined && mengeText(a) === mengeText(p)) Object.assign(p, { done: a.done, da: a.da, tid: a.tid, sync: a.sync }); }
   const frei = [...alt.values()].filter(p => p.manuell && !p.done && !neu.some(n => n.id === p.id));
   setListe(sortiere([...neu, ...frei])); V.ansicht = 'einkauf'; V.fokus = false; location.hash = 'einkauf'; zeichne();
@@ -353,7 +375,7 @@ async function pruefeLive(nur) {
   if (V.live === lauf) { V.live = null; zeichne(); }
 }
 let wz;
-const widgetSpaeter = (ms = 1500) => { if (einst().widget) { clearTimeout(wz); wz = setTimeout(widget, ms); } };
+const widgetSpaeter = (ms = 1500) => { if (KONFIG.trello && einst().widget) { clearTimeout(wz); wz = setTimeout(widget, ms); } };
 async function widget(vonHand) {
   if (V.trelloLaeuft) { V.trelloNochmal = true; return; }
   V.trelloLaeuft = true; V.trello = '… wird abgeglichen'; if (vonHand) zeichne();
@@ -398,7 +420,7 @@ setInterval(() => uhren.length && tick(), 500);
 const inTopf = (id, an) => { const t = { ...topf() }, r = S.rezepte.get(id); if (!r) return; if (an ?? !t[id]) t[id] ??= r.portionen; else delete t[id]; setTopf(t); zeichne(); };
 const Tun = {
   geh(a) { V.ansicht = a; if (location.hash.slice(1) !== a) location.hash = a; zeichne(); },
-  zu() { abbruch?.abort(); zeigeBlatt(null); },
+  zu() { abbruch?.abort(); if (Diktat.an) Diktat.d.stop(); const s = V.blatt?.stapel; zeigeBlatt(s ? { art: 'stapel' } : null); if (V.wahl) zeichne(); }, ohneprofil() { LS.set('kochbuch-ohne', '1'); zeichne(); },
   neu(a, ziel) {
     ziel ??= V.blatt?.ziel;
     if (!a) return zeigeBlatt({ art: 'neu', ziel });
@@ -416,7 +438,7 @@ const Tun = {
   rezeptfoto() { dateiZiel = 'titel'; $('#datei').click(); },
   lesen() { auslesen(V.blatt?.ziel); }, anderes(i) { auslesen(V.blatt.ziel, V.blatt.pruef.weitere[i]); },
   abbruch() { abbruch?.abort(); zeigeBlatt(null); },
-  starter() { STARTER.forEach((r, i) => rezeptSpeichern({ ...r, id: 'start-' + (i + 1), zutaten: r.zutaten.map(z => ({ ...z, gang: KAT.map[z.key]?.gang || 'sonst' })), notiz: '', gekocht: 0, fav: false, bild: null, geschaetzt: false, quelle: null, erstellt: Date.now() - i })); zeichne(); },
+  starter() { STARTER.forEach((r, i) => rezeptSpeichern({ ...r, id: 'start-' + (i + 1), zutaten: r.zutaten.map(z => ({ ...z, gang: KAT.map[z.key]?.gang || 'sonst' })), notiz: '', gekocht: 0, fav: false, bild: null, geschaetzt: false, quelle: null, von: ich()?.id || null, erstellt: Date.now() - i })); zeichne(); },
   filter(...t) { const f = t.slice(0, -1).filter(x => x !== undefined).join(':'); V.filter = V.filter === f ? '' : f; zeichne(); }, filterweg() { V.filter = V.suche = ''; zeichne(); $('#suche').value = ''; },
   zufall() { const l = gefiltert(), a = l.length > 1 ? l.filter(r => r.id !== V.blatt?.id) : l; zeigeBlatt({ art: 'zufall', id: a[Math.floor(Math.random() * a.length)]?.id }); },
   zufallja(id) { inTopf(id, true); zeigeBlatt({ art: 'rezept', id }); meldung('Liegt im Topf.'); },
@@ -425,13 +447,13 @@ const Tun = {
   topfleer() { const alt = topf(); setTopf({}); zeichne(); meldung('Topf ist leer.', 'Zurückholen', () => { setTopf(alt); zeichne(); }); },
   port(id, d) { setTopf({ ...topf(), [id]: Math.min(100, Math.max(1, topf()[id] + +d)) }); zeichne(); },
   rp(d) { const r = S.rezepte.get(V.blatt.id), n = Math.min(100, Math.max(1, (V.blatt.portionen || topf()[r.id] || r.portionen) + +d)); V.blatt.portionen = n; if (topf()[r.id]) { setTopf({ ...topf(), [r.id]: n }); zeichne(); } blattNeu(); },
-  fav(id) { const r = S.rezepte.get(id); rezeptSpeichern({ ...r, fav: !r.fav }); blattNeu(); zeichne(); },
+  fav(id) { const r = S.rezepte.get(id), i = ich(); i ? sterneSetzen(i.id, id, { fav: !istFav(r) }) : rezeptSpeichern({ ...r, fav: !r.fav }); blattNeu(); zeichne(); },
   bearbeiten(id) { const d = JSON.parse(JSON.stringify(S.rezepte.get(id))); d.zeiten = { ...zeiten(d) }; zeigeBlatt({ art: 'pruefen', d }); },
   loeschen(id) { const r = S.rezepte.get(id); if (topf()[id]) inTopf(id, false); rezeptSpeichernWeg(id); zeigeBlatt(null); zeichne(); meldung('Rezept gelöscht.', 'Zurückholen', () => { rezeptSpeichern(r); zeichne(); }); },
   energie(n) { V.blatt.d.energie = +n; blattNeu(); }, zplus() { V.blatt.d.zutaten.push({ menge: '', einheit: '', name: '', key: null }); blattNeu(); $(`#z${V.blatt.d.zutaten.length - 1}m`)?.focus(); }, zweg(i) { V.blatt.d.zutaten.splice(+i, 1); blattNeu(); },
   speichern(_, __, e) { speichern(V.blatt, e); },
   kochen(id) { zeigeBlatt({ art: 'kochen', id, i: 0 }); }, schritt(d) { V.blatt.i += +d; zeigeBlatt(V.blatt); tick(); },
-  gekocht(id) { const r = S.rezepte.get(id); rezeptSpeichern({ ...r, gekocht: (r.gekocht || 0) + 1 }); if (topf()[id]) inTopf(id, false); zeigeBlatt(null); zeichne(); meldung('Stark. Guten Appetit!'); },
+  gekocht(id) { const t = tagIso(), w = (plan()[t] || []).includes(id) ? planWer(t, id) : Object.fromEntries((ich() ? [ich()] : []).map(p => [p.id, 1])); zeigeBlatt({ art: 'nachher', id, es: { ...w }, st: Object.fromEntries(esser().map(p => [p.id, note(p.id, id)])), text: '' }); },
   uhr: m => uhr(+m), uhrweg(i) { uhren.splice(+i, 1); tick(); },
   listemachen: listeMachen, live: () => pruefeLive(), livestopp() { V.live?.stopp.abort(); V.live = null; zeichne(); }, liveeins(id) { zeigeBlatt(null); pruefeLive([liste().find(p => p.id === id)]); },
   haken(id) { const p = liste().find(x => x.id === id); aenderePosten(id, { done: !p.done }); if (!V.fokus) document.querySelector(`[data-a="haken:${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); },
@@ -445,27 +467,31 @@ const Tun = {
   async kopieren() { const t = REIHENFOLGE.map(g => [g, kaufen().filter(p => p.gang === g && !p.done)]).filter(x => x[1].length).map(([g, ps]) => GAENGE[g][0] + '\n' + ps.map(p => '- ' + Bruecke.text(p)).join('\n')).join('\n\n'); try { await navigator.clipboard.writeText(t); meldung('Liste kopiert.'); } catch { meldung('Kopieren ist hier gesperrt.'); } },
   aufraeumen() { listeWeg(liste().filter(p => !p.done || p.da), 'Erledigtes entfernt.'); }, listeleer() { listeWeg([], 'Liste geleert.'); },
   planen: tag => zeigeBlatt({ art: 'planen', tag }), einplanen(t, id) { plane(t, l => [...new Set([...l, id])]); zeigeBlatt(null); }, ausplanen(t, id) { plane(t, l => l.filter(x => x !== id)); },
-  wochetopf() { const w = S.stand.woche?.tage || {}, t = {}, bis = tagIso(new Date(Date.now() + 6 * 864e5)); for (const [d, ids] of Object.entries(w)) if (d >= tagIso() && d <= bis) for (const id of ids) if (S.rezepte.has(id)) t[id] = (t[id] || 0) + S.rezepte.get(id).portionen; setTopf({ ...topf(), ...t }); Tun.geh('topf'); },
-  async sichern() { const d = await nutze('downloads'), data = JSON.stringify({ kochbuch: 1, rezepte: alle() }, null, 1); if (!d) return meldung('Sichern geht in dieser Ansicht nicht.'); try { await d.save({ filename: `kochbuch-${tagIso()}.json`, data }); } catch { meldung('Nicht gesichert. Versuch es noch mal.'); } },
+  wochetopf() { const w = S.stand.woche?.tage || {}, t = {}, bis = tagIso(new Date(Date.now() + 6 * 864e5)); for (const [d, ids] of Object.entries(w)) if (d >= tagIso() && d <= bis) for (const id of ids) if (S.rezepte.has(id)) t[id] = (t[id] || 0) + portionenFuer(d, S.rezepte.get(id)); setTopf({ ...topf(), ...t }); Tun.geh('topf'); },
+  async sichern() { const d = await nutze('downloads'), data = JSON.stringify({ kochbuch: 1, rezepte: alle(), profile: profile(), mahl: [...S.mahl.values()], sterne: [...S.sterne.values()] }, null, 1); if (!d) return meldung('Sichern geht in dieser Ansicht nicht.'); try { await d.save({ filename: `kochbuch-${tagIso()}.json`, data }); } catch { meldung('Nicht gesichert. Versuch es noch mal.'); } },
   einspielen: () => $('#sicherung').click(),
 };
+Object.assign(Tun, FamTun, WoTun, StTun, TeilTun);
+const Formen = { ...FamForm, ...WoForm, ...StForm, ...TeilForm };
 const rezeptSpeichernWeg = id => Speicher.schreibe('recipes/' + id, null);
 function listeWeg(neu, t) { const alt = liste(); setListe(neu); zeigeBlatt(null); zeichne(); widgetSpaeter(); meldung(t, 'Zurückholen', () => { setListe(alt); zeichne(); widgetSpaeter(); }); }
-function plane(t, f) { const alt = S.stand.woche?.tage || {}, neu = {}, grenze = tagIso(new Date(Date.now() - 14 * 864e5)); for (const [d, v] of Object.entries(alt)) if (d >= grenze) neu[d] = v; neu[t] = f(neu[t] || []); standSpeichern('woche', { tage: neu }); zeichne(); }
+const plane = (t, f) => setPlan((tage, wer) => { tage[t] = f(tage[t] || []); for (const k of Object.keys(wer)) if (k.startsWith(t) && !tage[t].includes(k.slice(11))) delete wer[k]; });
 function waehleLaden(l) { l = kurz(l, 40); if (!l) return; setEinst({ laden: l }); zeigeBlatt(null); zeichne(); if (kaufen().length) pruefeLive(); }
 
 let gezogen = false;
 document.addEventListener('click', e => {
   if (gezogen) { gezogen = false; e.preventDefault(); return; }
-  if (e.target === $('#blatt')) { const r = e.target.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right || e.clientY > r.bottom) if (!['pruefen', 'text', 'kochen'].includes(V.blatt?.art)) Tun.zu(); return; }
+  if (e.target === $('#blatt')) { const r = e.target.getBoundingClientRect(); if (e.clientY < r.top || e.clientX < r.left || e.clientX > r.right || e.clientY > r.bottom) if (!['pruefen', 'text', 'kochen', 'nachher', 'vergleich', 'anpassen', 'stapelfotos', 'stapeltext', 'paket', 'ziel'].includes(V.blatt?.art)) Tun.zu(); return; }
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const [a, ...w] = b.dataset.a.split(':'); while (w.length < 2) w.push(undefined);
+  const to = $('#toast'); if (!to.querySelector('button') || a === 'stapel') to.classList.remove('an');
   Tun[a]?.(...w, b);
 });
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target.dataset.f, t = e.target.elements.t?.value || '';
   if (f === 'plus' && t.trim()) { $('#plus').value = ''; plusPosten(' ' + t.trim()); $('#plus')?.focus({ preventScroll: true }); }
   if (f === 'laden') waehleLaden(t);
+  if (Formen[f] && (t.trim() || f === 'fwunsch')) Formen[f](t, e.target);
   if (f === 'text' && t.trim()) { V.rohtext = t; quelle = { bilder: [], text: t }; auslesen(V.blatt.ziel); }
 });
 let notizZeit;
@@ -473,6 +499,9 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'suche') { V.suche = t.value; $('#treffer').innerHTML = treffer(); }
   if (t.id === 'rohtext') V.rohtext = t.value;
+  if (t.id === 'sort') { V.sort = t.value; $('#treffer').innerHTML = treffer(); }
+  const bl = V.blatt; if (bl && t.dataset.b) { bl[t.dataset.b] = t.value; if (t.dataset.neu) { blattNeu(); const e2 = document.getElementById(t.id); e2?.setSelectionRange(e2.value.length, e2.value.length); } if (bl.art === 'nachher' && t.id === 'n-text') $('[data-a=nfertig]').lastChild.textContent = t.value.trim() ? 'Speichern und Rezept anpassen' : 'Speichern'; }
+  if (bl?.k && t.dataset.k) bl.k[t.dataset.k] = t.value; if (bl?.z && t.dataset.z) bl.z[t.dataset.z] = t.value;
   if (t.dataset.d && V.blatt?.d) {
     const d = V.blatt.d, [k, i, f] = t.dataset.d.split('.');
     if (k === 'zeiten') { d.zeiten = { ...d.zeiten, [i]: t.value }; $('#d-gesamt').textContent = dauer(summeVon(d.zeiten)); }
@@ -485,9 +514,16 @@ document.addEventListener('input', e => {
 document.addEventListener('toggle', e => { if (e.target.id === 'da') V.daAuf = e.target.open; }, true);
 $('#datei').onchange = e => { nimmBilder(e.target.files, V.ziel); e.target.value = ''; };
 $('#sicherung').onchange = async e => {
-  try { const j = JSON.parse(await e.target.files[0].text()); if (!j.kochbuch || !Array.isArray(j.rezepte)) throw 0; let n = 0; for (const r of j.rezepte) if (/^[\w-]{1,40}$/.test(r?.id || '') && !S.rezepte.has(r.id)) { rezeptSpeichern({ ...saeubern(r), id: r.id, notiz: kurz(r.notiz, 2000), fav: !!r.fav, gekocht: Math.max(0, r.gekocht | 0), bild: typeof r.bild === 'string' ? r.bild : null, erstellt: +r.erstellt || Date.now() }); n++; } zeigeBlatt(null); zeichne(); meldung(`${mz(n, 'Rezept', 'Rezepte')} zurückgeholt.`); } catch { meldung('Das ist keine Kochbuch-Sicherung.'); }
+  try { const j = JSON.parse(await e.target.files[0].text()); if (j.kb === 2) { e.target.value = ''; return zeigePaket(j); } if (!j.kochbuch || !Array.isArray(j.rezepte)) throw 0; let n = 0; for (const r of j.rezepte) if (/^[\w-]{1,40}$/.test(r?.id || '') && !S.rezepte.has(r.id)) { rezeptSpeichern({ ...saeubern(r), id: r.id, notiz: kurz(r.notiz, 2000), fav: !!r.fav, gekocht: Math.max(0, r.gekocht | 0), bild: typeof r.bild === 'string' ? r.bild : null, von: kurz(r.von, 40) || null, erstellt: +r.erstellt || Date.now() }); n++; } mehrZurueck(j); zeigeBlatt(null); zeichne(); meldung(`${mz(n, 'Rezept', 'Rezepte')} zurückgeholt.`); } catch { meldung('Das ist keine Kochbuch-Sicherung.'); }
   e.target.value = '';
 };
+function mehrZurueck(j) {
+  const gut = (x, k) => /^[\w-]{1,90}$/.test(x?.[k] || ''), l = k => Array.isArray(j[k]) ? j[k].slice(0, 20000) : [], zn = o => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => /^[\w-]+$/.test(k) && typeof v === 'number'));
+  for (const p of l('profile')) if (gut(p, 'id') && !S.profile.has(p.id)) profilSpeichern({ id: p.id, name: kurz(p.name, 30) || '?', farbe: FARBEN.includes(p.farbe) ? p.farbe : FARBEN[0], uid: null, gast: !!p.gast, ziel: ZIELE[p.ziel?.art] ? { art: p.ziel.art, ...zn(p.ziel) } : null, erstellt: +p.erstellt || Date.now() });
+  for (const m of l('mahl')) if (gut(m, 'id') && !S.mahl.has(m.id) && /^\d{4}-\d\d-\d\d$/.test(m.tag)) mahlSpeichern({ id: m.id, r: gut(m, 'r') ? m.r : null, titel: kurz(m.titel, 120), tag: m.tag, am: +m.am || 0, koch: gut(m, 'koch') ? m.koch : null, esser: zn(m.esser), n: zn(m.n) });
+  for (const s of l('sterne')) if (gut(s, 'p') && gut(s, 'r') && !S.sterne.has(sId(s.p, s.r))) sterneSetzen(s.p, s.r, { s: Math.min(5, Math.max(0, s.s | 0)), ...(typeof s.fav === 'boolean' ? { fav: s.fav } : {}) });
+}
+$('#paketdatei').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (f) try { await empfangeDatei(f); } catch (x) { meldung(fehlerText(x)); } };
 $('#blatt').addEventListener('cancel', e => { e.preventDefault(); Tun.zu(); });
 $('#blatt').addEventListener('close', () => { V.blatt = null; document.body.append($('#toast')); if ($('#uhren')) document.body.append($('#uhren')); });
 
@@ -524,7 +560,8 @@ document.addEventListener('dragover', e => { e.preventDefault(); $('#topf')?.cla
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) $('#topf')?.classList.remove('ziel'); });
 const nimmAn = (dt, ziel) => {
   const f = [...dt.files], t = dt.getData('text/uri-list') || dt.getData('text/plain');
-  dateiZiel = V.blatt?.art === 'pruefen' ? 'titel' : 'lesen';
+  dateiZiel = V.blatt?.art === 'pruefen' ? 'titel' : V.blatt?.art === 'kuehl' ? 'kuehl' : V.blatt?.art === 'stapelfotos' ? 'stapel' : V.blatt?.art === 'empfangen' ? 'qr' : 'lesen';
+  const paket = f.find(x => /\.json$/i.test(x.name)); if (paket) return empfangeDatei(paket).catch(x => meldung(fehlerText(x)));
   if (f.length) nimmBilder(f, ziel); else if (t.trim().length > 12) { V.rohtext = t; zeigeBlatt({ art: 'text', ziel }); }
 };
 document.addEventListener('drop', e => { e.preventDefault(); $('#topf')?.classList.remove('ziel'); nimmAn(e.dataTransfer, V.ansicht === 'topf' ? 'topf' : undefined); });
@@ -537,12 +574,13 @@ const merke = () => window.claude?.hot?.snapshot?.(() => ({ ansicht: V.ansicht, 
 async function start(alt = {}) {
   const h = location.hash.slice(1); V.ansicht = ANSICHTEN[h] ? h : ANSICHTEN[alt?.ansicht] ? alt.ansicht : 'kochbuch'; V.rohtext = alt?.rohtext || ''; merke();
   try { await ladeKatalog(); } catch { meldung('Zutatenfotos fehlen gerade. Alles andere geht.'); }
+  ladeNaehr().then(() => S.bereit && zeichne()).catch(() => {}); Diktat.start();
   let erst = true;
   const langsam = setTimeout(() => { if (!S.bereit) $('#main').innerHTML = '<p class="lade">Dein Kochbuch antwortet noch nicht. Ich warte weiter …</p>'; }, 10000);
   await Speicher.start(() => {
     zeichne();
     if (S.bereit && erst) { erst = false; clearTimeout(langsam); if (alt?.blatt && Blaetter[alt.blatt.art]) zeigeBlatt(alt.blatt); widgetSpaeter(300); }
-    else if (V.blatt && ['posten', 'laden'].includes(V.blatt.art)) blattNeu();
+    else if (V.blatt && ['posten', 'laden', 'profil', 'planwer'].includes(V.blatt.art)) blattNeu();
   });
 }
 if (window.claude?.hot?.ready) window.claude.hot.ready(d => { start(d || {}); }); else start(window.claude?.hot?.data ?? {});

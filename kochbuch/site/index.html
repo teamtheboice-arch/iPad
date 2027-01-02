@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mein Kochbuch</title>
-<meta name="claude:search" content="Persönliches Kochbuch und Einkaufsplaner auf Deutsch. Rezepte per Foto, Artikel, Link oder nur einem Foto vom Gericht einlesen, sammeln, in einen großen Topf werfen und daraus eine nach Gängen sortierte Einkaufsliste mit Produktfotos machen. Mit Live-Suche je Supermarkt, Wochenplan, Kochmodus mit Timern und Abgleich zum Homescreen-Widget. Auch: recipe archive, meal planner, grocery list.">
+<meta name="claude:search" content="Persönliches Kochbuch und Einkaufsplaner auf Deutsch. Rezepte per Foto, Artikel, Link oder nur einem Foto vom Gericht einlesen, sammeln, in einen großen Topf werfen und daraus eine nach Gängen sortierte Einkaufsliste mit Produktfotos machen. Viele Rezepte auf einmal einlesen, nach dem Kochen bewerten und anpassen, Profile für die Familie mit Sternen und Vergleichen, Nährwerte und Ziele je Person, Wochenplan, der sich selbst füllt, Kühlschrank fotografieren und passende Rezepte finden, Rezepte per Datei oder QR-Code teilen. Mit Live-Suche je Supermarkt und Kochmodus mit Timern. Auch: recipe archive, meal planner, grocery list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
@@ -16,9 +16,11 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="datei" type="file" accept="image/*" multiple hidden>
 <input id="sicherung" type="file" accept="application/json,.json" hidden>
-<script src="icons.js"></script>
+<input id="paketdatei" type="file" accept="application/json,.json" hidden>
+<script src="konfig.js"></script><script src="icons.js"></script>
 <script src="daten.js"></script>
 <script src="dienste.js"></script><script src="lesen.js"></script>
+<script src="naehr.js"></script><script src="familie.js"></script><script src="woche.js"></script><script src="stapel.js"></script><script src="teilen.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

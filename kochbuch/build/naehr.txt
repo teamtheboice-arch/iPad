@@ -1,0 +1,263 @@
+# id|Suchwörter in USDA SR Legacy (oder =Eiweiß,KH,Fett,Ballast,Zucker,gesF,Salz je 100 g von Hand)|kcal|g je Stück|g je EL|Einheiten|Eisen mg|Calcium mg|Magnesium mg|Vit C mg|B12 µg
+zwiebel|onions, raw|40|110|10||0.2|23|10|7|0
+rotezwiebel|onions, raw|40|110|10||0.2|23|10|7|0
+fruehlingszwiebel|onions, spring|32|15|6|Bund120|1.5|72|20|19|0
+schalotte|shallots, raw|72|30|10||1.2|37|21|8|0
+knoblauch|garlic, raw|149|40|9|Zehe4|1.7|181|25|31|0
+ingwer|ginger root, raw|80|30|6||0.6|16|43|5|0
+karotte|carrots, raw|41|80|7|Bund500|0.3|33|12|6|0
+kartoffel|potatoes, flesh and skin, raw|77|130|10||0.8|12|23|20|0
+suesskartoffel|sweet potato, raw, unprepared|86|250|10||0.6|30|25|2|0
+tomate|tomatoes, red, ripe, raw|18|100|11||0.3|10|11|14|0
+paprika|peppers, sweet, red, raw|31|160|9||0.4|7|12|128|0
+chili|peppers, hot chili, red, raw|40|10|8||1|14|23|144|0
+gurke|cucumber, with peel, raw|15|400|8||0.3|16|13|3|0
+zucchini|squash, summer, zucchini, raw|17|250|8||0.4|16|18|18|0
+aubergine|eggplant, raw|25|300|6||0.2|9|14|2|0
+brokkoli|broccoli, raw|34|400|6||0.7|47|21|89|0
+blumenkohl|cauliflower, raw|25|700|7||0.4|22|15|48|0
+lauch|leeks, raw|61|200|6||2.1|59|28|12|0
+sellerie|celery, raw|14|60|7||0.2|40|11|3|0
+champignon|mushrooms, white, raw|22|18|5||0.5|3|9|2|0
+spinat|spinach, raw|23|20|3|Bund300|2.7|99|79|28|0
+salat|lettuce, green leaf, raw|15|250|3||0.9|36|13|9|0
+avocado|avocados, raw|160|150|15||0.6|12|29|10|0
+kuerbis|squash, winter, hubbard, raw|40|1200|8||0.4|14|19|11|0
+zitrone|lemons, raw, without peel|29|60|15||0.6|26|8|53|0
+limette|limes, raw|30|50|15||0.6|33|6|29|0
+apfel|apples, raw, with skin|52|150|8||0.1|6|5|5|0
+banane|bananas, raw|89|120|15||0.3|5|27|9|0
+beeren|raspberries, raw|52|4|10||0.7|25|22|26|0
+petersilie|parsley, fresh|36|2|4|Bund30|6.2|138|50|133|0
+basilikum|basil, fresh|23|0.5|3|Bund30|3.2|177|64|18|0
+schnittlauch|chives, raw|30|1|3|Bund25|1.6|92|42|58|0
+koriander|coriander (cilantro) leaves, raw|23|1|3|Bund30|1.8|67|26|27|0
+rosmarin|rosemary, fresh|131|3|2|Bund20|6.7|317|91|22|0
+thymian|thyme, fresh|101|1|3|Bund15|17|405|160|160|0
+milch|milk, whole, 3.25%|61|200|15||0|113|10|0|0.45
+haferdrink|=0.8,7,1.5,0.8,4,0.2,0.1|45|200|15||0.1|120|5|0|0.38
+sahne|cream, fluid, heavy whipping|340|200|15||0.1|66|7|0.6|0.16
+cremefraiche|=2.4,2.8,30,0,2.8,20,0.1|298|150|15||0.1|100|10|1|0.2
+schmand|=2.6,3.4,24,0,3.4,16,0.1|240|200|15||0.1|100|10|1|0.2
+butter|butter, salted|717|10|12||0|24|2|0|0.17
+margarine|margarine, 80% fat, stick, with salt|717|10|12||0|10|3|0|0
+joghurt|yogurt, plain, whole milk|61|150|17||0|121|12|0.5|0.37
+quark|=12.5,4,0.3,0,4,0.2,0.1|68|250|17||0.1|110|11|1|0.8
+frischkaese|cheese, cream|350|175|15||0.4|98|9|0|0.2
+ei|egg, whole, raw, fresh|143|55|15||1.8|56|12|0|0.9
+mozzarella|cheese, mozzarella, whole milk|300|125|12||0.4|505|20|0|2.3
+parmesan|cheese, parmesan, grated|420|30|6||0.5|900|35|0|1.4
+feta|cheese, feta|264|200|12||0.7|493|19|0|1.7
+halloumi|=22,2,26,0,2,17,2.5|330|250|12||0.3|700|25|0|1
+gouda|cheese, gouda|356|25|8|Scheibe25|0.2|700|29|0|1.5
+reibekaese|cheese, gouda|356|100|8||0.2|700|29|0|1.5
+cheddar|cheese, cheddar|403|25|8|Scheibe25|0.1|710|27|0|1.1
+ricotta|cheese, ricotta, whole milk|160|250|15||0.4|207|11|0|0.3
+tofu|tofu, raw, firm, calcium sulfate|144|200|15||2.7|300|58|0|0
+hefe|leavening agents, yeast, baker's, compressed|105|42|9|Pck.42|3|19|59|0|0
+pizzateig|=7.5,49,5,2.5,2,0.8,1.2|275|400|15|Pck.400|1|20|20|0|0
+blaetterteig|=5.5,36,24,1.8,1.5,11,1|385|270|15|Pck.270|1|15|15|0|0
+hackfleisch|beef, ground, 80% lean, raw|254|100|15||1.9|18|17|0|2.1
+hack_veg|=17,6,9,5,1,1,1.3|175|200|15||3|60|40|0|0
+haehnchen|=22.5,0,2.6,0,0,0.6,0.11|120|170|15||0.4|5|28|0|0.2
+haehnchenschenkel|=16.4,0.2,16,0,0,4.4,0.2|214|200|15||0.7|9|19|0|0.5
+speck|pork, cured, bacon, unprepared|393|20|10|Scheibe15|0.4|5|12|0|0.5
+schinken|ham, sliced, regular|163|20|10|Scheibe20|1|24|22|0|0.4
+salami|salami, dry or hard, pork|407|6|10|Scheibe6|1.3|13|22|0|2.8
+bratwurst|bratwurst, pork, cooked|333|100|15||0.5|28|21|0|0.7
+lachs|fish, salmon, atlantic, farmed, raw|208|150|15||0.3|9|27|4|3.2
+raeucherlachs|fish, salmon, chinook, smoked|117|25|12|Scheibe25|0.9|11|18|0|3.3
+fischstaebchen|fish, fish sticks|250|30|15||1|30|20|0|1
+garnelen|crustaceans, shrimp, raw|85|12|15||0.5|60|25|0|1.1
+brot|=7,42,1.6,6.5,3,0.3,1.2|225|500|8|Scheibe45|2.5|160|75|0|0
+toast|=8.5,48,4,3,4,0.7,1.1|265|25|8|Scheibe25|3|100|25|0|0
+wrap|tortillas, ready-to-bake or -fry, flour|300|62|8||2|120|22|0|0
+naan|bread, naan, plain|291|90|8||3|84|31|0|0
+baguette|bread, french or vienna|272|250|8|Scheibe20|3.5|45|30|0|0
+burgerbun|rolls, hamburger or hotdog, plain|279|55|8||3|140|22|0|0
+spaghetti|=12.5,73,1.5,3.2,2.7,0.3,0.01|360|500|12||1.3|21|53|0|0
+penne|=12.5,73,1.5,3.2,2.7,0.3,0.01|360|500|10||1.3|21|53|0|0
+tagliatelle|noodles, egg, dry|384|500|10||1.8|35|58|0|0.3
+lasagne|=12.5,73,1.5,3.2,2.7,0.3,0.01|360|18|12|Scheibe18|1.3|21|53|0|0
+gnocchi|=4,33,0.5,2,0.6,0.1,1|155|500|15|Pck.500|0.5|10|15|3|0
+spaetzle|=6.5,30,3,1.5,0.5,0.8,0.7|175|400|15|Pck.400|0.9|20|15|0|0.2
+asianudeln|=12,70,1.8,3,2,0.4,1|350|60|10||1.5|20|40|0|0
+reis|rice, white, long-grain, raw|365|125|15||0.8|28|25|0|0
+risottoreis|rice, white, short-grain, raw|358|125|15||0.8|3|23|0|0
+couscous|couscous, dry|376|125|12||1.1|24|44|0|0
+bulgur|bulgur, dry|342|125|12||2.5|35|164|0|0
+quinoa|quinoa, uncooked|368|125|12||4.6|47|197|0|0
+haferflocken|cereals, oats, regular and quick, not fortified, dry|379|50|8||4.3|52|138|0|0
+linsen|lentils, raw|352|125|12|Dose240|6.5|35|47|4|0
+linsen_dose|lentils, cooked, boiled, without salt|116|240|15|Dose240,Glas230|3.3|19|36|1|0
+kichererbsen|chickpeas, canned, drained solids|139|240|15|Dose240,Glas230|1.2|45|27|0|0
+kidneybohnen|beans, kidney, red, mature seeds, canned|121|250|15|Dose250,Glas240|1.3|50|28|1|0
+weissebohnen|beans, white, mature seeds, canned|114|240|15|Dose240,Glas240|3|73|51|0|0
+mais|corn, sweet, yellow, canned, drained|67|285|15|Dose285,Glas230|0.4|4|20|2|0
+erbsen|peas, green, frozen, unprepared|77|300|10|Dose280|1.5|22|26|18|0
+passata|tomato products, canned, puree, without salt|38|500|16|Glas680,Pck.500|1.8|18|23|11|0
+gehacktetomaten|tomatoes, red, ripe, canned, packed in tomato juice|17|400|16|Dose400,Pck.400|0.6|33|10|13|0
+tomatenmark|tomato products, canned, paste|82|200|16|Dose70|3|36|42|22|0
+getrocknetetomaten|tomatoes, sun-dried, packed in oil, drained|213|5|12|Glas180|2.7|47|81|102|0
+kokosmilch|nuts, coconut milk, canned|197|400|15|Dose400|3.3|18|46|1|0
+thunfisch|fish, tuna, light, canned in water, drained|100|140|15|Dose140|1.5|15|27|0|2.5
+oliven|olives, ripe, canned|115|4|10|Glas170|3.3|88|4|1|0
+sauerkraut|sauerkraut, canned|19|400|12|Dose770,Glas650,Pck.500|1.5|30|13|15|0
+gewuerzgurke|pickles, cucumber, sour|12|40|10|Glas360|0.4|30|7|1|0
+kapern|capers, canned|23|1|9|Glas60|1.7|40|33|4|0
+erdnussbutter|peanut butter, smooth, without salt|598|16|16|Glas350|1.7|49|168|0|0
+honig|honey|304|21|21||0.4|6|2|1|0
+bruehe|=0.3,0.7,0.2,0.1,0.4,0.1,0.9|6|10|15|Pck.10|0|2|1|0|0
+huehnerbruehe|soup, chicken broth, prepared with equal volume water|16|10|15|Pck.10|0.1|4|1|0|0
+rinderbruehe|=0.8,0.5,0.3,0,0.3,0.1,0.9|8|10|15|Pck.10|0|3|1|0|0
+sojasauce|soy sauce made from soy and wheat (shoyu)|53|16|16||1.5|33|74|0|0
+sriracha|sauce, sriracha|93|15|16||1.6|18|16|27|0
+currypaste|=2.5,12,8,4,5,1,5|135|15|16|Glas110|2|50|30|5|0
+senf|mustard, prepared, yellow|60|15|15||1.6|63|48|0|0
+ketchup|catsup|101|15|17||0.4|15|13|4|0
+mayo|salad dressing, mayonnaise|680|15|14||0.2|8|1|0|0.1
+pesto|sauce, pesto, ready-to-serve|418|15|15|Glas190|1.3|200|36|4|0.4
+olivenoel|oil, olive|884|13.5|13.5||0.6|1|0|0|0
+rapsoel|oil, canola|884|13.5|13.5||0|0|0|0|0
+sesamoel|oil, sesame|884|13.5|13.5||0|0|0|0|0
+essig|vinegar, red wine|19|15|15||0.5|6|4|0|0
+balsamico|vinegar, balsamic|88|16|16||0.7|27|12|0|0
+salz|=0,0,0,0,0,0,97|0|5|18|Prise0.4|0.3|24|1|0|0
+pfeffer|spices, pepper, black|251|0.05|7|Prise0.3|9.7|443|171|0|0
+paprikapulver|spices, paprika|282|7|7|Prise0.3|21|229|178|1|0
+kreuzkuemmel|spices, cumin seed|375|6|6|Prise0.3|66|931|366|8|0
+currypulver|spices, curry powder|325|6|6|Prise0.3|19|525|255|1|0
+kurkuma|spices, turmeric, ground|312|9|9|Prise0.3|55|168|208|1|0
+zimt|spices, cinnamon, ground|247|3|8|Prise0.3,|8|1002|60|4|0
+oregano|spices, oregano, dried|265|1|3|Prise0.2|37|1597|270|2|0
+muskat|spices, nutmeg, ground|525|5|7|Prise0.3|3|184|183|3|0
+chiliflocken|spices, pepper, red or cayenne|318|5|5|Prise0.3|8|148|152|76|0
+lorbeer|spices, bay leaf|313|0.2|2||43|834|120|47|0
+garammasala|spices, curry powder|325|6|6|Prise0.3|19|525|255|1|0
+mehl|wheat flour, white, all-purpose|364|100|8||1.2|15|22|0|0
+dinkelmehl|=13,65,2,6,0.8,0.3,0|345|100|8||3|20|60|0|0
+speisestaerke|cornstarch|381|10|8||0.5|2|3|0|0
+zucker|sugars, granulated|387|4|12||0|1|0|0|0
+brauner_zucker|sugars, brown|380|4|12||0.7|83|9|0|0
+puderzucker|sugars, powdered|389|8|8||0|1|0|0|0
+vanillezucker|sugars, granulated|387|8|12|Pck.8|0|1|0|0|0
+backpulver|leavening agents, baking powder, double-acting, straight phosphate|51|16|12|Pck.16|11|7364|38|0|0
+natron|=0,0,0,0,0,0,0|0|5|13|Pck.5|0|0|0|0|0
+trockenhefe|leavening agents, yeast, baker's, active dry|325|7|9|Pck.7|2.2|30|54|0|0
+schokolade|chocolate, dark, 60-69% cacao solids|579|100|10|Pck.100|6.3|62|176|0|0
+kakao|cocoa, dry powder, unsweetened|228|6|7||14|128|499|0|0
+mandeln|nuts, almonds|579|1.2|9||3.7|269|270|0|0
+haselnuss|nuts, hazelnuts or filberts|628|1.4|9||4.7|114|163|6|0
+walnuss|nuts, walnuts, english|654|4|8||2.9|98|158|1|0
+cashew|nuts, cashew nuts, raw|553|1.6|9||6.7|37|292|1|0
+sesam|seeds, sesame seeds, whole, dried|573|3|9||14.6|975|351|0|0
+rosinen|raisins, seedless|299|0.5|10||1.9|50|32|2|0
+semmelbroesel|bread, crumbs, dry, grated, plain|395|10|8||4.8|183|43|0|0
+kokosraspel|nuts, coconut meat, dried (desiccated), not sweetened|660|5|6||3.3|26|90|2|0
+griess|=12.7,70,1.1,3.9,0.5,0.15,0|352|100|11||1.2|17|47|0|0
+tkspinat|spinach, frozen, chopped or leaf, unprepared|29|450|15|Pck.450|1.9|129|75|24|0
+tkgemuese|vegetables, mixed, frozen, unprepared|72|450|10|Pck.450|1|25|24|10|0
+tkbeeren|strawberries, frozen, unsweetened|35|300|10|Pck.300|0.8|16|11|41|0
+weisswein|alcoholic beverage, wine, table, white|82|200|15||0.3|9|10|0|0
+rotwein|alcoholic beverage, wine, table, red|85|200|15||0.5|8|12|0|0
+orangensaft|orange juice, raw|45|200|15||0.2|11|11|50|0
+orange|oranges, raw|47|150|15||0.1|40|10|53|0
+kirschtomate|tomatoes, red, ripe, raw|18|12|11||0.3|10|11|14|0
+himbeere|raspberries, raw|52|4|10||0.7|25|22|26|0
+erdbeere|strawberries, raw|32|15|10||0.4|16|13|59|0
+heidelbeere|blueberries, raw|57|1.5|10||0.3|6|6|10|0
+dattel|dates, medjool|277|20|15||0.9|64|54|0|0
+passionsfrucht|passion-fruit, (granadilla), purple, raw|97|18|15||1.6|12|29|30|0
+granatapfel|pomegranates, raw|83|150|12||0.3|10|12|10|0
+rotebete|beets, raw|43|130|10||0.8|16|23|5|0
+butternut|squash, winter, butternut, raw|45|1000|9||0.7|48|34|21|0
+brokkolini|broccoli, raw|34|20|6||0.7|47|21|89|0
+cavolonero|kale, raw|40|15|3|Bund200|1.6|254|33|93|0
+rucola|arugula, raw|25|2|2|Bund80|1.5|160|47|15|0
+kresse|cress, garden, raw|32|20|3||1.3|81|38|69|0
+minze|spearmint, fresh|44|0.3|3|Bund25|11.9|199|63|13|0
+estragon|=3.5,7.5,1,1.5,0.5,0.3,0.05|50|0.3|3|Bund15|3|130|40|10|0
+ziegenfrischkaese|cheese, goat, soft type|264|150|15||1.9|140|16|0|0.2
+skyr|=11,4,0.2,0,4,0.1,0.1|63|150|17||0.1|150|11|0|0.5
+erbsendrink|=3.2,1,1.8,0.2,0.2,0.2,0.15|35|200|15||0.3|120|5|0|0.38
+vanilleeis|ice creams, vanilla|207|60|15|Becher500|0.1|128|14|1|0.4
+baiser|=4,92,0.1,0,92,0,0.2|385|10|4||0|3|3|0|0
+granola|cereals ready-to-eat, granola, homemade|489|50|8||4|76|168|1|0
+himbeermus|raspberries, raw|52|15|15||0.7|25|22|26|0
+himbeerpulver|=8,45,3,30,35,0.5,0|260|3|5||6|170|150|150|0
+flockensalz|=0,0,0,0,0,0,97|0|3|10|Prise0.3|0.3|24|1|0|0
+tahini|seeds, sesame butter, tahini, roasted|595|15|15|Glas250|9|426|95|0|0
+nussmus|nuts, almond butter, plain, without salt|614|16|16|Glas250|3.5|347|279|0|0
+pinienkerne|nuts, pine nuts, dried|673|0.2|9||5.5|16|251|1|0
+kuerbiskerne|seeds, pumpkin and squash seed kernels, dried|559|0.2|9||8.8|46|592|2|0
+chiasamen|seeds, chia seeds, dried|486|10|11||7.7|631|335|2|0
+hanfsamen|seeds, hemp seed, hulled|553|10|10||8|70|700|1|0
+mandelblaettchen|nuts, almonds, blanched|590|5|6||3.3|236|268|0|0
+senfkoerner|spices, mustard seed, ground|508|10|11||9.2|266|370|7|0
+kardamom|spices, cardamom|311|0.2|6|Prise0.3|14|383|229|21|0
+vanille|vanilla extract|288|3|13|Prise0.2|0.1|11|12|0|0
+baharat|spices, curry powder|325|6|6|Prise0.3|19|525|255|1|0
+zaatar|=8,40,15,20,2,2,5|330|6|6|Prise0.3|25|900|250|5|0
+kuerbiskernoel|oil, sesame|884|13.5|13.5||0|0|0|0|0
+granatapfelsirup|=0.5,67,0.1,0,60,0,0.05|275|20|20||1|30|15|2|0
+limepickle|=1.5,9,12,4,3,1.5,8|155|15|16||2|60|20|15|0
+poppadoms|=20,48,20,9,2,3,4|465|10|8||6|100|200|0|0
+bombaymix|snacks, oriental mix, rice-based|506|20|8||4|60|100|0|0
+rigatoni|=12.5,73,1.5,3.2,2.7,0.3,0.01|360|500|10||1.3|21|53|0|0
+wasser|=0,0,0,0,0,0,0|0|200|15||0|0|0|0|0
+aquafaba|=1,2,0.2,0.3,0.5,0,0.4|14|100|15||0.3|5|5|0|0
+piadina|=8,48,12,2.5,2,4,1.6|340|100|8||2|40|22|0|0
+hummus|hummus, commercial|237|200|15|Becher200|2.4|47|75|0|0
+buttermilch|milk, buttermilk, fluid, cultured, lowfat|40|200|15||0.1|116|11|1|0.2
+ahornsirup|syrups, maple|260|20|20||0.1|102|21|0|0
+leinsamen|seeds, flaxseed|534|10|10||5.7|255|392|1|0
+birne|pears, raw|57|180|8||0.2|9|7|4|0
+mango|mangos, raw|60|300|10||0.2|11|10|36|0
+ananas|pineapple, raw|50|900|10|Dose340|0.3|13|12|48|0
+trauben|grapes, red or green|69|6|10||0.4|10|7|3|0
+pfirsich|peaches, yellow, raw|39|120|10|Dose480|0.3|6|9|7|0
+spargel|asparagus, raw|20|20|8|Bund500|2.1|24|14|6|0
+rosenkohl|brussels sprouts, raw|43|18|8||1.4|42|23|85|0
+rotkohl|cabbage, red, raw|31|900|6|Glas680|0.8|45|16|57|0
+fenchel|fennel, bulb, raw|31|250|6||0.7|49|17|12|0
+radieschen|radishes, raw|16|10|8|Bund150|0.3|25|10|15|0
+pakchoi|cabbage, chinese (pak-choi), raw|13|200|5||0.8|105|19|45|0
+zuckerschoten|peas, edible-podded, raw|42|4|6||2.1|43|24|60|0
+gruenebohnen|beans, snap, green, raw|31|6|8||1|37|25|12|0
+edamame|edamame, frozen, unprepared|109|1|10||2.1|60|61|10|0
+dill|dill weed, fresh|43|1|3|Bund25|6.6|208|55|85|0
+salbei|=2,9,1.9,6,0.3,1,0.01|60|0.5|2|Bund15|3|200|50|8|0
+raeuchertofu|=17,2,10,1,0.7,1.5,1.2|170|200|15||2.5|250|60|0|0
+camembert|cheese, camembert|300|125|12||0.3|388|20|0|1.3
+blauschimmel|cheese, blue|353|100|12||0.3|528|23|0|1.2
+weisskohl|cabbage, raw|25|1200|6||0.5|40|12|37|0
+reisnudeln|rice noodles, dry|364|250|10|Pck.250|0.7|18|12|0|0
+miso|miso|198|17|17||2.5|57|48|0|0
+harissa|=3,10,4,5,6,0.5,3|95|15|16||2|40|30|20|0
+sonnenblumenkerne|seeds, sunflower seed kernels, dried|584|1|9||5.3|78|325|1|0
+cranberries|cranberries, dried, sweetened|308|0.5|9||0.4|9|4|0|0
+knollensellerie|celeriac, raw|42|750|8||0.7|43|20|8|0
+pastinake|parsnips, raw|75|150|8||0.6|36|29|17|0
+mangold|chard, swiss, raw|19|30|4|Bund500|1.8|51|81|30|0
+gruenkohl|kale, raw|40|15|3|Pck.450|1.6|254|33|93|0
+artischocke|artichokes, (globe or french), raw|47|120|8|Dose240,Glas180|1.3|44|60|12|0
+kohlrabi|kohlrabi, raw|27|250|8||0.4|24|19|62|0
+pflaume|plums, raw|46|50|10||0.2|6|7|10|0
+kirsche|cherries, sweet, raw|63|8|10|Glas350|0.4|13|11|7|0
+aprikose|apricots, raw|48|40|10|Dose240|0.4|13|10|10|0
+kiwi|kiwifruit, green, raw|61|75|12||0.3|34|17|93|0
+rotelinsen|lentils, pink or red, raw|358|125|12||7.4|48|59|2|0
+schwarzebohnen|beans, black, mature seeds, canned|91|240|15|Dose240,Glas240|1.9|35|35|3|0
+polenta|cornmeal, degermed, yellow|370|100|11||1.1|3|32|0|0
+kritharaki|=12.5,73,1.5,3.2,2.7,0.3,0.01|360|500|12||1.3|21|53|0|0
+fusilli|=12.5,73,1.5,3.2,2.7,0.3,0.01|360|500|8||1.3|21|53|0|0
+fischsauce|sauce, fish, ready-to-serve|35|18|18||0.8|43|175|1|0.5
+kabeljau|fish, cod, atlantic, raw|82|150|15||0.4|16|32|1|0.9
+rindersteak|=22,0,4.5,0,0,1.7,0.13|130|200|15||1.6|20|22|0|1.2
+mascarpone|=4.5,4,42,0,4,28,0.1|415|250|15||0.1|100|8|0|0.3
+chicoree|chicory, witloof, raw|17|130|5||0.2|19|10|3|0
+sternanis|spices, anise seed|337|1|6||37|646|170|21|0
+nelken|spices, cloves, ground|274|0.1|6|Prise0.3|11.8|632|259|0|0
+koriandersamen|spices, coriander seed|298|5|5|Prise0.3|16|709|330|21|0
+fenchelsamen|spices, fennel seed|345|6|6|Prise0.3|18.5|1196|385|21|0
+kuemmel|spices, caraway seed|333|7|7|Prise0.3|16|689|258|21|0

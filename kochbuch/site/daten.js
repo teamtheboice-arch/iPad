@@ -35,6 +35,9 @@ const ALIAS = {
   leinsamen: 'leinsaat', ahornsirup: '', reisnudeln: 'reisbandnudeln', salz: 'meersalz', schokolade: 'schokoladenstückchen schokotropfen zartbitterschokolade', feta: 'schafskäse hirtenkäse', haferdrink: 'hafermilch', speck: 'bacon', asianudeln: 'mie-nudeln ramen', sojasauce: 'sojasoße',
 };
 
+// Kurznamen, wie man sie tippt ("Sahne", "Ei", "Salat")
+const KURZNAME = { ei: 'ei', sahne: 'sahne', joghurt: 'joghurt griechischer_joghurt', gouda: 'käse schnittkäse', salat: 'salat kopfsalat eisbergsalat feldsalat', gurke: 'gurke', pfeffer: 'pfeffer', bruehe: 'brühe', spinat: 'spinat babyspinat', haehnchen: 'hähnchen huhn hähnchenfleisch', kuerbis: 'kürbis hokkaido', schinken: 'schinken', mehl: 'mehl', lachs: 'lachs', weissebohnen: 'bohnen', schokolade: 'schokolade', cremefraiche: 'creme_fraiche', sellerie: 'staudensellerie stangensellerie', bratwurst: 'wurst würstchen', weisskohl: 'kohl' };
+
 const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)|,.*$/g, ' ').replace(/\bbio-/g, '')
   .replace(/(^|\s)(frische[rsn]?|gehackte[rsn]?|gewürfelte[rsn]?|gerieben(e[rsn]?)?|große[rsn]?|kleine[rsn]?|mittelgroße[rsn]?|bio|reife[rsn]?|gemahlen(e[rsn]?)?)(?=\s|$)/g, ' ')
   .replace(/\s+/g, ' ').trim();
@@ -47,7 +50,7 @@ async function ladeKatalog() {
     KAT.map[id] = { id, name, gang, vorrat: !!vorrat, bild };
     KAT.nachName[stamm(name)] = id;
   }
-  for (const [id, w] of Object.entries(ALIAS)) if (KAT.map[id]) for (const a of w.split(' ').filter(Boolean).map(x => x.replace(/_/g, ' '))) KAT.nachName[stamm(a)] ??= id;
+  for (const [id, w] of [...Object.entries(ALIAS), ...Object.entries(KURZNAME)]) if (KAT.map[id]) for (const a of w.split(' ').filter(Boolean).map(x => x.replace(/_/g, ' '))) KAT.nachName[stamm(a)] ??= id;
 }
 // "Grablers Kürbiskernöl" oder "Butter oder Öl": erst der ganze Name, dann ohne Alternative, dann die letzten Wörter.
 function findeKey(name) {
