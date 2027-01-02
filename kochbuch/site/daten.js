@@ -20,16 +20,22 @@ const KAT = { map: {}, kachel: 176, spalten: 14, zeilen: 12, nachName: {} };
 
 const ALIAS = {
   ei: 'eier hühnerei hühnereier eigelb eiweiß', zwiebel: 'gemüsezwiebel speisezwiebel küchenzwiebel', fruehlingszwiebel: 'lauchzwiebel lauchzwiebeln',
-  karotte: 'möhre möhren mohrrübe mohrrüben', knoblauch: 'knoblauchzehe knoblauchzehen', tomate: 'cherrytomate cherrytomaten kirschtomate kirschtomaten rispentomaten strauchtomaten',
+  karotte: 'möhre möhren mohrrübe mohrrüben', knoblauch: 'knoblauchzehe knoblauchzehen', tomate: 'rispentomaten strauchtomaten', kirschtomate: 'cherrytomaten cocktailtomaten datteltomaten',
   paprika: 'paprikaschote paprikaschoten', kartoffel: 'speisekartoffeln', lauch: 'porree', champignon: 'pilze pilz', brokkoli: 'broccoli',
   gehacktetomaten: 'dosentomaten tomatenstücke', passata: 'tomatenpassata', tomatenmark: '', kichererbsen: '', olivenoel: 'öl', rapsoel: 'sonnenblumenöl pflanzenöl bratöl',
-  sahne: 'schlagsahne kochsahne', parmesan: 'grana', reibekaese: 'streukäse pizzakäse gratinkäse', mehl: 'weizenmehl', bruehe: 'gemüsebrühe',
-  penne: 'nudeln pasta fusilli rigatoni', reis: 'basmatireis langkornreis jasminreis', hackfleisch: 'rinderhack rinderhackfleisch hack', haehnchen: 'hähnchenbrust hähnchenbrustfilet hühnerbrust',
+  sahne: 'schlagsahne kochsahne', parmesan: 'grana', reibekaese: 'streukäse pizzakäse gratinkäse', mehl: 'weizenmehl', bruehe: 'gemüsebrühe gemüsebrühwürfel brühwürfel gemüsebrühpulver', knollensellerie: 'sellerieknolle', mangold: '', sternanis: '', kabeljau: 'kabeljaufilet dorsch seelachsfilet', rindersteak: 'rumpsteak steak', fusilli: '', kritharaki: 'orzo', polenta: 'maisgrieß', rotelinsen: '', schwarzebohnen: '', kuemmel: '', koriandersamen: 'koriandersaat', nelken: 'gewürznelken', kirsche: 'süßkirschen sauerkirschen', gruenkohl: '',
+  penne: 'nudeln pasta', reis: 'basmatireis langkornreis jasminreis', hackfleisch: 'rinderhack rinderhackfleisch hack', haehnchen: 'hähnchenbrust hähnchenbrustfilet hühnerbrust',
   zitrone: 'zitronensaft', limette: 'limettensaft', kreuzkuemmel: 'cumin', paprikapulver: '', milch: 'vollmilch h-milch', wrap: 'wraps tortilla tortillas', lachs: 'lachsfilet',
-  schokolade: 'zartbitterschokolade', feta: 'schafskäse hirtenkäse', haferdrink: 'hafermilch', speck: 'bacon', asianudeln: 'mie-nudeln ramen', sojasauce: 'sojasoße',
+  orange: 'apfelsine', dattel: 'medjool-datteln', himbeere: '', heidelbeere: 'blaubeeren', passionsfrucht: 'passionsfrucht maracuja', granatapfel: 'granatapfelkerne granatäpfel', rotebete: 'rote_beete rote_bete-knollen',
+  butternut: 'butternutkürbis butternuss-kürbis butternut', brokkolini: 'stangenbrokkoli bimi broccolini', cavolonero: 'cavolo_nero schwarzkohl palmkohl', rucola: 'rauke', kresse: 'gartenkresse', minze: 'minzblätter minzeblätter pfefferminze',
+  estragon: 'estragonblätter', basilikum: 'basilikumblätter', koriander: 'korianderblätter koriandergrün', ziegenfrischkaese: 'ziegenkäse ziegenrolle ziegenkäserolle', skyr: 'sojaskyr', erbsendrink: 'erbsenmilch', vanilleeis: 'vanille_eis',
+  granola: 'mandelgranola knuspermüsli', himbeermus: 'himbeerkompott himbeerpüree', flockensalz: 'salzflocken meersalzflocken', tahini: 'sesammus tahin', nussmus: 'mandelmus cashewmus haselnussmus', chiasamen: 'chia-samen chia', hanfsamen: 'hanfsaat',
+  mandelblaettchen: 'mandelblätter mandelhobel', vanille: 'vanilleextrakt vanille-extrakt vanilleschote vanilleschoten vanillemark', zaatar: 'zaatar za’atar zatar', poppadoms: 'papadams pappadams', limepickle: 'limetten-pickle', aquafaba: 'aquafaba kichererbsenwasser',
+  trauben: 'trauben', pfirsich: 'nektarine nektarinen', spargel: 'spargel', gruenebohnen: 'buschbohnen prinzessbohnen', weisskohl: 'spitzkohl', miso: 'miso misopaste', harissa: 'harissa-paste', blauschimmel: 'gorgonzola roquefort', cranberries: 'cranberries', schmand: 'saure_sahne',
+  leinsamen: 'leinsaat', ahornsirup: '', reisnudeln: 'reisbandnudeln', salz: 'meersalz', schokolade: 'schokoladenstückchen schokotropfen zartbitterschokolade', feta: 'schafskäse hirtenkäse', haferdrink: 'hafermilch', speck: 'bacon', asianudeln: 'mie-nudeln ramen', sojasauce: 'sojasoße',
 };
 
-const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)|,.*$/g, ' ')
+const norm = s => String(s || '').toLowerCase().replace(/\(.*?\)|,.*$/g, ' ').replace(/\bbio-/g, '')
   .replace(/(^|\s)(frische[rsn]?|gehackte[rsn]?|gewürfelte[rsn]?|gerieben(e[rsn]?)?|große[rsn]?|kleine[rsn]?|mittelgroße[rsn]?|bio|reife[rsn]?|gemahlen(e[rsn]?)?)(?=\s|$)/g, ' ')
   .replace(/\s+/g, ' ').trim();
 const stamm = s => norm(s).replace(/(en|n|e|s)$/, '');
@@ -41,9 +47,21 @@ async function ladeKatalog() {
     KAT.map[id] = { id, name, gang, vorrat: !!vorrat, bild };
     KAT.nachName[stamm(name)] = id;
   }
-  for (const [id, w] of Object.entries(ALIAS)) if (KAT.map[id]) for (const a of w.split(' ').filter(Boolean)) KAT.nachName[stamm(a)] ??= id;
+  for (const [id, w] of Object.entries(ALIAS)) if (KAT.map[id]) for (const a of w.split(' ').filter(Boolean).map(x => x.replace(/_/g, ' '))) KAT.nachName[stamm(a)] ??= id;
 }
-const findeKey = name => KAT.nachName[stamm(name)] || null;
+// "Grablers Kürbiskernöl" oder "Butter oder Öl": erst der ganze Name, dann ohne Alternative, dann die letzten Wörter.
+function findeKey(name) {
+  const ganz = KAT.nachName[stamm(name)]; if (ganz) return ganz;
+  const w = norm(name).split(/ oder | und |\/| – /)[0].trim().split(' ');
+  for (let i = 0; i < w.length; i++) { const k = KAT.nachName[stamm(w.slice(i).join(' '))]; if (k) return k; }
+  return null;
+}
+// Ältere Rezepte kennen die neueren Zutaten noch nicht ("Himbeeren" lag unter "Beeren"): dann gilt der Name.
+const NEU_AB = 162;
+function keyVon(z) {
+  const k = KAT.map[z?.key] ? z.key : null, n = z?.name ? findeKey(z.name) : null;
+  return !k || (n && KAT.map[n].bild >= NEU_AB) ? n || k : k;
+}
 
 // ---------- Produktfotos je Laden (nur für die Einkaufsliste) ----------
 const REGALE = [['rewe', /\brewe\b/i, 'ja!, REWE Bio, REWE Beste Wahl'], ['edeka', /\bedeka\b|\be-?center\b/i, 'GUT&GÜNSTIG, EDEKA Bio'], ['lidl', /\blidl\b/i, 'Milbona, Combino, Vemondo'], ['aldi', /\baldi\b/i, 'GUT BIO, Milsani'], ['kaufland', /\bkaufland\b/i, 'K-Classic, K-Bio'], ['penny', /\bpenny\b/i, 'PENNY, Naturgut'], ['netto', /\bnetto\b/i, 'BioBio, Gut Ponholz'], ['dm', /\bdm\b/i, 'dmBio'], ['alnatura', /\balnatura\b/i, 'Alnatura'], ['', /\brossmann\b/i, 'enerBiO']];
@@ -117,6 +135,7 @@ function zeigeZahl(n) {
   for (const [w, z] of [[.25, '¼'], [1 / 3, '⅓'], [.5, '½'], [2 / 3, '⅔'], [.75, '¾']]) if (Math.abs(r - w) < .04) return (g || '') + z;
   return n.toLocaleString('de-DE', { maximumFractionDigits: n < 10 ? 1 : 0 });
 }
+const mzKnolle = n => n + (n > 1 ? ' Knollen' : ' Knolle');
 function zeigeMenge(m, e, einkauf) {
   if (!m) return e && e !== 'Prise' ? '' : e || '';
   if (einkauf && GANZ.has(e)) m = Math.ceil(m - .01);
@@ -124,29 +143,36 @@ function zeigeMenge(m, e, einkauf) {
   if (e === 'ml' && m >= 1000) return zeigeZahl(m / 1000) + ' l';
   if ((e === 'g' || e === 'ml') && m > 20) m = Math.round(m / 5) * 5;
   if (e === 'TL' && m >= 3) return zeigeZahl(Math.round(m / 3 * 2) / 2) + ' EL';
+  if (e === 'Zehe' && einkauf && m > 3) return `${mzKnolle(Math.ceil(m / 10))} (${m} Zehen)`;
   if (e === '') return einkauf ? zeigeZahl(m) + ' Stück' : zeigeZahl(m);
   return zeigeZahl(m) + ' ' + (m > 1 && { Dose: 'Dosen', Zehe: 'Zehen', Prise: 'Prisen', Glas: 'Gläser', Scheibe: 'Scheiben' }[e] || e);
 }
 
 // Die genaue Sorte für den Einkauf ("edelsüß", "Type 550"), ohne Hinweise zum Kochen ("weich", "zum Fetten").
-const sorte = n => String(n || '').replace(/\s+(zum|zur|für|nach)\s.*$/i, '').replace(/\s*\((?![^)]*(type|mager|%|fett|süß|scharf|saft))[^)]*\)/gi, '').trim();
+const sorte = n => String(n || '').replace(/\s*\([^)]{25,}\)/g, '').replace(/\s*\((?![^)]*(type|mager|%|fett|süß|scharf|saft))[^)]*\)/gi, '').replace(/\s+(zum|zur|für|nach)\s.*$/i, '').replace(/,\s*(fein|grob|frisch|in |ge[a-zäöü]+t\b|gerieben|geschnitten).*$/i, '').replace(/\([^)]*$/, '').trim();
+const ZITRUS = { zitrone: 45, limette: 30, orange: 80 }; // ml Saft je Frucht
 // ---------- Zusammenrechnen ----------
 // eintraege: [{rezept, portionen}] -> sortierte Einkaufsposten
 function rechneZusammen(eintraege, vorrat = new Set()) {
   const m = new Map();
   for (const { rezept, portionen } of eintraege) {
-    const f = portionen / (rezept.portionen || portionen || 1);
+    const f = portionen / (rezept.portionen || portionen || 1), frucht = {};
     for (const z of rezept.zutaten || []) {
       if (!z.name || /^(leitungs)?wasser$|(nudel|koch|einweich)wasser|flüssigkeit/i.test(norm(z.name))) continue;
-      const k = KAT.map[z.key] ? z.key : findeKey(z.name), kat = KAT.map[k];
+      const k = keyVon(z), kat = KAT.map[k];
       const id = k || 'x-' + stamm(z.name).replace(/[^a-z0-9äöüß]+/g, '-');
-      if (!m.has(id)) m.set(id, { id, key: k, name: kat ? kat.name : z.name, gang: kat ? kat.gang : GAENGE[z.gang] ? z.gang : 'sonst', teile: {}, von: [], da: vorrat.has(id) || !!kat?.vorrat, done: false });
-      const p = m.get(id), [n, e] = grund(zahl(z.menge), z.einheit);
+      if (!m.has(id)) m.set(id, { id, key: k, name: kat ? kat.name : sorte(z.name) || z.name, gang: kat ? kat.gang : GAENGE[z.gang] ? z.gang : 'sonst', teile: {}, von: [], da: vorrat.has(id) || !!kat?.vorrat, done: false });
+      const p = m.get(id); let [n, e] = grund(zahl(z.menge), z.einheit);
+      if (n && ZITRUS[k] && /saft|schale|abrieb/i.test(z.name)) { // 2 EL Saft = knapp eine Frucht. Saft und Schale kommen von derselben.
+        if (e === 'TL' || e === 'ml') { n = /saft/i.test(z.name) ? n * (e === 'TL' ? 5 : 1) / ZITRUS[k] : .5; e = ''; }
+        if (e === '') { const t = frucht[k] ||= { saft: 0, schale: 0 }, vor = Math.max(t.saft, t.schale); t[/saft/i.test(z.name) ? 'saft' : 'schale'] += n; n = Math.max(t.saft, t.schale) - vor; }
+      }
       p.teile[e] = (p.teile[e] || 0) + (n ? n * f : 0);
       const art = kat && sorte(z.name); if (art && !kat.name.toLowerCase().includes(art.toLowerCase()) && (art.includes('(') || stamm(art) !== stamm(kat.name)) && !(p.arten ||= []).includes(art)) p.arten.push(art);
       if (!p.von.includes(rezept.titel)) p.von.push(rezept.titel);
     }
   }
+  for (const { teile: t } of m.values()) if (t.ml && t.TL) { t.ml += t.TL * 5; delete t.TL; } // 100 ml + 9 EL = 235 ml
   return sortiere([...m.values()]);
 }
 const sortiere = l => l.sort((a, b) => REIHENFOLGE.indexOf(a.gang) - REIHENFOLGE.indexOf(b.gang) || a.name.localeCompare(b.name, 'de'));

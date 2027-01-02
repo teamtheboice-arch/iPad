@@ -174,7 +174,7 @@ function saeubern(j, link) {
   return {
     titel: kurz(j.titel, 120) || 'Ohne Namen', portionen: Math.min(100, Math.max(1, Math.round(zahl(j.portionen) || 2))), zeit: summe || Math.min(10080, Math.round(zahl(j.zeit) || 0)) || null, zeiten: summe ? zt : null, geraete: texte(j.geraete, 20).map(t => kurz(t, 60)), ki: !!j.ki,
     energie: [1, 2, 3].includes(j.energie) ? j.energie : 2, tags: (Array.isArray(j.tags) ? j.tags : []).map(t => kurz(t, 24)).filter(Boolean).slice(0, 5),
-    zutaten: (j.zutaten || []).slice(0, 200).map(x => ({ menge: zahl(x?.menge), einheit: kurz(einheit(x?.einheit), 14), name: kurz(x?.name, 160), teil: kurz(x?.teil, 40), key: KAT.map[x?.key] ? x.key : findeKey(x?.name), gang: GAENGE[x?.gang] ? x.gang : 'sonst' })).filter(x => x.name),
+    zutaten: (j.zutaten || []).slice(0, 200).map(x => ({ menge: zahl(x?.menge), einheit: kurz(einheit(x?.einheit), 14), name: kurz(x?.name, 160), teil: kurz(x?.teil, 40), key: keyVon(x), gang: GAENGE[x?.gang] ? x.gang : 'sonst' })).filter(x => x.name),
     schritte: texte(j.schritte, 300), tipps: texte(j.tipps, 20),
     bezuege: (Array.isArray(j.bezuege) ? j.bezuege : []).filter(b => typeof b?.s === 'string' && Array.isArray(b.z)).slice(0, 300).map(b => ({ s: kurz(b.s, 1500), z: b.z.map(x => kurz(x, 210)) })),
     original: o && typeof o === 'object' ? { zutaten: texte(o.zutaten, 300), schritte: texte(o.schritte, 400) } : null,
@@ -183,8 +183,13 @@ function saeubern(j, link) {
 }
 // Welche Zutaten braucht dieser Schritt? Erst die Zuordnung vom Einlesen, sonst über die Namen im Text.
 function zutatenFuer(r, s) {
-  const b = r.bezuege?.find(x => x.s === s); if (b) return r.zutaten.filter(z => b.z.includes(zKey(z)));
-  const steht = (z, t) => norm(z.name).split(' ').some(w => w.length > 2 && t.includes(w.length > 5 ? w.slice(0, -1) : w)), wort = s.toLowerCase();
+    const namen = z => { const k = KAT.map[keyVon(z)]?.name || ''; return (norm(z.name) + (/[ /]/.test(k) ? '' : ' ' + norm(k))).split(/[ -]/).filter(w => w.length > 2 && !/^(oder|und|mit|zum|zur|für|von|aus|eine?|etwas|nach|ganze[rsn]?)$/.test(w)); };
+  const steht = (z, t) => namen(z).some(w => t.includes(w.length > 5 ? w.slice(0, -1) : w)), wort = s.toLowerCase();
+  const b = r.bezuege?.find(x => x.s === s);
+  if (b) { // Nennt der Satz andere Zutaten als die Zuordnung, war die Zuordnung verrutscht.
+    const l = r.zutaten.filter(z => b.z.includes(zKey(z))), da = r.zutaten.filter(z => steht(z, wort));
+    return da.length && l.length && !/außer|bis auf/.test(wort) && !l.some(z => steht(z, wort)) ? da : l;
+  }
   const ohne = wort.match(/\balle(?:s|\s+(?:übrigen |restlichen )?zutaten)?\b[^.]*?(?:außer|bis auf)\s+([^.]*)/); if (ohne) return r.zutaten.filter(z => !steht(z, ohne[1]));
   if (/\balle zutaten\b/.test(wort)) return r.zutaten;
   if (/\b(übrigen|restlichen) zutaten\b/.test(wort)) { const vorher = r.schritte.slice(0, r.schritte.indexOf(s)).join(' ').toLowerCase(); return r.zutaten.filter(z => steht(z, wort) || !steht(z, vorher)); }

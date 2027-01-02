@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "mcp__Canva"
+      "mcp__Canva",
+      "mcp__Higgsfield",
+      "mcp__claude-artifacts__upload_asset",
+      "mcp__claude-artifacts__list_assets",
+      "mcp__claude-artifacts__publish_files"
     ]
   }
 }

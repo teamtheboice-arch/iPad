@@ -180,3 +180,5 @@ ol.schritte .vorab>span{background:var(--dotter);color:#14235a;border-radius:16p
 .bereit .unten{position:sticky;bottom:0;background:var(--bg);padding:10px 0 max(4px,env(safe-area-inset-bottom))}
 .schnitt{position:relative;touch-action:none;user-select:none;border-radius:14px;overflow:hidden;line-height:0}.schnitt img{width:100%;display:block;pointer-events:none}.rahmen{position:absolute;border:3px solid var(--dotter);box-shadow:0 0 0 2000px #0009;cursor:move;touch-action:none}
 .rahmen i{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center}.rahmen i::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--dotter);border:3px solid #14235a}.rahmen [data-e="00"]{left:0;top:0}.rahmen [data-e="10"]{left:100%;top:0}.rahmen [data-e="01"]{left:0;top:100%}.rahmen [data-e="11"]{left:100%;top:100%}
+
+.merk{display:flex;gap:8px;align-items:flex-start;margin:0;overflow-wrap:anywhere}.merk .i{flex:none;margin-top:3px}
